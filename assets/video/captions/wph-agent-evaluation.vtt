@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.040
+A valid response can still do the wrong
+thing.
+
+00:00:03.040 --> 00:00:06.240
+I test agent behavior against expected
+tasks,
+
+00:00:06.240 --> 00:00:10.720
+then measure precision, recall, and missing
+or unsupported actions.
+
+00:00:10.720 --> 00:00:14.000
+In WPH, I also investigate source
+provenance,
+
+00:00:14.000 --> 00:00:17.680
+conflicting evidence, retries, and receipt
+integrity.
+
+00:00:17.680 --> 00:00:22.160
+A release decision needs traceable results
+and explicit failure states.
+
+00:00:22.160 --> 00:00:24.720
+Human review remains a separate step.
+
+00:00:24.720 --> 00:00:28.080
+Explore the interactive evaluation examples
+in my portfolio.

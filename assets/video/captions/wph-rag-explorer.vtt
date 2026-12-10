@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.520
+A convincing AI answer still needs evidence.
+
+00:00:03.520 --> 00:00:06.650
+In World Publishing Houses, I focus on
+tracing answers back to sources
+
+00:00:06.650 --> 00:00:09.960
+and making uncertainty visible.
+
+00:00:09.960 --> 00:00:13.200
+I test agent outputs for missing tasks,
+
+00:00:13.200 --> 00:00:15.480
+unsupported actions, and invalid responses.
+
+00:00:15.480 --> 00:00:20.000
+By combining evaluation metrics, execution
+traces, and human review,
+
+00:00:20.000 --> 00:00:22.750
+I make failures easier to investigate
+
+00:00:22.750 --> 00:00:25.160
+and release decisions easier to justify.
