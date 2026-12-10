@@ -109,3 +109,26 @@
 .premium-page .wph-poster-play { background: #101b30; box-shadow: 0 0 0 2px #cad8f3; }
 .premium-page .premium-section-tail { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 @media (max-width: 650px) { .premium-video-library { grid-template-columns: minmax(0,1fr); } }
+
+.premium-pipeline { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 9px; }
+.premium-pipeline details { overflow: clip; border: 1px solid var(--line); border-radius: 11px; background: var(--card); }
+.premium-pipeline details[open] { border-color: var(--line-strong); }
+.premium-pipeline summary { display: flex; align-items: center; gap: 12px; padding: 11px 15px; min-height: 54px; cursor: pointer; font: 650 1.08rem var(--display); }
+.premium-pipeline summary::-webkit-details-marker { display: none; }
+.premium-pipeline summary::after { content: "+"; color: var(--accent); margin-left: auto; font-size: 1.2rem; }
+.premium-pipeline details[open] summary::after { content: "−"; }
+.premium-pipeline summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.premium-step { flex: 0 0 auto; width: 33px; padding: 5px 0; text-align: center; border: 1px solid var(--line-strong); font: .72rem var(--mono); color: var(--accent); border-radius: 5px; }
+.premium-step-content { padding: 0 16px 17px 61px; color: var(--muted); }
+.premium-step-content p { margin: 0 0 9px; }
+.premium-step-content a { display: inline-block; padding-block: 6px; text-decoration: underline; text-underline-offset: .2em; }
+.premium-branch { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 0 0 24px; }
+.premium-branch p { display: grid; margin: 0; padding: 14px; gap: 3px; border-left: 2px solid #91b3ef; background: var(--card-alt); }
+.premium-branch p:first-child { border-color: #e4b57f; }
+.premium-branch span { color: var(--muted); }
+.premium-static-map { width: min(100%, 860px); margin-inline: auto; background: var(--card); }
+.premium-static-map img { height: auto; }
+@media (max-width: 480px) {
+  .premium-branch { grid-template-columns: minmax(0,1fr); }
+  .premium-step-content { padding-left: 16px; }
+}

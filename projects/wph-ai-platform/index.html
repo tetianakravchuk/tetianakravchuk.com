@@ -78,13 +78,35 @@
   </div>
 </section>
 
-<section class="section" id="architecture">
+<section class="section" id="architecture" aria-labelledby="wph-architecture-heading">
   <div class="container">
-    <div class="section-header"><div class="eyebrow">System architecture</div><h2>Data first, AI second</h2><p>WPH keeps source records and verification state in the system of record. Research and evaluation workflows sit around that evidence; they cannot silently promote an unsupported claim.</p></div>
-    <figure class="wph-architecture">
-      <img src="/assets/images/wph-architecture.svg" alt="Architecture diagram: publishing sources flow through FastAPI ingestion and normalization into PostgreSQL evidence records, then human review and verification gates control what reaches the Next.js discovery interface." loading="lazy" />
-      <figcaption>Source capture → provenance and normalization → review and verification → controlled discovery.</figcaption>
+    <div class="section-header">
+      <p class="eyebrow">System architecture</p><h2 id="wph-architecture-heading">Follow a claim from source to review</h2>
+      <p>Open each stage to see what it does, what can go wrong, and which check keeps the record from advancing. This is a simplified system map, not a deployment diagram.</p>
+    </div>
+    <ol class="premium-pipeline">
+      <li><details name="wph-pipeline" open><summary><span class="premium-step">01</span> Discover sources</summary><div class="premium-step-content"><p>Find candidate publisher and catalog pages with bounded source discovery.</p><p><strong>If a source times out</strong>, leave it pending rather than treating the failure as negative evidence.</p><a href="/projects/wph-discovery/">Try the discovery demo</a></div></details></li>
+      <li><details name="wph-pipeline"><summary><span class="premium-step">02</span> Preserve evidence</summary><div class="premium-step-content"><p>Normalize the record for comparison while keeping its original text, source identity, and provenance. PostgreSQL is the system of record.</p><p><strong>If aliases point to the same source</strong>, do not count them as independent evidence.</p><a href="/projects/wph-architecture/#failure-simulation">Run the PostgreSQL simulation</a></div></details></li>
+      <li><details name="wph-pipeline"><summary><span class="premium-step">03</span> Evaluate claims</summary><div class="premium-step-content"><p>Check whether the evidence supports the claim and apply deterministic schema and rights rules. The public evaluation lab illustrates these checks with synthetic fixtures.</p><p><strong>If an English edition cannot be found</strong>, do not infer that English rights are available.</p><a href="/projects/ai-agent-evaluation/">Try the evaluation lab</a></div></details></li>
+      <li><details name="wph-pipeline"><summary><span class="premium-step">04</span> Review before release</summary><div class="premium-step-content"><p>A reviewer can inspect the evidence and make a decision. Passing a check does not by itself approve or publish a record.</p><p><strong>If evidence is missing or conflicts</strong>, the record stays pending review. Verified records still go through applicable release controls.</p><a href="/projects/wph-review-console/">Try the review-console demo</a></div></details></li>
+    </ol>
+    <div class="premium-branch" aria-label="Review outcomes"><p><strong>Evidence incomplete</strong><span>Stay pending · no promotion</span></p><p><strong>Evidence supports the claim</strong><span>Continue through review and release checks</span></p></div>
+    <figure class="wph-architecture premium-static-map">
+      <img src="/assets/images/wph-architecture.svg" alt="Publishing sources flow through FastAPI ingestion and normalization into PostgreSQL evidence records. Verification gates and human review control what reaches Next.js discovery." width="1200" height="620" loading="lazy" />
+      <figcaption>System overview. The public simulations do not connect to production.</figcaption>
     </figure>
+    <p class="premium-section-tail"><a class="text-link" href="/projects/wph-architecture/">Open the full interactive architecture <span aria-hidden="true">↗</span></a></p>
+  </div>
+</section>
+
+<section class="section" id="data-engineering" aria-labelledby="wph-lab-heading">
+  <div class="container">
+    <div class="section-header"><p class="eyebrow">Engineering case studies</p><h2 id="wph-lab-heading">Reproduce the checks</h2><p>The public labs let you inspect a failure without calling a model, touching production data, or treating a portfolio fixture as a benchmark.</p></div>
+    <div class="premium-link-grid">
+      <a class="card premium-link-card" href="/projects/wph-rag-explorer/"><span class="kicker">Retrieval &amp; grounding</span><h3>Inspect retrieved evidence</h3><p>See what changes when the answer has a citation but the cited text does not support the claim.</p><span class="premium-card-arrow" aria-hidden="true">↗</span></a>
+      <a class="card premium-link-card" href="/projects/wph-review-console/"><span class="kicker">Human review</span><h3>Review a pending record</h3><p>Compare cited evidence and decisions in a fictional reviewer console.</p><span class="premium-card-arrow" aria-hidden="true">↗</span></a>
+      <a class="card premium-link-card" href="/projects/postgresql-recovery-simulator/"><span class="kicker">Staging &amp; recovery</span><h3>Replay an interrupted batch</h3><p>Test the expected behavior for checkpoint recovery and partial writes in a deterministic simulation.</p><span class="premium-card-arrow" aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </section>
 
