@@ -52,7 +52,7 @@
 </section>
 
 <nav class="premium-case-contents" aria-label="On this page"><div class="container">
-  <span>In this case study</span><a href="#in-60-seconds">Overview</a><a href="#failures">Engineering results</a><a href="#architecture">Architecture</a><a href="#technical-deep-dives">Videos</a><a href="#live-vs-demo">What’s live</a>
+  <span>In this case study</span><a href="#in-60-seconds">Overview</a><a href="#failures">Engineering results</a><a href="#architecture">Architecture</a><a href="#technical-deep-dives">Engineering videos</a><a href="#nordic-videos">Nordic videos</a><a href="#live-vs-demo">What’s live</a>
 </div></nav>
 <section class="section wph-summary" id="in-60-seconds">
   <div class="container">
@@ -119,27 +119,79 @@
   </div>
 </section>
 
-<section class="section" id="technical-deep-dives">
+<section class="section" id="technical-deep-dives" aria-labelledby="wph-engineering-videos">
   <div class="container">
-    <div class="section-header"><div class="eyebrow">Product walkthroughs</div><h2>See WPH in motion</h2><p>One live product overview and two short technical demonstrations.</p></div>
-    <div class="wph-video-grid">
-      <article class="card wph-video-card wph-overview-card">
-        <a class="wph-overview-poster" href="https://youtu.be/XlATAL1rO5w" target="_blank" rel="noopener noreferrer" aria-label="Watch the World Publishing Houses product overview on YouTube">
-          <img src="/assets/images/wph-reviewer-console.jpg" alt="" loading="lazy" /><span class="wph-poster-play" aria-hidden="true">▶</span>
-        </a>
-        <div class="wph-video-copy"><div class="kicker">Product overview · 6:18</div><h3>World Publishing Houses</h3><p>See the live product context and discovery workflow.</p><a href="https://youtu.be/XlATAL1rO5w" target="_blank" rel="noopener noreferrer">Watch product overview</a></div>
-      </article>
-      <article class="card wph-video-card"><video controls playsinline preload="none" poster="/assets/images/agent-eval-poster.jpg" aria-label="Thirty-second narrated walkthrough of WPH agent evaluation"><source src="/assets/video/wph-agent-evaluation.mp4" type="video/mp4" /></video><div class="wph-video-copy"><div class="kicker">30-second walkthrough</div><h3>Evaluate agent behavior</h3><p>Compare expected actions, actual output, and evaluation checks.</p></div></article>
-      <article class="card wph-video-card"><video controls playsinline preload="none" poster="/assets/images/rag-explorer-poster.jpg" aria-label="Thirty-second narrated walkthrough of the WPH RAG Explorer"><source src="/assets/video/wph-rag-explorer.mp4" type="video/mp4" /></video><div class="wph-video-copy"><div class="kicker">30-second walkthrough</div><h3>Explore source-grounded RAG</h3><p>Follow retrieval, source evidence, and a grounded response.</p></div></article>
+    <div class="section-header"><p class="eyebrow">Watch / Engineering</p><h2 id="wph-engineering-videos">Inside the engineering lab</h2><p>Start with a 30-second walkthrough or watch the longer product overview. The interactive labs use repeatable scenarios, not live model calls.</p></div>
+    <div class="wph-video-grid premium-video-library">
+<article class="card wph-video-card">
+  <video controls playsinline preload="none" poster="/assets/images/rag-explorer-poster.jpg" aria-label="RAG Explorer" data-gallery-video>
+    <source src="/assets/video/wph-rag-explorer.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-rag-explorer.vtt" srclang="en" label="English" />
+    <a href="/assets/video/wph-rag-explorer.mp4">Open the MP4</a>
+  </video>
+  <div class="wph-video-copy"><p class="kicker">Technical demo · 0:30</p><h3>RAG Explorer</h3><p>See how retrieved evidence is matched to an answer and where the workflow abstains.</p><a href="/projects/wph-rag-explorer/">Try the RAG Explorer <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="card wph-video-card">
+  <video controls playsinline preload="none" poster="/assets/images/agent-eval-poster.jpg" aria-label="Agent Evaluation Lab" data-gallery-video>
+    <source src="/assets/video/wph-agent-evaluation.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-agent-evaluation.vtt" srclang="en" label="English" />
+    <a href="/assets/video/wph-agent-evaluation.mp4">Open the MP4</a>
+  </video>
+  <div class="wph-video-copy"><p class="kicker">Technical demo · 0:30</p><h3>Agent Evaluation Lab</h3><p>Compare expected output with the agent response and see why schema validity is only one check.</p><a href="/projects/ai-agent-evaluation/">Try the evaluation lab <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="card wph-video-card">
+  <video controls playsinline preload="none" poster="/assets/images/beyond-the-prompt.webp" aria-label="Beyond the Prompt" data-gallery-video>
+    <source src="/assets/video/beyond-the-prompt.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/beyond-the-prompt.vtt" srclang="en" label="English" />
+    <a href="/assets/video/beyond-the-prompt.mp4">Open the MP4</a>
+  </video>
+  <div class="wph-video-copy"><p class="kicker">Engineering film · 0:20</p><h3>Beyond the Prompt</h3><p>A short opening to the case study on grounding, evaluation, and review.</p><a href="/projects/beyond-the-prompt/">Read the engineering story <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="card wph-video-card">
+  <a class="wph-overview-poster" href="https://youtu.be/XlATAL1rO5w" aria-label="Watch the full WPH product overview on YouTube"><img src="/assets/images/wph-reviewer-console.jpg" alt="" width="1528" height="2048" loading="lazy" /><span class="wph-poster-play" aria-hidden="true">▶</span></a>
+  <div class="wph-video-copy"><p class="kicker">Product overview · 6:18</p><h3>Inside World Publishing Houses</h3><p>See why the platform was built and how source evidence supports discovery.</p><a href="https://youtu.be/XlATAL1rO5w">Watch on YouTube <span aria-hidden="true">↗</span></a></div>
+</article>
     </div>
-    <p class="small-note">The two short clips use deterministic local scenarios; they do not call a live model.</p>
+  </div>
+</section>
+
+<section class="section" id="nordic-videos" aria-labelledby="wph-literature-videos">
+  <div class="container">
+    <div class="section-header"><p class="eyebrow">Watch / Literature &amp; research</p><h2 id="wph-literature-videos">Literature without borders</h2><p>Stories from the Nordic project, and an example of how WPH research makes translation patterns visible without mistaking a partial dataset for the whole market.</p></div>
+    <div class="wph-video-grid premium-video-library">
+<article class="card wph-video-card">
+  <video controls playsinline preload="none" poster="/assets/video/nordic/sweden-sunes-jul.webp" aria-label="Sunes jul" data-gallery-video>
+    <source src="/assets/video/nordic/sweden-sunes-jul.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/sweden-sunes-jul.vtt" srclang="en" label="English" />
+    <a href="/assets/video/nordic/sweden-sunes-jul.mp4">Open the MP4</a>
+  </video>
+  <div class="wph-video-copy"><p class="kicker">Sweden · 0:45</p><h3>Sunes jul</h3><p>A narrated look at the 1991 Swedish Advent-calendar TV series. The clip traces how this holiday story moved between television and books.</p><a href="https://www.svtplay.se/sunes-jul">Series record from SVT ↗</a></div>
+</article>
+<article class="card wph-video-card">
+  <video controls playsinline preload="none" poster="/assets/video/nordic/norway.webp" aria-label="A Norwegian story in translation" data-gallery-video>
+    <source src="/assets/video/nordic/norway.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/norway.vtt" srclang="en" label="English" />
+    <a href="/assets/video/nordic/norway.mp4">Open the MP4</a>
+  </video>
+  <div class="wph-video-copy"><p class="kicker">Norway · 0:17</p><h3>Under the Midnight Sun</h3><p>Kaja Nylund’s historical family saga begins in 1890s Lofoten. The clip discusses reported rights sales, not confirmed translated editions.</p><a href="https://agency.gyldendal.no/books/under-the-midnight-sun">Book and rights listing ↗</a></div>
+</article>
+<article class="card wph-video-card">
+  <video controls playsinline preload="none" poster="/assets/video/nordic/denmark.webp" aria-label="A Danish novel across borders" data-gallery-video>
+    <source src="/assets/video/nordic/denmark.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/denmark.vtt" srclang="en" label="English" />
+    <a href="/assets/video/nordic/denmark.mp4">Open the MP4</a>
+  </video>
+  <div class="wph-video-copy"><p class="kicker">Denmark · 0:16</p><h3>Skyerne</h3><p>Sigrid Adamsson’s Danish debut follows a friendship as one person pulls away. The clip discusses reported rights sales, not confirmed translated editions.</p><a href="https://dinboghandel.dk/products/skyerne">Danish book listing ↗</a></div>
+</article>
+<article class="card wph-video-card">
+  <video controls playsinline preload="none" poster="/assets/video/nordic/nordic-noir-translations.webp" aria-label="Nordic noir in English, 2000–2020" data-gallery-video>
+    <source src="/assets/video/nordic/nordic-noir-translations.mp4" type="video/mp4" />
+    <a href="/assets/video/nordic/nordic-noir-translations.mp4">Open the MP4</a>
+  </video>
+  <div class="wph-video-copy"><p class="kicker">Research visualization · 0:40</p><h3>Nordic noir in English, 2000–2020</h3><p>Counts distinct author or byline entries with at least one qualifying English translation in a year. Covers Danish, Norwegian, and Swedish adult crime fiction in the dataset, not all books or translations.</p><a href="/assets/data/nordic-noir-english-bylines.csv">Download the chart data <span aria-hidden="true">↗</span></a><br /><a href="https://data.post45.org/posts/the-nordic-noir-in-translation-database-2000-2020/">Source: Post45 Data Collective <span aria-hidden="true">↗</span></a></div>
+</article>
+    </div>
   </div>
 </section>
 
 <section class="cinematic-intro wph-concept-film" aria-labelledby="cinematic-intro-heading">
   <div class="container cinematic-intro-inner">
     <div class="cinematic-copy"><div class="eyebrow">Concept film · WPH’s north star</div><h2 id="cinematic-intro-heading">A world of books, waiting to be discovered.</h2><p>The idea behind WPH: connect publishing data and source evidence across languages, so more stories can be found without losing trust in the facts.</p></div>
-    <figure class="cinematic-film"><video controls playsinline preload="metadata" poster="/assets/images/wph-cinematic-poster.jpg" aria-label="Cinematic World Publishing Houses concept film featuring a candlelit library and books"><source src="/assets/video/wph-cinematic-promo..mp4" type="video/mp4" /></video><figcaption>An atmospheric introduction. Product behavior is shown in the walkthroughs above.</figcaption></figure>
+    <figure class="cinematic-film"><video controls playsinline preload="none" data-gallery-video poster="/assets/images/wph-cinematic-poster.jpg" aria-label="Cinematic World Publishing Houses concept film featuring a candlelit library and books"><source src="/assets/video/wph-cinematic-promo..mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-concept-film.vtt" srclang="en" label="English" /></video><figcaption>A music-only concept film set in an imagined library. Product behavior is shown in the walkthroughs above.</figcaption></figure>
   </div>
 </section>
 
@@ -157,5 +209,5 @@
 </section>
 </main>
 <footer class="footer"><div class="container footer-inner"><div>© <span data-year></span> Tetiana Kravchuk</div><div class="footer-links"><a href="https://www.linkedin.com/in/tetianakravchuk" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/tetianakravchuk" target="_blank" rel="noopener noreferrer">GitHub</a><a href="../../pages/contact.html">Email me</a></div></div></footer>
-<script src="../../assets/script.js?v=20261106r2"></script><script src="video-gallery.js?v=20261106r2"></script>
+<script src="/assets/script.js?v=20261106r2" defer></script><script src="/assets/portfolio-media.js?v=20261210-premium" defer></script>
 </body></html>

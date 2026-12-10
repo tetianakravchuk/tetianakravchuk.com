@@ -101,3 +101,11 @@
   .premium-case .wph-scope-table th:first-child { min-width: 7rem; }
   .premium-case .wph-table th, .premium-case .wph-table td { padding: .6rem; }
 }
+
+.premium-video-library { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.premium-page .wph-video-copy a { display: inline-block; margin-top: 8px; text-decoration: underline; text-underline-offset: .18em; }
+.premium-page .wph-video-copy .kicker { margin-top: 0; font-size: .68rem; }
+.premium-page .wph-overview-poster img { object-position: center 19%; }
+.premium-page .wph-poster-play { background: #101b30; box-shadow: 0 0 0 2px #cad8f3; }
+.premium-page .premium-section-tail { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+@media (max-width: 650px) { .premium-video-library { grid-template-columns: minmax(0,1fr); } }
