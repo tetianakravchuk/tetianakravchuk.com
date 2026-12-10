@@ -147,7 +147,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeMenu();
+      if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+      const returnFocus = navLinks.contains(document.activeElement);
+      closeMenu();
+      if (returnFocus) menuToggle.focus();
     });
   }
 
