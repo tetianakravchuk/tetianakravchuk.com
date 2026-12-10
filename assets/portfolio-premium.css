@@ -73,3 +73,31 @@
   .premium-credentials > div { padding-block: 10px; }
   .premium-credentials > div + div { border-top: 0; }
 }
+
+/* WPH case study reuses the same palette, with denser editorial sections. */
+.premium-case .page-title { border-bottom: 0; background: radial-gradient(ellipse at 73% 20%,#182a48 0%,transparent 54%); }
+.premium-case .wph-case-hero h1 { font-size: clamp(3rem,6.2vw,6rem); line-height: .98; letter-spacing: -.065em; }
+.premium-case .wph-case-hero-grid { gap: 24px 45px; }
+.premium-case .wph-product-shot, .premium-case .wph-proof-strip, .premium-case .wph-next-card,
+.premium-case .wph-table thead th, .premium-case .wph-total-row { background: var(--card); }
+.premium-case .wph-product-shot img { height: auto; object-position: 50% 17%; }
+.premium-case .wph-product-shot { box-shadow: 0 20px 58px #0006; }
+.premium-case .wph-safety-card { background: #132943; color: var(--ink); }
+.premium-case-contents { background: var(--card-alt); border-block: 1px solid var(--line); }
+.premium-case-contents .container { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding-block: 8px; }
+.premium-case-contents span { font: .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 6px; }
+.premium-case-contents a { display: inline-flex; align-items: center; min-height: 44px; }
+.premium-case .section { padding-block: clamp(45px,6vw,80px); }
+.premium-case .section-header { margin-bottom: 30px; max-width: 70ch; }
+.premium-case .wph-table td:last-child { text-align: inherit; }
+.premium-case #evaluation .wph-table td:last-child { text-align: right; }
+.premium-case .cinematic-intro { background: #111b2e; border-block: 1px solid var(--line); padding-block: clamp(35px,6vw,78px); }
+.premium-case .cinematic-copy .eyebrow, .premium-case .cinematic-film figcaption { color: var(--muted); }
+.premium-case .cinematic-copy h2, .premium-case .cinematic-copy p { color: var(--ink); }
+@media (max-width: 680px) {
+  .premium-case .wph-case-hero-grid, .premium-case .wph-eval-grid,
+  .premium-case .wph-summary-grid, .premium-case .wph-failures-grid,
+  .premium-case .wph-roadmap-grid, .premium-case .wph-proof-strip { grid-template-columns: minmax(0,1fr); }
+  .premium-case .wph-scope-table th:first-child { min-width: 7rem; }
+  .premium-case .wph-table th, .premium-case .wph-table td { padding: .6rem; }
+}

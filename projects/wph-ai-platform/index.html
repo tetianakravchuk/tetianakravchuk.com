@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#faf9f6" />
+  <meta name="theme-color" content="#0a101d" />
   <title>World Publishing Houses AI Platform | Tetiana Kravchuk</title>
-  <meta name="description" content="Flagship case study for World Publishing Houses: source-backed publishing data, AI research agents, prompt governance, telemetry, evaluation, deterministic safety, and data engineering." />
+  <meta name="description" content="How Tetiana Kravchuk built World Publishing Houses, a live publishing discovery platform with source evidence, human review, and reproducible evaluation." />
   <link rel="canonical" href="https://tetianakravchuk.com/projects/wph-ai-platform/" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/styles.css?v=20261118-recruiter-flow" />
-<meta property="og:type" content="website"><meta property="og:title" content="World Publishing Houses AI Platform | Tetiana Kravchuk"><meta property="og:description" content="Flagship case study for World Publishing Houses: source-backed publishing data, AI research agents, prompt governance, telemetry, evaluation, deterministic safety, and data engineering."><meta property="og:url" content="https://tetianakravchuk.com/projects/wph-ai-platform/"><meta property="og:image" content="https://tetianakravchuk.com/assets/og-card.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261210-premium" />
+<meta property="og:type" content="website"><meta property="og:title" content="World Publishing Houses AI Platform | Tetiana Kravchuk"><meta property="og:description" content="How Tetiana Kravchuk built World Publishing Houses, a live publishing discovery platform with source evidence, human review, and reproducible evaluation."><meta property="og:url" content="https://tetianakravchuk.com/projects/wph-ai-platform/"><meta property="og:image" content="https://tetianakravchuk.com/assets/og-card.png"><meta name="twitter:card" content="summary_large_image"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261210-premium" />
 </head>
-<body>
+<body class="premium-page premium-case">
 <a href="#main" class="skip-link">Skip to main content</a>
 <nav class="nav premium-nav" aria-label="Main navigation">
   <div class="nav-inner">
@@ -23,23 +24,23 @@
     <div class="nav-links" id="site-navigation" data-nav-links><a href="/projects/wph-ai-platform/" aria-current="page">WPH</a><a href="/pages/projects.html" data-i18n="nav.projects">Projects</a><a href="/#professional-experience">Experience</a><a href="/pages/resume.html" data-i18n="nav.resume">Résumé</a><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></div>
   </div>
 </nav>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="page-title wph-case-hero" aria-labelledby="case-title">
   <div class="container wph-case-hero-grid">
     <div class="wph-case-hero-copy">
-      <div class="eyebrow">Flagship case study · Applied AI · Data reliability</div>
+      <div class="eyebrow">01 / Flagship case study · Founder-engineer</div>
       <h1 id="case-title">World Publishing Houses</h1>
-      <p class="lead">A live publishing-intelligence platform that makes fragmented international book data easier to discover, verify, and trust.</p>
+      <p class="lead">Finding a book across languages is hard. Verifying its publisher, edition, or translation can be harder. I built World Publishing Houses to make the evidence behind those records inspectable.</p>
       <div class="actions">
         <a class="button primary" href="https://www.worldpublishinghouses.com/" target="_blank" rel="noopener noreferrer">Open live platform</a>
-        <a class="button" href="#in-60-seconds">See the engineering results</a>
+        <a class="button" href="#technical-deep-dives">Watch the videos <span aria-hidden="true">↓</span></a>
         <a class="button" href="https://github.com/tetianakravchuk/wph-llm-eval" target="_blank" rel="noopener noreferrer">Evaluation code</a>
       </div>
       <p class="small-note">Independent portfolio project · Founder-engineer · Not employer production work</p>
     </div>
     <figure class="wph-product-shot">
-      <img src="/assets/images/wph-reviewer-console.jpg" alt="World Publishing Houses reviewer console showing a book record and its evidence for human review" loading="eager" />
-      <figcaption>Live product · Evidence stays traceable through review.</figcaption>
+      <img src="/assets/images/wph-reviewer-console.jpg" alt="World Publishing Houses reviewer console showing a book record and its evidence for human review" width="1528" height="2048" fetchpriority="high" />
+      <figcaption>Product screenshot · The reviewer can inspect evidence before making a decision.</figcaption>
     </figure>
     <div class="wph-proof-strip" aria-label="Project results">
       <div><strong>22 verified · 3 pending</strong><span>Matching Sweden recovery counts reached human review</span></div>
@@ -50,13 +51,16 @@
   </div>
 </section>
 
+<nav class="premium-case-contents" aria-label="On this page"><div class="container">
+  <span>In this case study</span><a href="#in-60-seconds">Overview</a><a href="#failures">Engineering results</a><a href="#architecture">Architecture</a><a href="#technical-deep-dives">Videos</a><a href="#live-vs-demo">What’s live</a>
+</div></nav>
 <section class="section wph-summary" id="in-60-seconds">
   <div class="container">
     <div class="section-header"><div class="eyebrow">In 60 seconds</div><h2>Evidence before confident answers</h2></div>
     <div class="wph-summary-grid">
       <article class="card"><h3>Problem</h3><p>International publishing data is scattered across catalogs, publisher sites, and rights records. An LLM can summarize it fluently and still invent a translator or imply rights that do not exist.</p></article>
       <article class="card"><h3>What I built</h3><p>World Publishing Houses is a live full-stack product built with Next.js, FastAPI, and PostgreSQL. Records carry source evidence and review state; unverified evidence remains visibly pending.</p></article>
-      <article class="card"><h3>My role</h3><p>Sole founder-engineer: product architecture, data pipelines, agent workflows, evaluation, testing, and release.</p></article>
+      <article class="card"><h3>My role</h3><p>As founder-engineer, I designed the product and backend, built the ingestion and evidence workflows, and owned evaluation, regression testing, and release checks.</p></article>
       <article class="card"><h3>Proof</h3><ul class="metric-list"><li>Recovered Sweden discovery: five consecutive production runs reached human review with matching counts—22 verified and 3 pending.</li><li>Built a 100-case golden set across five risk categories, with a hard rights-safety gate.</li><li>774 backend and 420 frontend tests passed at the last stabilization milestone.</li></ul></article>
     </div>
   </div>
@@ -110,7 +114,7 @@
       <article class="card"><div class="kicker">Tradeoff</div><h3>PostgreSQL first</h3><p>I kept one primary system of record rather than adding specialized databases before the product required them.</p></article>
       <article class="card"><div class="kicker">Tradeoff</div><h3>Deterministic safety</h3><p>Safety rules stay outside model judgment so an evaluator cannot vote away a prohibited rights claim.</p></article>
       <article class="card"><div class="kicker">Tradeoff</div><h3>Evidence-first retrieval</h3><p>Build immutable source snapshots, provenance, canonical URLs, and trust tiers before adding vector retrieval.</p></article>
-      <article class="card wph-next-card"><div class="kicker">What’s next</div><h3>Phase 2 acceptance</h3><p>Complete isolated acceptance checks for recovery, staging data, and the production release path.</p><h3>Evidence Verification Agent</h3><p>Extend human review with a bounded assistant that checks claims against source evidence and preserves reviewer control.</p><h3>Nordic bibliographic API</h3><p>Model a cross-market discovery API on Denmark’s DBC FBI API, with country-specific evidence and shared cross-language search.</p></article>
+      <article class="card wph-next-card"><div class="kicker">What’s next</div><h3>Phase 2 acceptance</h3><p>Continue expanding isolated acceptance checks for staging data, recovery, and the production release path.</p><h3>Evidence Verification Agent</h3><p>Validate the bounded evidence-verification workflow end to end before relying on it for production promotion.</p><h3>Nordic bibliographic API</h3><p>Model a cross-market discovery API on Denmark’s DBC FBI API, with country-specific evidence and shared cross-language search.</p></article>
     </div>
   </div>
 </section>
@@ -148,7 +152,7 @@
       <tr><th scope="row">RAG and evaluation clips</th><td>Deterministic local scenarios with synthetic data; they do not call a live model or production source data.</td></tr>
       <tr><th scope="row">Public evaluation repo</th><td>Grades four fixed answer fixtures with deterministic rules by default. An optional Claude judge can score those same fixtures; it does not generate the answers.</td></tr>
     </tbody></table></div>
-    <p class="small-note">The strongest current story is WPH as a live data-reliability and evaluation platform with model-ready interfaces and transparent boundaries.</p>
+    <p class="small-note">The live product and its public demos serve different purposes. The demos illustrate the checks with repeatable scenarios and do not verify, approve, or publish production records.</p>
   </div>
 </section>
 </main>
