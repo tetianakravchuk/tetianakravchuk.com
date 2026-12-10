@@ -52,6 +52,11 @@ async function run() {
         const track=await clip.evaluate(el => { const track=el.textTracks[0]; track.mode='hidden'; return track.label; });
         assert.equal(track,'English');
         await page.waitForFunction(() => document.querySelector('video[aria-label="Sunes jul"]').textTracks[0].cues?.length > 0);
+        await clip.evaluate(el => { el.currentTime=8; });
+        await page.waitForFunction(() => {
+          const clip=document.querySelector('video[aria-label="Sunes jul"]');
+          return !clip.seeking && clip.currentTime >= 8;
+        });
         const next=page.getByLabel('RAG Explorer',{exact:true});
         await next.evaluate(el => { el.muted=true; return el.play(); },undefined,{timeout});
         assert.equal(await clip.evaluate(el => el.paused),true,'Playing another clip pauses the first');

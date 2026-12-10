@@ -25,4 +25,4 @@ For browser acceptance, make Playwright and its Chromium binary available on the
 node scripts/verify-premium-browser.cjs https://<cloudflare-preview-host>
 ```
 
-Set `CHROMIUM_PATH` only when using a separately installed browser. To test locally, serve the repository with `python -m http.server 8168` and omit the preview URL. The hosted HTTP test verifies byte-range responses for seeking, which the basic local server does not implement.
+Set `CHROMIUM_PATH` only when using a separately installed browser. To test locally, serve the repository with `python -m http.server 8168` and omit the preview URL. The HTTP test validates both full MP4 responses and optional byte-range responses. The browser test checks real playback and seeking.
