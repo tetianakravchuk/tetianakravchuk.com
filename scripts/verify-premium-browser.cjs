@@ -6,8 +6,8 @@ const timeout = 10_000;
 async function run() {
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   try {
-    for (const width of [360,768,1440]) {
-      const page = await browser.newPage({ viewport: { width,height:900 }, reducedMotion:'reduce' });
+    for (const width of [360,390,768,1440]) {
+      const page = await browser.newPage({ viewport: { width,height:width===390 ? 844 : 900 }, reducedMotion:'reduce' });
       page.setDefaultTimeout(timeout);
       const errors = [], mediaRequests = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -47,6 +47,44 @@ async function run() {
       });
       assert.equal(await recovery.evaluate(el => Math.round(el.duration)),66);
       await recovery.evaluate(el => el.pause());
+      if (width===390) {
+        const verifyWalkthrough = async () => {
+          const advanced = await recovery.evaluate(async video => {
+            video.muted = true;
+            const track = video.textTracks[0];
+            track.mode = 'showing';
+            await video.play();
+            video.currentTime = 35;
+            return track.label;
+          });
+          assert.equal(advanced,'English');
+          await page.waitForFunction(() => {
+            const video = document.querySelector('video[aria-label="WPH Source Recovery walkthrough"]');
+            return !video.paused && !video.seeking && video.currentTime > 35.5 &&
+              [...(video.textTracks[0].activeCues || [])].some(cue => /reached human review/.test(cue.text));
+          });
+          assert.equal(await recovery.evaluate(video => {
+            const { left, right } = video.getBoundingClientRect();
+            return left >= 0 && right <= innerWidth && document.documentElement.scrollWidth <= innerWidth;
+          }),true,'Player fits the mobile width without page overflow');
+          await recovery.evaluate(video => video.pause());
+        };
+        await verifyWalkthrough();
+        await page.getByRole('link',{ name:/See the engineering decisions/ }).click();
+        await page.waitForURL('**/projects/wph-ai-platform/#source-recovery',{ waitUntil:'load' });
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
+        assert.equal(await recovery.evaluate(video => {
+          const { top, bottom } = video.getBoundingClientRect();
+          const navBottom = document.querySelector('.premium-nav').getBoundingClientRect().bottom;
+          return top >= Math.max(0,navBottom) && bottom <= innerHeight;
+        }),true,'Engineering link lands with the complete player visible before scrolling');
+        await verifyWalkthrough();
+        console.log('390px homepage and case-study walkthrough play, seek, and show English cues.');
+        await open('/');
+      }
       mediaRequests.length = 0;
       await page.getByRole('link',{name:'Read the case study'}).click();
       await page.waitForURL('**/projects/wph-ai-platform/');

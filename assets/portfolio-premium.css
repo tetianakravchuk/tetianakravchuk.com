@@ -144,4 +144,11 @@
 .premium-page .wph-featured-video > .wph-video-copy { padding: clamp(1rem, 3vw, 2rem); }
 @media (max-width: 760px) {
   .premium-page .wph-featured-video { grid-template-columns: minmax(0, 1fr); }
+  .premium-page .wph-featured-video > video::cue {
+    background-color: #0a101d;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-shadow: none;
+  }
 }
