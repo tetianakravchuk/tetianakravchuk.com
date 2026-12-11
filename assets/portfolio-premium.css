@@ -141,6 +141,11 @@
   margin-block-end: 1rem;
   scroll-margin-top: 7rem;
 }
+/* Inset so the card's overflow clipping cannot hide keyboard focus. */
+.premium-page .wph-featured-video > video:focus-visible {
+  outline: 3px solid #ffdd95;
+  outline-offset: -4px;
+}
 .premium-page .wph-featured-video > .wph-video-copy { padding: clamp(1rem, 3vw, 2rem); }
 @media (max-width: 760px) {
   .premium-page .wph-featured-video { grid-template-columns: minmax(0, 1fr); }

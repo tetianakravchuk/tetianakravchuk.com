@@ -9,14 +9,14 @@ I ran into this while building World
 Publishing Houses,
 
 00:07.880 --> 00:11.850
-A platform for discovering and verifying
+a platform for discovering and verifying
 book records across languages.
 
 00:12.420 --> 00:14.310
 During source discovery for Sweden,
 
 00:14.700 --> 00:18.410
-A remote connection dropped and stopped the
+a remote connection dropped and stopped the
 run before it reached review.
 
 00:19.180 --> 00:21.530
@@ -28,7 +28,7 @@ A source that couldn't be checked stayed
 pending,
 
 00:24.780 --> 00:26.610
-While the rest of the run could continue.
+while the rest of the run could continue.
 
 00:27.240 --> 00:28.245
 The distinction matters.
@@ -37,24 +37,21 @@ The distinction matters.
 A source we couldn't reach tells us nothing
 about whether the claim is true or false.
 
-00:34.160 --> 00:38.210
+00:34.160 --> 00:38.210 line:37%
 After the fix, five consecutive Sweden runs
 reached human review.
 
-00:38.800 --> 00:43.090
+00:38.800 --> 00:43.090 line:37%
 Each run had 22 verified sources and three
 that were still pending.
 
-00:43.700 --> 00:47.130
+00:43.700 --> 00:47.130 line:37%
 Reaching review didn't mean the records
 were approved or published.
 
-00:47.660 --> 00:51.225
+00:47.660 --> 00:51.730
 It meant the reviewer could see what had
-been verified and what still needed
-
-00:51.240 --> 00:51.730
-evidence.
+been verified and what still needed evidence.
 
 00:52.400 --> 00:53.845
 That's what I wanted from the system.

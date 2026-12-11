@@ -21,7 +21,7 @@ test('WPH gallery links to real files and each video stays load-on-play', () => 
     for (const [,attrs,body] of s.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)) {
       assert.match(attrs, /preload="none"/);
       assert.doesNotMatch(attrs, /autoplay/);
-      for (const [,path] of (attrs+body).matchAll(/(?:src|poster)="\/(assets\/[^"]+)"/g)) assert.ok(existsSync(path), path);
+      for (const [,path] of (attrs+body).matchAll(/(?:src|poster)="\/(assets\/[^"]+)"/g)) assert.ok(existsSync(path.split(/[?#]/, 1)[0]), path);
     }
   }
   for (const name of ['denmark','norway','sweden-sunes-jul','nordic-noir-translations']) {

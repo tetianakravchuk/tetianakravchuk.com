@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500..700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/styles.css?v=20261118-recruiter-flow" />
 <meta property="og:type" content="website"><meta property="og:title" content="World Publishing Houses AI Platform | Tetiana Kravchuk"><meta property="og:description" content="How Tetiana Kravchuk built World Publishing Houses, a live publishing discovery platform with source evidence, human review, and reproducible evaluation."><meta property="og:url" content="https://tetianakravchuk.com/projects/wph-ai-platform/"><meta property="og:image" content="https://raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com/main/assets/images/wph-premium-og.png"><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="World Publishing Houses, a case study by Tetiana Kravchuk" />
-<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="World Publishing Houses | Tetiana Kravchuk" /><meta name="twitter:description" content="A live publishing discovery platform with source evidence, human review, and reproducible evaluation." /><meta name="twitter:image" content="https://raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com/main/assets/images/wph-premium-og.png" /><link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261211-source-recovery" />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="World Publishing Houses | Tetiana Kravchuk" /><meta name="twitter:description" content="A live publishing discovery platform with source evidence, human review, and reproducible evaluation." /><meta name="twitter:image" content="https://raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com/main/assets/images/wph-premium-og.png" /><link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261211-source-recovery-captions" />
 </head>
 <body class="premium-page premium-case">
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -43,7 +43,7 @@
       <figcaption>Product screenshot · The reviewer can inspect evidence before making a decision.</figcaption>
     </figure>
     <div class="wph-proof-strip" aria-label="Project results">
-      <div><strong>22 verified · 3 pending</strong><span>Matching Sweden recovery counts reached human review</span></div>
+      <div><strong>22 verified sources · 3 pending sources per run</strong><span>Same counts across five consecutive Sweden runs that reached human review.</span></div>
       <div><strong>100-case set</strong><span>Hand-reviewed golden set across five risks</span></div>
       <div><strong>774 + 420 tests</strong><span>Backend and frontend at the stabilization milestone</span></div>
     </div>
@@ -61,7 +61,7 @@
       <article class="card"><h3>Problem</h3><p>International publishing data is scattered across catalogs, publisher sites, and rights records. An LLM can summarize it fluently and still invent a translator or imply rights that do not exist.</p></article>
       <article class="card"><h3>What I built</h3><p>World Publishing Houses is a live full-stack product built with Next.js, FastAPI, and PostgreSQL. Records carry source evidence and review state; unverified evidence remains visibly pending.</p></article>
       <article class="card"><h3>My role</h3><p>As founder-engineer, I designed the product and backend, built the ingestion and evidence workflows, and owned evaluation, regression testing, and release checks.</p></article>
-      <article class="card"><h3>Proof</h3><ul class="metric-list"><li>Recovered Sweden discovery: five consecutive production runs reached human review with matching counts—22 verified and 3 pending.</li><li>Built a 100-case golden set across five risk categories, with a hard rights-safety gate.</li><li>774 backend and 420 frontend tests passed at the last stabilization milestone.</li></ul></article>
+      <article class="card"><h3>Proof</h3><ul class="metric-list"><li>Five consecutive Sweden runs reached human review with 22 verified sources and 3 pending sources per run.</li><li>Built a 100-case golden set across five risk categories, with a hard rights-safety gate.</li><li>774 backend and 420 frontend tests passed at the last stabilization milestone.</li></ul></article>
     </div>
   </div>
 </section>
@@ -73,7 +73,7 @@
       <article class="card"><div class="kicker">Evidence integrity</div><h3>A changed claim kept the same receipt</h3><p><strong>Symptom:</strong> Changing a claim’s expected value changed its verdict, but not its evidence-receipt hash.</p><p><strong>Fix:</strong> Bind the expected value into the receipt.</p><p><strong>Proof:</strong> A regression test failed before the fix and passed after; the focused suite grew from 9 to 10 tests.</p></article>
       <article class="card"><div class="kicker">Evaluation integrity</div><h3>Aliases looked like independent sources</h3><p><strong>Symptom:</strong> Duplicate source aliases could count as two independent confirmations.</p><p><strong>Fix:</strong> Resolve source identities before counting corroboration.</p><p><strong>Proof:</strong> Adversarial cases verify aliases cannot inflate independent support.</p></article>
       <article class="card"><div class="kicker">Unicode integrity</div><h3>Look-alike characters could distort a name</h3><p><strong>Symptom:</strong> Cyrillic Ё and Latin Ë could split the same name—or make distinct names look alike.</p><p><strong>Fix:</strong> Normalize comparison forms while preserving the original string for inspection.</p><p><strong>Proof:</strong> Acceptance cases cover mixed-script names and preserve the source text.</p></article>
-      <article class="card"><div class="kicker">Pipeline reliability</div><h3>Remote connection drops stopped discovery</h3><p><strong>Symptom:</strong> Sweden discovery runs died when remote connections closed.</p><p><strong>Fix:</strong> Handle targeted network errors; leave timed-out sources <code>verification_pending</code> instead of guessing.</p><p><strong>Proof:</strong> Five consecutive production runs reached review with matching counts and individual trace IDs.</p></article>
+      <article class="card"><div class="kicker">Pipeline reliability</div><h3>Remote connection drops stopped discovery</h3><p><strong>Symptom:</strong> Sweden discovery runs died when remote connections closed.</p><p><strong>Fix:</strong> Handle targeted network errors; leave timed-out sources <code>verification_pending</code> instead of guessing.</p><p><strong>Proof:</strong> Five consecutive Sweden runs reached human review with matching counts and individual trace IDs.</p></article>
     </div>
   </div>
 </section>
@@ -147,14 +147,14 @@
     <article class="card wph-video-card wph-featured-video" id="source-recovery">
       <video controls playsinline preload="none" data-gallery-video poster="/assets/images/wph-source-recovery.webp" aria-label="WPH Source Recovery walkthrough">
       <source src="/assets/video/wph-source-recovery.mp4" type="video/mp4" />
-      <track kind="captions" src="/assets/video/captions/wph-source-recovery.vtt" srclang="en" label="English" />
+      <track kind="captions" src="/assets/video/captions/wph-source-recovery.vtt?v=20261211-source-recovery-captions" srclang="en" label="English" />
       <a href="/assets/video/wph-source-recovery.mp4">Open the MP4</a>
     </video>
       <div class="wph-video-copy">
         <p class="kicker">Applied AI engineering · 1:06</p>
         <h3>Source recovery without overstating the evidence</h3>
         <p>A dropped connection stalled Swedish source discovery before it reached review. I changed how the pipeline handles source failures so reachable sources can still be checked. An unreachable source stays <code>verification_pending</code>. A failed fetch is evidence about availability, not about the book claim.</p>
-        <p>I verified the fix across five consecutive Sweden runs. Each reached human review with 22 verified and 3 pending sources. Review was the handoff, not approval or publication.</p>
+        <p>Five consecutive Sweden runs reached human review with 22 verified sources and 3 pending sources per run. No records were approved or published by the workflow.</p>
         <a href="#failures">Explore the failure analysis <span aria-hidden="true">↓</span></a>
       </div>
     </article>
