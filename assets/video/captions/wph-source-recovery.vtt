@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00.000 --> 00:04.210
+What should an AI workflow do when one of
+its sources stops responding?
+
+00:04.880 --> 00:07.550
+I ran into this while building World
+Publishing Houses,
+
+00:07.880 --> 00:11.850
+A platform for discovering and verifying
+book records across languages.
+
+00:12.420 --> 00:14.310
+During source discovery for Sweden,
+
+00:14.700 --> 00:18.410
+A remote connection dropped and stopped the
+run before it reached review.
+
+00:19.180 --> 00:21.530
+I changed how the workflow handled that
+failure.
+
+00:22.140 --> 00:24.550
+A source that couldn't be checked stayed
+pending,
+
+00:24.780 --> 00:26.610
+While the rest of the run could continue.
+
+00:27.240 --> 00:28.245
+The distinction matters.
+
+00:28.260 --> 00:33.430
+A source we couldn't reach tells us nothing
+about whether the claim is true or false.
+
+00:34.160 --> 00:38.210
+After the fix, five consecutive Sweden runs
+reached human review.
+
+00:38.800 --> 00:43.090
+Each run had 22 verified sources and three
+that were still pending.
+
+00:43.700 --> 00:47.130
+Reaching review didn't mean the records
+were approved or published.
+
+00:47.660 --> 00:51.225
+It meant the reviewer could see what had
+been verified and what still needed
+
+00:51.240 --> 00:51.730
+evidence.
+
+00:52.400 --> 00:53.845
+That's what I wanted from the system.
+
+00:53.860 --> 00:58.310
+It could recover from a failure without
+pretending it knew more than it did.
+
+00:59.100 --> 01:00.330
+I'm Tetiana Kravchuk.
+
+01:00.780 --> 01:04.010
+You can explore the full engineering case
+study in my portfolio.

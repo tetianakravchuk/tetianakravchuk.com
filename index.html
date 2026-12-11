@@ -56,7 +56,7 @@
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Boston University"}
   }
   </script>
-<link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261210-premium" />
+<link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261211-source-recovery" />
 </head>
 <body class="premium-page premium-home">
   <a href="#main" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
@@ -116,7 +116,21 @@
 
     <section class="section premium-section" id="wph-videos" aria-labelledby="wph-videos-heading">
       <div class="premium-section-index">02 <span>Watch</span></div>
-      <div class="section-header"><h2 id="wph-videos-heading">See WPH in action</h2><p>Two short engineering walkthroughs, plus the story behind the project.</p></div>
+      <div class="section-header"><h2 id="wph-videos-heading">See WPH in action</h2><p>Start with source recovery, then explore retrieval, agent evaluation, and the story behind the project.</p></div>
+      <article class="card wph-video-card wph-featured-video">
+        <video controls playsinline preload="none" data-gallery-video poster="/assets/images/wph-source-recovery.webp" aria-label="WPH Source Recovery walkthrough">
+        <source src="/assets/video/wph-source-recovery.mp4" type="video/mp4" />
+        <track kind="captions" src="/assets/video/captions/wph-source-recovery.vtt" srclang="en" label="English" />
+        <a href="/assets/video/wph-source-recovery.mp4">Open the MP4</a>
+      </video>
+        <div class="wph-video-copy">
+          <p class="kicker">Featured engineering walkthrough · 1:06</p>
+          <h3>When a source goes offline</h3>
+          <p>I built a recovery path for an AI-assisted book discovery pipeline that had stalled on a dropped connection. The workflow keeps checking reachable sources and sends unresolved evidence to human review.</p>
+          <p>After the fix, five consecutive Sweden runs reached review, each with 22 verified sources and 3 pending. No records were approved or published by the workflow.</p>
+          <a href="/projects/wph-ai-platform/#source-recovery">See the engineering decisions <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
       <div class="wph-video-grid">
         <article class="card wph-video-card">
           <video controls playsinline preload="none" data-gallery-video poster="/assets/images/rag-explorer-poster.jpg" aria-label="WPH RAG Explorer walkthrough"><source src="/assets/video/wph-rag-explorer.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-rag-explorer.vtt" srclang="en" label="English" /></video>
