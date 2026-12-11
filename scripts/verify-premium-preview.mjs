@@ -12,6 +12,7 @@ const checks = [
   ['/projects/wph-review-console/', /review console/i],
   ['/projects/postgresql-recovery-simulator/', /PostgreSQL/],
   ['/assets/video/captions/wph-rag-explorer.vtt', /^WEBVTT/],
+  ['/assets/video/captions/wph-source-recovery.vtt', /^WEBVTT/],
   ['/assets/video/captions/sweden-sunes-jul.vtt', /^WEBVTT/],
   ['/assets/data/nordic-noir-english-bylines.csv', /^year,Denmark,Norway,Sweden/],
   ['/assets/resume/Tetiana_Kravchuk_Resume.pdf', /^%PDF/],
@@ -19,6 +20,7 @@ const checks = [
 ];
 const videoFiles = [
   '/assets/video/wph-rag-explorer.mp4',
+  '/assets/video/wph-source-recovery.mp4',
   '/assets/video/wph-agent-evaluation.mp4',
   '/assets/video/wph-cinematic-promo..mp4',
   '/assets/video/beyond-the-prompt.mp4',
