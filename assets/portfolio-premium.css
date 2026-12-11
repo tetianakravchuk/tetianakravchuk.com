@@ -132,3 +132,16 @@
   .premium-branch { grid-template-columns: minmax(0,1fr); }
   .premium-step-content { padding-left: 16px; }
 }
+
+/* Feature one case-study video without changing the existing gallery grid. */
+.premium-page .wph-featured-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  margin-block-end: 1rem;
+  scroll-margin-top: 7rem;
+}
+.premium-page .wph-featured-video > .wph-video-copy { padding: clamp(1rem, 3vw, 2rem); }
+@media (max-width: 760px) {
+  .premium-page .wph-featured-video { grid-template-columns: minmax(0, 1fr); }
+}

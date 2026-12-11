@@ -34,6 +34,20 @@ async function run() {
         assert.equal(await menu.evaluate(el => el===document.activeElement),true);
       }
       assert.deepEqual(mediaRequests,[],'Homepage does not request MP4s before use');
+      const recovery = page.getByLabel('WPH Source Recovery walkthrough',{exact:true});
+      await recovery.scrollIntoViewIfNeeded();
+      await recovery.evaluate(async el => {
+        el.muted = true;
+        el.textTracks[0].mode = 'hidden';
+        await el.play();
+      },undefined,{timeout});
+      await page.waitForFunction(() => {
+        const video = document.querySelector('video[aria-label="WPH Source Recovery walkthrough"]');
+        return video.currentTime > 0 && video.textTracks[0].cues?.length > 0;
+      });
+      assert.equal(await recovery.evaluate(el => Math.round(el.duration)),66);
+      await recovery.evaluate(el => el.pause());
+      mediaRequests.length = 0;
       await page.getByRole('link',{name:'Read the case study'}).click();
       await page.waitForURL('**/projects/wph-ai-platform/');
       const stages=page.locator('.premium-pipeline details');
@@ -44,6 +58,7 @@ async function run() {
       assert.equal(await stages.nth(0).getAttribute('open'),null);
       assert.equal(await page.getByRole('link',{name:'Run the PostgreSQL simulation'}).isVisible(),true);
       assert.deepEqual(mediaRequests,[],'WPH videos do not preload');
+      assert.equal(await page.locator('#source-recovery').getByLabel('WPH Source Recovery walkthrough').count(),1);
       if (width===1440) {
         const clip=page.getByLabel('Sunes jul',{exact:true});
         await clip.scrollIntoViewIfNeeded();

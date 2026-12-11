@@ -143,7 +143,21 @@
 
 <section class="section" id="technical-deep-dives" aria-labelledby="wph-engineering-videos">
   <div class="container">
-    <div class="section-header"><p class="eyebrow">Watch / Engineering</p><h2 id="wph-engineering-videos">Inside the engineering lab</h2><p>Start with a 30-second walkthrough or watch the longer product overview. The interactive labs use repeatable scenarios, not live model calls.</p></div>
+    <div class="section-header"><p class="eyebrow">Watch / Engineering</p><h2 id="wph-engineering-videos">Inside the engineering lab</h2><p>Start with the source recovery walkthrough or explore the shorter technical demos and longer product overview. The interactive labs use repeatable scenarios, not live model calls.</p></div>
+    <article class="card wph-video-card wph-featured-video" id="source-recovery">
+      <video controls playsinline preload="none" data-gallery-video poster="/assets/images/wph-source-recovery.webp" aria-label="WPH Source Recovery walkthrough">
+      <source src="/assets/video/wph-source-recovery.mp4" type="video/mp4" />
+      <track kind="captions" src="/assets/video/captions/wph-source-recovery.vtt" srclang="en" label="English" />
+      <a href="/assets/video/wph-source-recovery.mp4">Open the MP4</a>
+    </video>
+      <div class="wph-video-copy">
+        <p class="kicker">Applied AI engineering · 1:06</p>
+        <h3>Source recovery without overstating the evidence</h3>
+        <p>A dropped connection stalled Swedish source discovery before it reached review. I changed how the pipeline handles source failures so reachable sources can still be checked. An unreachable source stays <code>verification_pending</code>. A failed fetch is evidence about availability, not about the book claim.</p>
+        <p>I verified the fix across five consecutive Sweden runs. Each reached human review with 22 verified and 3 pending sources. Review was the handoff, not approval or publication.</p>
+        <a href="#failures">Explore the failure analysis <span aria-hidden="true">↓</span></a>
+      </div>
+    </article>
     <div class="wph-video-grid premium-video-library">
 <article class="card wph-video-card">
   <video controls playsinline preload="none" poster="/assets/images/rag-explorer-poster.jpg" aria-label="RAG Explorer" data-gallery-video>
