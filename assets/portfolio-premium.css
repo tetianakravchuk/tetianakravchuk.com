@@ -150,3 +150,21 @@
 @media (max-width: 760px) {
   .premium-page .wph-featured-video { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep homepage labels readable and standalone links easy to tap. */
+@media (max-width: 860px) {
+  .premium-home :is(.eyebrow, .premium-visual-label, .premium-section-index),
+  .premium-home .wph-video-copy .kicker,
+  .premium-home .premium-link-card .kicker { font-size: .75rem; }
+
+  .premium-home .footer-links { column-gap: 16px; row-gap: 0; }
+  .premium-home .footer-links a,
+  .premium-home .premium-section-tail a,
+  .premium-home .wph-video-copy a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    min-block-size: 44px;
+    max-inline-size: 100%;
+  }
+}
