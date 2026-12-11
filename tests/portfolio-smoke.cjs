@@ -22,7 +22,12 @@ const i18n = read('assets/i18n.js');
 for (const key of ['nav.menu', 'nav.resume', 'nav.projects', 'nav.contact', 'a11y.skip']) {
   assert.ok(i18n.includes("'" + key + "'"), 'Missing navigation translation key: ' + key);
 }
-assert.match(resume, /Designed and maintained test strategies/);
+assert.match(resume, /SENIOR APPLIED AI ENGINEER/);
+assert.match(resume, /Advisor360° — QA AI Engineer \(AI Evaluation\)/);
+assert.match(resume, /Peapod Digital Labs — Software Engineer/);
+assert.match(resume, /Infomatrix Global — Software QA Engineer/);
+assert.match(resume, /World Publishing Houses — Founder &amp; Engineer \| 2025 – Present/);
+assert.match(resume, /Boston University — M\.S\., Data Science, May 2026/);
 assert.doesNotMatch(resume, /Apr 2022 – Present/);
 for (const page of ['pages/about.html','pages/projects.html','pages/resume.html']) {
   assert.ok(read(page).includes("raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com"), "Missing social image URL: " + page);
