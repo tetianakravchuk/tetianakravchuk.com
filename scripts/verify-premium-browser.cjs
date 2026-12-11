@@ -6,8 +6,17 @@ const timeout = 10_000;
 async function run() {
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   try {
-    for (const width of [360,768,1440]) {
-      const page = await browser.newPage({ viewport: { width,height:900 }, reducedMotion:'reduce' });
+    for (const width of [390,768,1280]) {
+      const page = await browser.newPage({
+        viewport: { width, height: 900 },
+        reducedMotion: 'reduce',
+        storageState: { cookies: [], origins: [{
+          origin: new URL(base).origin, localStorage: [{ name: 'tk-lang', value: 'sv' }],
+        }] },
+      });
+      // Keep this local regression independent of third-party fonts and analytics.
+      await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin
+        ? route.continue() : route.abort());
       page.setDefaultTimeout(timeout);
       const errors = [], mediaRequests = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -19,6 +28,28 @@ async function run() {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true,`Layout at ${width}: ${relative}`);
       }
       await open('/');
+      assert.equal(await page.evaluate(() => innerWidth), width);
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('.lang-switch').count(), 0);
+      assert.equal(await page.evaluate(() => localStorage.getItem('tk-lang')), 'sv');
+      assert.equal(await page.locator('nav').getByRole('link',{name:'Résumé',exact:true,includeHidden:true}).count(), 1);
+      assert.equal(await page.getByRole('heading',{name:'Evaluating AI-assisted workflows at Advisor360°'}).count(), 1);
+      assert.deepEqual(await page.getByRole('link',{name:'LinkedIn',exact:true}).evaluateAll(links =>
+        links.map(a => [a.href, a.target])), Array(2).fill(['https://www.linkedin.com/in/tetianakravchuk', '']));
+      const externalDemos = await page.locator('a[target="_blank"]').evaluateAll(links =>
+        links.map(a => [a.hostname, a.textContent.includes('(new tab)'), a.relList.contains('noopener')]));
+      assert.deepEqual(externalDemos, [['www.worldpublishinghouses.com', true, true], ['youtu.be', true, true]]);
+      assert.equal(await page.locator('a').evaluateAll(links =>
+        links.filter(a => a.origin === location.origin && a.textContent.includes('↗')).length), 0);
+      if (width === 390) {
+        const heights = await page.locator('.footer-links a, .premium-section-tail a, .wph-video-copy a')
+          .evaluateAll(links => links.map(a => a.getBoundingClientRect().height));
+        assert.ok(heights.length >= 10 && heights.every(height => height >= 44), JSON.stringify(heights));
+        const labels = await page.locator('.eyebrow, .kicker, .premium-section-index, .premium-visual-label')
+          .evaluateAll(nodes => nodes.map(node => parseFloat(getComputedStyle(node).fontSize)));
+        assert.ok(labels.length && labels.every(size => size >= 12), JSON.stringify(labels));
+      }
+      await page.evaluate(() => localStorage.removeItem('tk-lang'));
       await page.keyboard.press('Tab');
       assert.equal(await page.locator('.skip-link').evaluate(el => el===document.activeElement),true);
       await page.keyboard.press('Enter');
@@ -59,7 +90,7 @@ async function run() {
       assert.equal(await page.getByRole('link',{name:'Run the PostgreSQL simulation'}).isVisible(),true);
       assert.deepEqual(mediaRequests,[],'WPH videos do not preload');
       assert.equal(await page.locator('#source-recovery').getByLabel('WPH Source Recovery walkthrough').count(),1);
-      if (width===1440) {
+      if (width===1280) {
         const clip=page.getByLabel('Sunes jul',{exact:true});
         await clip.scrollIntoViewIfNeeded();
         await clip.evaluate(el => { el.muted=true; return el.play(); },undefined,{timeout});
