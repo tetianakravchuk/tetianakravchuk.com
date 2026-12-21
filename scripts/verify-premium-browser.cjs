@@ -148,7 +148,7 @@ async function run() {
       await open('/pages/resume.html');
       assert.match(await page.locator('main').innerText(), /AI ENGINEER \| AGENTIC AI, LLM EVALUATION/);
       assert.match(await page.locator('main').innerText(), /Software Engineer II — AI/);
-      assert.equal(await page.locator('a[download][href="/assets/resume/Tetiana_Kravchuk_Resume.pdf"]').count(), 1);
+      assert.equal(await page.locator('main a[download][href="/assets/resume/Tetiana_Kravchuk_Resume.pdf"]').count(), 1);
       await open('/projects/wph-architecture/');
       await page.getByRole('button',{name:'Next step'}).click();
       assert.match(await page.locator('#arch-version').innerText(),/v1/);
