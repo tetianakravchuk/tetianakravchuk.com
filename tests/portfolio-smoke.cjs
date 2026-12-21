@@ -22,13 +22,18 @@ const i18n = read('assets/i18n.js');
 for (const key of ['nav.menu', 'nav.resume', 'nav.projects', 'nav.contact', 'a11y.skip']) {
   assert.ok(i18n.includes("'" + key + "'"), 'Missing navigation translation key: ' + key);
 }
-assert.match(resume, /SENIOR APPLIED AI ENGINEER/);
-assert.match(resume, /Advisor360° — QA AI Engineer \(AI Evaluation\)/);
+assert.match(resume, /AI ENGINEER \| AGENTIC AI, LLM EVALUATION/);
+assert.match(resume, /Advisor360° — Software Engineer II — AI/);
 assert.match(resume, /Peapod Digital Labs — Software Engineer/);
 assert.match(resume, /Infomatrix Global — Software QA Engineer/);
-assert.match(resume, /World Publishing Houses — Founder &amp; Engineer \| 2025 – Present/);
-assert.match(resume, /Boston University — M\.S\., Data Science, May 2026/);
+assert.match(resume, /World Publishing Houses — Founder &amp; AI Platform Engineer \| 2025 – Present/);
+assert.match(resume, /Boston University<\/strong> — M\.S\., Data Science \| 2026/);
 assert.doesNotMatch(resume, /Apr 2022 – Present/);
+assert.ok(resume.indexOf('id="resume-project"') < resume.indexOf('id="resume-experience"'), 'WPH must precede employment');
+assert.match(resume, /Agricultural University, Mykolaiv, Ukraine/);
+assert.match(resume, /Parrot AI/);
+assert.match(home, /Software Engineer II — AI/);
+assert.match(about, /Software Engineer II — AI/);
 for (const page of ['pages/about.html','pages/projects.html','pages/resume.html']) {
   assert.ok(read(page).includes("raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com"), "Missing social image URL: " + page);
 }
