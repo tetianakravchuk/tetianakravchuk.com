@@ -9,10 +9,14 @@ for (const video of galleryVideos) {
 }
 
 // The initial fragment scroll may precede layout changes above the walkthrough.
-// Only correct the initial landing, never deliberate input or history restoration.
-const recoveryPlayer = document.querySelector('#source-recovery > video');
-if (recoveryPlayer && location.hash === '#source-recovery' &&
-    performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+// Correct either direct gallery entry, never deliberate input or history restoration.
+const recoveryHash = location.hash;
+const recoveryPlayer = recoveryHash === '#source-recovery'
+  ? document.querySelector('#source-recovery > video')
+  : recoveryHash === '#wph-videos'
+    ? document.querySelector('#wph-videos .wph-featured-video > video')
+    : null;
+if (recoveryPlayer && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
   const interaction = new AbortController();
   for (const type of ['wheel', 'touchmove', 'pointerdown', 'keydown', 'pagehide']) {
     window.addEventListener(type, () => interaction.abort(), {
@@ -21,18 +25,27 @@ if (recoveryPlayer && location.hash === '#source-recovery' &&
     });
   }
 
+  const correctLanding = () => {
+    if (interaction.signal.aborted || location.hash !== recoveryHash) return;
+    const { top, bottom } = recoveryPlayer.getBoundingClientRect();
+    const navBottom = Math.max(0, document.querySelector('.premium-nav')?.getBoundingClientRect().bottom ?? 0);
+    if (top < navBottom || bottom > window.innerHeight) {
+      // Align the player itself, not the potentially taller two-column card.
+      window.scrollBy({ top: top - navBottom - 8, behavior: 'instant' });
+    }
+  };
+
   const settleRecoveryLink = async () => {
     await document.fonts?.ready;
-    requestAnimationFrame(() => {
-      if (!interaction.signal.aborted && location.hash === '#source-recovery') {
-        const { top, bottom } = recoveryPlayer.getBoundingClientRect();
-        const navBottom = document.querySelector('.premium-nav')?.getBoundingClientRect().bottom ?? 0;
-        if (top < Math.max(0, navBottom) || bottom > window.innerHeight) {
-          recoveryPlayer.parentElement.scrollIntoView({ block: 'start', behavior: 'instant' });
-        }
-      }
-      interaction.abort();
-    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      correctLanding();
+      // WebKit may restore the initial fragment scroll after load on reload.
+      // One bounded retry is canceled immediately by any user interaction.
+      setTimeout(() => {
+        correctLanding();
+        interaction.abort();
+      }, 150);
+    }));
   };
 
   if (document.readyState === 'complete') settleRecoveryLink();
