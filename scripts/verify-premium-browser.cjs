@@ -6,9 +6,9 @@ const timeout = 10_000;
 async function run() {
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   try {
-    for (const width of [390,768,1280]) {
+    for (const width of [360,390,768,1280,1440]) {
       const page = await browser.newPage({
-        viewport: { width, height: 900 },
+        viewport: { width, height: width === 390 ? 844 : 900 },
         reducedMotion: 'reduce',
         storageState: { cookies: [], origins: [{
           origin: new URL(base).origin, localStorage: [{ name: 'tk-lang', value: 'sv' }],
@@ -33,9 +33,9 @@ async function run() {
       assert.equal(await page.locator('.lang-switch').count(), 0);
       assert.equal(await page.evaluate(() => localStorage.getItem('tk-lang')), 'sv');
       assert.equal(await page.locator('nav').getByRole('link',{name:'Résumé',exact:true,includeHidden:true}).count(), 1);
-      assert.equal(await page.getByRole('heading',{name:'Evaluating AI-assisted workflows at Advisor360°'}).count(), 1);
+      assert.equal(await page.getByRole('heading',{name:'Building and evaluating AI workflows at Advisor360°'}).count(), 1);
       assert.deepEqual(await page.getByRole('link',{name:'LinkedIn',exact:true}).evaluateAll(links =>
-        links.map(a => [a.href, a.target])), Array(2).fill(['https://www.linkedin.com/in/tetianakravchuk', '']));
+        links.map(a => [a.href, a.target])), Array(3).fill(['https://www.linkedin.com/in/tetianakravchuk', '']));
       const externalDemos = await page.locator('a[target="_blank"]').evaluateAll(links =>
         links.map(a => [a.hostname, a.textContent.includes('(new tab)'), a.relList.contains('noopener')]));
       assert.deepEqual(externalDemos, [['www.worldpublishinghouses.com', true, true], ['youtu.be', true, true]]);
@@ -78,6 +78,44 @@ async function run() {
       });
       assert.equal(await recovery.evaluate(el => Math.round(el.duration)),66);
       await recovery.evaluate(el => el.pause());
+      if (width === 390) {
+        const verifyWalkthrough = async () => {
+          const label = await recovery.evaluate(async video => {
+            video.muted = true;
+            const track = video.textTracks[0];
+            track.mode = 'showing';
+            await video.play();
+            video.currentTime = 35;
+            return track.label;
+          });
+          assert.equal(label, 'English');
+          await page.waitForFunction(() => {
+            const video = document.querySelector('video[aria-label="WPH Source Recovery walkthrough"]');
+            return !video.paused && !video.seeking && video.currentTime > 35.5 &&
+              [...(video.textTracks[0].activeCues || [])].some(cue => /reached human review/.test(cue.text));
+          });
+          assert.equal(await recovery.evaluate(video => {
+            const { left, right } = video.getBoundingClientRect();
+            return left >= 0 && right <= innerWidth && document.documentElement.scrollWidth <= innerWidth;
+          }), true, 'Player fits mobile width without overflow');
+          await recovery.evaluate(video => video.pause());
+        };
+        await verifyWalkthrough();
+        await page.getByRole('link', { name:/See the engineering decisions/ }).click();
+        await page.waitForURL('**/projects/wph-ai-platform/#source-recovery', { waitUntil:'load' });
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
+        assert.equal(await recovery.evaluate(video => {
+          const { top, bottom } = video.getBoundingClientRect();
+          const navBottom = document.querySelector('.premium-nav').getBoundingClientRect().bottom;
+          return top >= Math.max(0, navBottom) && bottom <= innerHeight;
+        }), true, 'Engineering link lands with complete player visible before scrolling');
+        await verifyWalkthrough();
+        console.log('390px homepage and case-study walkthrough play, seek and show English cues.');
+        await open('/');
+      }
       mediaRequests.length = 0;
       await page.getByRole('link',{name:'Read the case study'}).click();
       await page.waitForURL('**/projects/wph-ai-platform/');
@@ -107,6 +145,10 @@ async function run() {
         await next.evaluate(el => { el.muted=true; return el.play(); },undefined,{timeout});
         assert.equal(await clip.evaluate(el => el.paused),true,'Playing another clip pauses the first');
       }
+      await open('/pages/resume.html');
+      assert.match(await page.locator('main').innerText(), /AI ENGINEER \| AGENTIC AI, LLM EVALUATION/);
+      assert.match(await page.locator('main').innerText(), /Software Engineer II — AI/);
+      assert.equal(await page.locator('main a[download][href="/assets/resume/Tetiana_Kravchuk_Resume.pdf"]').count(), 1);
       await open('/projects/wph-architecture/');
       await page.getByRole('button',{name:'Next step'}).click();
       assert.match(await page.locator('#arch-version').innerText(),/v1/);

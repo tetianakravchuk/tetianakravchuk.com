@@ -1,0 +1,60 @@
+name: Portfolio mobile and media regression
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'pages/**'
+      - 'projects/**'
+      - 'assets/**'
+      - 'scripts/verify-*.cjs'
+      - 'scripts/verify-premium-preview.mjs'
+      - 'tests/demo-video.test.cjs'
+      - '.github/workflows/portfolio-mobile-regression.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'pages/**'
+      - 'projects/**'
+      - 'assets/**'
+      - 'scripts/verify-*.cjs'
+      - 'scripts/verify-premium-preview.mjs'
+      - 'tests/demo-video.test.cjs'
+      - '.github/workflows/portfolio-mobile-regression.yml'
+permissions:
+  contents: read
+jobs:
+  browser-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright http-server
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Start byte-range capable static server
+        run: |
+          npx http-server . -a 127.0.0.1 -p 8168 -c -1 > /tmp/portfolio-server.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8168/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/portfolio-server.log
+          exit 1
+      - name: Source and release regression
+        run: |
+          node --test tests/*.test.mjs
+          node tests/portfolio-smoke.cjs
+          node tests/release-quality.cjs
+      - name: HTTP regression
+        run: node scripts/verify-premium-preview.mjs http://127.0.0.1:8168
+      - name: Current portfolio at mobile and desktop widths
+        run: node scripts/verify-premium-browser.cjs http://127.0.0.1:8168
+      - name: Chromium source recovery playback and captions
+        run: node scripts/verify-wph-source-recovery.cjs http://127.0.0.1:8168
+      - name: WebKit source recovery playback and captions
+        run: BROWSER_ENGINE=webkit node scripts/verify-wph-source-recovery.cjs http://127.0.0.1:8168
+      - name: Legacy localized video controller fixture
+        run: BASE=http://127.0.0.1:8168 node tests/demo-video.test.cjs

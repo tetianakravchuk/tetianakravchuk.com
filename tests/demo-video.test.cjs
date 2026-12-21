@@ -4,7 +4,7 @@
      BASE=http://localhost:8299 node tests/demo-video.test.cjs                */
 'use strict';
 const path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const DV = require(path.resolve(__dirname, '..', 'assets', 'demo-video.js'));
 const { DEMO_LOCALIZATION, resolveDemoMedia, isValidVideoId, validateConfig } = DV;
 
@@ -77,7 +77,7 @@ async function main() {
   }
 
   // ── RUNTIME: DOM behaviour ────────────────────────────────────────────────
-  const b = await chromium.launch();
+  const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 
   async function freshPage() {
     const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
@@ -91,7 +91,16 @@ async function main() {
     p.on('pageerror', e => errs.push(e.message));
     p.on('console', m => { if (m.type() === 'error' && !/font|403|net::ERR|goatcounter|cloudflare|favicon|404/i.test(m.text())) errs.push(m.text()); });
     p._errs = errs;
-    await p.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
+    // The current homepage intentionally uses native videos and is English-only.
+    // Keep the localized controller regression against a minimal, isolated fixture.
+    // The separate premium browser test exercises the real current homepage.
+    await p.route(BASE + '/localized-demo-test', route => route.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><html lang="en"><head><script src="/assets/i18n.js" defer></script><script src="/assets/demo-video.js" defer></script></head><body><h1 data-i18n="hero.h1">AI systems</h1><a data-demo-link href="#">Watch</a><div data-video=""><button data-video-play type="button">Play</button></div><p data-demo-status></p></body></html>'
+    }));
+    await p.route('**/youtube-nocookie.com/**', route => route.abort());
+    await p.route('**/www.youtube-nocookie.com/**', route => route.abort());
+    await p.goto(BASE + '/localized-demo-test', { waitUntil: 'domcontentloaded' });
     await p.waitForTimeout(500);
     return p;
   }
@@ -179,7 +188,7 @@ async function main() {
     await p.evaluate(() => window.I18N.set('fr'));
     await p.waitForTimeout(80);
     const h1 = await p.evaluate(() => document.querySelector('[data-i18n="hero.h1"]').textContent);
-    ok('12. translations still work after demo integration', /systèmes/.test(h1), h1);
+    ok('12. translations still work after demo integration', /Ingénieure en évaluation/.test(h1), h1);
     await p.close();
   }
 
