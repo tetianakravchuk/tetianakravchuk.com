@@ -5,8 +5,8 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 const read = path => readFileSync(path,'utf8');
 const home = read('index.html'), wph = read('projects/wph-ai-platform/index.html');
 
-test('homepage leads with applied AI and preserves recruiting and project routes', () => {
-  assert.match(home, /<title>[^<]*Applied AI Engineer/);
+test('homepage leads with AI engineering and preserves recruiting and project routes', () => {
+  assert.match(home, /<title>[^<]*AI Engineer/);
   for (const path of ['/projects/wph-ai-platform/','/pages/resume.html','/pages/projects.html','/pages/contact.html','/assets/resume/Tetiana_Kravchuk_Resume.pdf']) {
     assert.ok(home.includes(`href="${path}`) || home.includes(`href="${path.slice(1)}`), path);
     assert.ok(existsSync(path.endsWith('/') ? path.slice(1)+'index.html' : path.slice(1)), path);
