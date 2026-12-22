@@ -48,7 +48,7 @@ async function run() {
       assert.equal(await tree.isVisible(), true);
       assert.equal(await tree.getAttribute('href'), '/assets/resume/Tetiana_Kravchuk_Resume.pdf');
       assert.notEqual(await tree.getAttribute('download'), null);
-      assert.equal(await tree.locator('.holiday-ornament').count(), 7);
+      assert.equal(await tree.locator('.holiday-ornament').count(), 10);
       assert.equal(await tree.evaluate(el => {
         const box = el.getBoundingClientRect();
         const actions = document.querySelector('.premium-hero-copy .actions').getBoundingClientRect();
@@ -83,6 +83,16 @@ async function run() {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       // Reload to reset focus before the existing keyboard navigation flow.
       await open('/');
+      if (width === 1280) {
+        await page.evaluate(() => window.scrollTo(0, document.querySelector('#featured-project').offsetTop + 200));
+        await page.waitForFunction(() => document.querySelector('.holiday-tree').classList.contains('is-docked'));
+        assert.equal(await tree.evaluate(el => {
+          const r = el.getBoundingClientRect();
+          return getComputedStyle(el).position === 'fixed' && r.width <= 180 && r.height <= 115 && r.right <= innerWidth && r.bottom <= innerHeight;
+        }), true, 'Desktop floating tree stays within viewport');
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForFunction(() => !document.querySelector('.holiday-tree').classList.contains('is-docked'));
+      }
       assert.equal(await page.evaluate(() => innerWidth), width);
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
       assert.equal(await page.locator('.lang-switch').count(), 0);
@@ -138,6 +148,25 @@ async function run() {
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await tree.focus();
         await verifyDownload(() => page.keyboard.press('Enter'));
+        const slot = page.locator('.holiday-tree-slot');
+        const closer = page.getByRole('button', { name: 'Hide floating Christmas tree' });
+        await page.evaluate(() => window.scrollTo(0, document.querySelector('#featured-project').offsetTop + 200));
+        await page.waitForFunction(() => document.querySelector('.holiday-tree').classList.contains('is-docked'));
+        assert.equal(await tree.evaluate(el => {
+          const r = el.getBoundingClientRect();
+          return getComputedStyle(el).position === 'fixed' && r.width <= 90 && r.height <= 115 && r.right <= innerWidth && r.bottom <= innerHeight;
+        }), true, 'Mobile floating tree is small and within viewport');
+        assert.equal(await closer.isVisible(), true);
+        await verifyDownload(() => tree.click());
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForFunction(() => !document.querySelector('.holiday-tree').classList.contains('is-docked'));
+        assert.equal(await closer.isVisible(), false);
+        assert.equal(await slot.isVisible(), true);
+        await page.evaluate(() => window.scrollTo(0, document.querySelector('#featured-project').offsetTop + 200));
+        await page.waitForFunction(() => document.querySelector('.holiday-tree').classList.contains('is-docked'));
+        await closer.click();
+        assert.equal(await tree.evaluate(el => el.classList.contains('is-docked')), false);
+        assert.equal(await closer.isVisible(), false);
       }
       assert.deepEqual(mediaRequests,[],'Homepage does not request MP4s before use');
       const recovery = page.getByLabel('WPH Source Recovery walkthrough',{exact:true});
