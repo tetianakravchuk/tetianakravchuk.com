@@ -103,9 +103,28 @@
       <span class="village-roof-snow"></span><span class="village-eaves"></span>
     </span>`;
     const fir = (extra = '') => `<span class="village-fir ${extra}"><i></i><b></b></span>`;
+    const reindeer = (lead = false) => `<span class="village-reindeer${lead ? ' village-reindeer-lead' : ''}">
+      <i class="reindeer-tail"></i><i class="reindeer-body"></i>
+      <i class="reindeer-leg reindeer-leg-back"></i><i class="reindeer-leg reindeer-leg-front"></i>
+      <i class="reindeer-neck"></i><i class="reindeer-head"></i><i class="reindeer-ear"></i>
+      <i class="reindeer-antler reindeer-antler-a"></i><i class="reindeer-antler reindeer-antler-b"></i>
+      <i class="reindeer-eye"></i><i class="reindeer-nose"></i><i class="reindeer-collar"></i>
+    </span>`;
+    const flight = `<span class="village-flight-track" aria-hidden="true">
+      <span class="village-flight-art">
+        <span class="village-flight-trail"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="village-sleigh">
+          <span class="village-gift village-gift-green"></span><span class="village-gift village-gift-gold"></span><span class="village-gift village-gift-red"></span>
+          <span class="village-santa"><i class="village-santa-body"></i><i class="village-santa-arm"></i><i class="village-santa-head"></i><i class="village-santa-beard"></i><i class="village-santa-hat"></i><i class="village-santa-eye"></i></span>
+          <span class="village-sleigh-basket"></span><span class="village-sleigh-runner"></span>
+        </span>
+        <span class="village-reins"></span>
+        ${reindeer()}${reindeer(true)}
+      </span>
+    </span>`;
     const scene = `<div class="holiday-village" aria-hidden="true">
   <span class="village-moon"></span><span class="village-stars"></span>
-  <span class="village-hills"></span><span class="village-forest"></span>
+  <span class="village-hills"></span><span class="village-forest"></span>\n  ${flight}
   <div class="village-street">
     ${fir('village-fir-outer')}${house('rose', true)}
     ${house('sage')}${fir('village-fir-small')}

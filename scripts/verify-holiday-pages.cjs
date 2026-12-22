@@ -46,6 +46,21 @@ async function run() {
         assert.equal(await village.count(), 1, path);
         assert.equal(await village.getAttribute('aria-hidden'), 'true', path);
         assert.equal(await village.locator('.village-house:visible').count(), width <= 720 ? 3 : 5, path);
+        const flight = village.locator('.village-flight-track');
+        assert.equal(await flight.count(), 1, path);
+        assert.equal(await flight.getAttribute('aria-hidden'), 'true', path);
+        assert.equal(await flight.locator('.village-reindeer').count(), 2, path);
+        assert.equal(await flight.locator('.village-gift').count(), 3, path);
+        assert.equal(await flight.locator('.village-santa').isVisible(), true, path);
+        assert.equal(await flight.evaluate(el => getComputedStyle(el).animationName),
+          width <= 720 ? 'village-sleigh-mobile' : 'village-sleigh-flight', path);
+        assert.equal(await flight.evaluate(el => {
+          const art = el.querySelector('.village-flight-art').getBoundingClientRect();
+          const scene = el.closest('.holiday-village').getBoundingClientRect();
+          const roof = el.closest('.holiday-village').querySelector('.village-house-chapel .village-roof-snow').getBoundingClientRect();
+          return art.width <= scene.width && art.bottom < roof.top &&
+            getComputedStyle(el).pointerEvents === 'none';
+        }), true, 'Sleigh fits sky lane and does not block content: ' + path);
         for (const house of await village.locator('.village-house:visible').all()) {
           assert.equal(await house.locator('.village-window:visible').count(), 4, path);
           assert.equal(await house.locator('.village-roof-snow').isVisible(), true, path);
@@ -105,6 +120,13 @@ async function run() {
         assert.equal(await snow.isVisible(), false, path);
         assert.equal(await lights.locator('.holiday-strand i').first().evaluate(el => getComputedStyle(el).animationName), 'none', path);
         assert.equal(await village.isVisible(), true, path);
+        assert.equal(await flight.evaluate(el => getComputedStyle(el).animationName), 'none', path);
+        assert.equal(await flight.locator('.reindeer-leg').first().evaluate(el => getComputedStyle(el).animationName), 'none', path);
+        assert.equal(await flight.evaluate(el => {
+          const art = el.querySelector('.village-flight-art').getBoundingClientRect();
+          const scene = el.closest('.holiday-village').getBoundingClientRect();
+          return art.left >= scene.left && art.right <= scene.right;
+        }), true, 'Static sleigh fits reduced-motion viewport: ' + path);
         assert.equal(await village.locator('.village-house:visible .village-smoke i').first().evaluate(el =>
           getComputedStyle(el).animationName), 'none', path);
         assert.equal(await village.locator('.village-house:visible .village-window').first().evaluate(el =>
