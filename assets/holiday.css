@@ -546,3 +546,15 @@
 @media (max-width: 720px) {
   body:has(input:focus, textarea:focus, select:focus, [data-menu-toggle][aria-expanded="true"]) .holiday-site-dock { visibility: hidden; }
 }
+
+/* Snow needs a cool blue-gray rim on the light legacy theme. Keep it soft
+   on dark pages, and keep the left dock within the desktop content gutter. */
+body:not(.premium-home):not(.premium-case) .holiday-flake {
+  background: radial-gradient(circle, #f8fdff 12%, #91b4d0 47%, #648caa 67%, transparent 92%);
+  box-shadow: 0 0 1px #577c9c70;
+  opacity: min(.76, calc(var(--opacity) + .13));
+}
+@media (min-width: 721px) {
+  body:has(.cat-corner-right) .holiday-site-dock:not(.tree-dismissed) { width: 136px; }
+  body:has(.cat-corner-right) .holiday-site-dock .holiday-tree-scene { width: 60px; flex-basis: 60px; --tree-zoom: .54; }
+}
