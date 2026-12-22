@@ -56,6 +56,33 @@ async function run() {
       }), true, 'Tree is a separate, mobile-friendly download target');
       assert.equal(await tree.locator('.holiday-tree-art').evaluate(el => getComputedStyle(el).animationName), 'none');
       assert.equal(await tree.locator('.holiday-ornament').first().evaluate(el => getComputedStyle(el).animationName), 'none');
+      const snow = page.locator('.holiday-snowfall');
+      const snowToggle = page.locator('.holiday-snow-toggle');
+      assert.equal(await snow.getAttribute('aria-hidden'), 'true');
+      assert.equal(await snow.locator('.holiday-flake').count(), 24);
+      assert.equal(await snow.isVisible(), false, 'Snow is hidden with reduced-motion preference');
+      assert.equal(await snowToggle.isVisible(), false);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      assert.equal(await snow.isVisible(), true);
+      assert.equal(await snow.locator('.holiday-flake:visible').count(), width <= 480 ? 10 : width <= 850 ? 16 : 24);
+      assert.equal(await snow.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return getComputedStyle(el).pointerEvents === 'none' && box.left === 0 && box.right === innerWidth &&
+          box.top === 0 && box.bottom === innerHeight && document.documentElement.scrollWidth <= innerWidth;
+      }), true, 'Snow stays inside viewport without interfering with clicks');
+      assert.equal(await snow.locator('.holiday-flake').first().evaluate(el => getComputedStyle(el).animationName), 'holiday-snow-drift');
+      assert.equal(await snowToggle.evaluate(el => el.getBoundingClientRect().height >= 44), true);
+      if (width === 390) {
+        await snowToggle.click();
+        assert.equal(await snowToggle.innerText(), 'Resume snow');
+        assert.equal(await snow.locator('.holiday-flake').first().evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
+        await snowToggle.click();
+        assert.equal(await snowToggle.innerText(), 'Pause snow');
+        assert.equal(await snow.locator('.holiday-flake').first().evaluate(el => getComputedStyle(el).animationPlayState), 'running');
+      }
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      // Reload to reset focus before the existing keyboard navigation flow.
+      await open('/');
       assert.equal(await page.evaluate(() => innerWidth), width);
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
       assert.equal(await page.locator('.lang-switch').count(), 0);
@@ -106,6 +133,9 @@ async function run() {
             require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync('assets/resume/Tetiana_Kravchuk_Resume.pdf')).digest('hex'));
         };
         await verifyDownload(() => tree.locator('.holiday-ornament').first().click());
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await verifyDownload(() => tree.locator('.holiday-tree-label').click());
+        await page.emulateMedia({ reducedMotion: 'reduce' });
         await tree.focus();
         await verifyDownload(() => page.keyboard.press('Enter'));
       }
@@ -208,16 +238,22 @@ async function run() {
         assert.equal(await garland.isVisible(), true, 'Holiday garland remains through January 7');
         assert.equal(await santa.isVisible(), true, 'Santa remains through January 7');
         assert.equal(await treeElement.isVisible(), true, 'Tree follows the holiday schedule');
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        assert.equal(await snow.isVisible(), true, 'Snow remains through January 7');
         await page.clock.setFixedTime(new Date('2027-01-08T12:00:00Z'));
         await open('/');
         assert.equal(await garland.isVisible(), false, 'Holiday garland hides automatically after January 7');
         assert.equal(await santa.isVisible(), false, 'Santa hides after January 7');
         assert.equal(await treeElement.isVisible(), false, 'Tree follows the holiday schedule');
+        assert.equal(await snow.isVisible(), false, 'Snow disappears outside the holiday season');
+        assert.equal(await snowToggle.isVisible(), false);
         await page.clock.setFixedTime(new Date('2027-07-15T12:00:00Z'));
         await open('/');
         assert.equal(await garland.isVisible(), false, 'Holiday garland stays hidden outside winter');
         assert.equal(await santa.isVisible(), false, 'Santa stays hidden outside winter');
         assert.equal(await treeElement.isVisible(), false, 'Tree follows the holiday schedule');
+        assert.equal(await snow.isVisible(), false, 'Snow disappears outside the holiday season');
+        assert.equal(await snowToggle.isVisible(), false);
       }
       assert.deepEqual(errors,[],'No uncaught JavaScript errors');
       await page.close();
