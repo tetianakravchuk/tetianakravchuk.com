@@ -27,7 +27,13 @@ async function run() {
         assert.equal(await page.locator('main h1').count(),1,relative);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true,`Layout at ${width}: ${relative}`);
       }
+      await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
       await open('/');
+      const garland = page.locator('.holiday-garland');
+      assert.equal(await garland.isVisible(), true, 'Christmas garland is visible in season');
+      assert.equal(await garland.getAttribute('aria-hidden'), 'true');
+      assert.equal(await garland.evaluate(el => getComputedStyle(el).pointerEvents), 'none');
+      assert.equal(await garland.evaluate(el => el.getBoundingClientRect().bottom <= document.querySelector('.premium-hero-copy').getBoundingClientRect().top), true, 'Garland does not cover hero text');
       assert.equal(await page.evaluate(() => innerWidth), width);
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
       assert.equal(await page.locator('.lang-switch').count(), 0);
@@ -157,6 +163,17 @@ async function run() {
       await open('/projects/ai-agent-evaluation/');
       await page.locator('#scenario').selectOption('malformed');
       await page.waitForFunction(() => /malformed|invalid/i.test(document.querySelector('#schema').textContent));
+      if (width === 390) {
+        await page.clock.setFixedTime(new Date('2027-01-07T12:00:00Z'));
+        await open('/');
+        assert.equal(await garland.isVisible(), true, 'Holiday garland remains through January 7');
+        await page.clock.setFixedTime(new Date('2027-01-08T12:00:00Z'));
+        await open('/');
+        assert.equal(await garland.isVisible(), false, 'Holiday garland hides automatically after January 7');
+        await page.clock.setFixedTime(new Date('2027-07-15T12:00:00Z'));
+        await open('/');
+        assert.equal(await garland.isVisible(), false, 'Holiday garland stays hidden outside winter');
+      }
       assert.deepEqual(errors,[],'No uncaught JavaScript errors');
       await page.close();
       console.log(`Browser flow passed at ${width}px.`);
