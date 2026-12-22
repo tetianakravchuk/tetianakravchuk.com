@@ -37,11 +37,13 @@ async function run() {
       for (const path of routes) {
         const visit = new URL(path, base);
         visit.search = '?keep=a%20b&utm_source=chatgpt.com&utm_source=partner&flag&other=%2B';
-        visit.hash = '#url-cleanup-check';
+        // Academy owns a hash router and normalizes unknown views to #home.
+        const anchor = path === '/academy/' ? '#home' : '#url-cleanup-check';
+        visit.hash = anchor;
         const response = await page.goto(visit.href, { waitUntil: 'domcontentloaded', timeout: 25_000 });
         assert.ok(response?.ok(), path);
         assert.equal(new URL(page.url()).search, '?keep=a%20b&utm_source=partner&flag&other=%2B', path);
-        assert.equal(new URL(page.url()).hash, '#url-cleanup-check', path);
+        assert.equal(new URL(page.url()).hash, anchor, path);
         const tree = page.getByRole('link', { name: 'Download my résumé from the Christmas tree' });
         const snow = page.locator('.holiday-snowfall');
         const dock = page.locator('.holiday-site-dock');
