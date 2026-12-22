@@ -448,9 +448,9 @@
   width: 44px; height: 44px; min-height: 44px;
   background: transparent; border: 0; color: #e8ecf3;
   font: 600 16px/1 sans-serif; cursor: pointer;
-  display: grid; place-items: center;
+  display: flex; align-items: center; justify-content: center;
 }
-.holiday-tree-dismiss:not([hidden])::before { content: ""; grid-area: 1 / 1; width: 22px; height: 22px; border: 1px solid #637889; border-radius: 50%; background: #14212c; box-shadow: 0 2px 6px #0005; z-index: -1; }
+.holiday-tree-dismiss:not([hidden])::before { content: ""; position: absolute; inset: 11px; width: 22px; height: 22px; border: 1px solid #637889; border-radius: 50%; background: #14212c; box-shadow: 0 2px 6px #0005; z-index: -1; }
 .holiday-tree-dismiss:focus-visible { outline: 2px solid #f8d68a; outline-offset: -4px; border-radius: 50%; }
 @media (max-width: 480px) {
   .holiday-tree-slot:not([hidden]) { min-height: 190px; }
