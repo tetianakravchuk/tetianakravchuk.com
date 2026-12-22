@@ -92,51 +92,68 @@
     const main = document.querySelector('main');
     const hero = document.querySelector('.premium-hero');
     const footer = document.querySelector('footer');
-    const house = (style, outer = false) => `<span class="village-house village-house-${style}${outer ? ' village-house-outer' : ''}">
-      <span class="village-chimney"><span class="village-smoke"><i></i><i></i><i></i></span></span>
-      <span class="village-wall">
-        <i class="village-window village-window-a"></i><i class="village-window village-window-b"></i>
-        <i class="village-window village-window-c"></i><i class="village-window village-window-d"></i>
-        <i class="village-door"><b></b></i><i class="village-lantern"></i>
-      </span>
-      <span class="village-roof"><i></i></span><span class="village-attic"></span>
-      <span class="village-roof-snow"></span><span class="village-eaves"></span>
-    </span>`;
-    const fir = (extra = '') => `<span class="village-fir ${extra}"><i></i><b></b></span>`;
-    const reindeer = (lead = false) => `<span class="village-reindeer${lead ? ' village-reindeer-lead' : ''}">
-      <i class="reindeer-tail"></i><i class="reindeer-body"></i>
-      <i class="reindeer-leg reindeer-leg-back"></i><i class="reindeer-leg reindeer-leg-front"></i>
-      <i class="reindeer-neck"></i><i class="reindeer-head"></i><i class="reindeer-ear"></i>
-      <i class="reindeer-antler reindeer-antler-a"></i><i class="reindeer-antler reindeer-antler-b"></i>
-      <i class="reindeer-eye"></i><i class="reindeer-nose"></i><i class="reindeer-collar"></i>
-    </span>`;
-    const flight = `<span class="village-flight-track" aria-hidden="true">
-      <span class="village-flight-art">
-        <span class="village-flight-trail"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="village-sleigh">
-          <span class="village-gift village-gift-green"></span><span class="village-gift village-gift-gold"></span><span class="village-gift village-gift-red"></span>
-          <span class="village-santa"><i class="village-santa-body"></i><i class="village-santa-arm"></i><i class="village-santa-head"></i><i class="village-santa-beard"></i><i class="village-santa-hat"></i><i class="village-santa-eye"></i></span>
-          <span class="village-sleigh-basket"></span><span class="village-sleigh-runner"></span>
-        </span>
-        <span class="village-reins"></span>
-        ${reindeer()}${reindeer(true)}
-      </span>
-    </span>`;
-    const scene = `<div class="holiday-village" aria-hidden="true">
-  <span class="village-moon"></span><span class="village-stars"></span>
-  <span class="village-hills"></span><span class="village-forest"></span>\n  ${flight}
-  <div class="village-street">
-    ${fir('village-fir-outer')}${house('rose', true)}
-    ${house('sage')}${fir('village-fir-small')}
-    ${house('chapel')}${fir('village-fir-small')}
-    ${house('blue')}${house('gold', true)}${fir('village-fir-outer')}
-  </div>
-  <span class="village-snowbank"></span><span class="village-footprints"></span>
+    const scene = `<div class="holiday-village holiday-village-film">
+  <video class="holiday-village-video" aria-hidden="true" muted loop playsinline preload="none"
+    poster="/assets/holiday/christmas-village-poster.webp" data-src="/assets/holiday/christmas-village.mp4"
+    disablepictureinpicture disableremoteplayback></video>
+  <button class="holiday-village-play" type="button" aria-label="Play Christmas village animation" title="Play Christmas village animation"><span aria-hidden="true">▶</span><span class="village-play-text">Play</span></button>
 </div>`;
     if (isHome && hero) hero.insertAdjacentHTML('beforeend', scene);
     else if (footer) footer.insertAdjacentHTML('beforebegin', scene);
     else if (main) main.insertAdjacentHTML('afterend', scene);
     else document.body.insertAdjacentHTML('beforeend', scene);
+    // Autoplay only when the illustration is visible. The static poster is
+    // useful before loading, when autoplay is blocked, and with reduced motion.
+    const village = document.querySelector('.holiday-village-film');
+    const video = village.querySelector('.holiday-village-video');
+    const play = village.querySelector('.holiday-village-play');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false, userPaused = false, explicitPlay = false, failed = false;
+    video.muted = true;
+    video.defaultMuted = true;
+    const updateControl = () => {
+      const playing = !video.paused;
+      const label = playing ? 'Pause Christmas village animation' : 'Play Christmas village animation';
+      play.setAttribute('aria-label', label);
+      play.title = label;
+      play.querySelector('span').textContent = playing ? 'Ⅱ' : '▶';
+      play.querySelector('.village-play-text').textContent = playing ? 'Pause' : 'Play';
+    };
+    const syncVillage = () => {
+      if (failed || !visible || document.hidden || userPaused || (motion.matches && !explicitPlay)) {
+        video.pause();
+        updateControl();
+        return;
+      }
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      video.play().catch(updateControl);
+    };
+    try { userPaused = sessionStorage.getItem('holiday-village-paused') === '1'; } catch { /* optional storage */ }
+    play.addEventListener('click', () => {
+      userPaused = !video.paused;
+      explicitPlay = !userPaused;
+      try { sessionStorage.setItem('holiday-village-paused', userPaused ? '1' : '0'); } catch { /* optional storage */ }
+      syncVillage();
+    });
+    video.addEventListener('play', updateControl);
+    video.addEventListener('pause', updateControl);
+    video.addEventListener('error', () => {
+      failed = true;
+      video.removeAttribute('src');
+      video.load();
+      play.hidden = true;
+    });
+    const motionChanged = () => { explicitPlay = false; syncVillage(); };
+    if (motion.addEventListener) motion.addEventListener('change', motionChanged);
+    else motion.addListener(motionChanged);
+    document.addEventListener('visibilitychange', syncVillage);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting && entries[0].intersectionRatio >= .1;
+        syncVillage();
+      }, {threshold: .1});
+      observer.observe(village);
+    } else { visible = true; syncVillage(); }
     if (!isHome && main) main.insertAdjacentHTML('beforebegin', `<div class="holiday-page-lights" aria-hidden="true"><div class="holiday-page-strands"><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span></div></div>`);
   }
   const decorations = document.querySelectorAll('.holiday-garland, .holiday-santa, .holiday-tree-slot, .holiday-tree, .holiday-snowfall, .holiday-snow-toggle');
