@@ -13,6 +13,9 @@ const allPages = [
 const paths = allPages.map(path => path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, '/'));
 const expectedHash = createHash('sha256').update(fs.readFileSync('assets/resume/Tetiana_Kravchuk_Resume.pdf')).digest('hex');
 const holidayTime = new Date('2026-12-22T12:00:00Z');
+assert.ok(fs.statSync('assets/holiday/christmas-village.mp4').size < 1_000_000, 'Optimized seasonal clip stays below 1 MB');
+assert.ok(fs.statSync('assets/holiday/christmas-village-poster.webp').size < 100_000, 'Lightweight static poster');
+
 
 async function run() {
   const browser = await engine.launch();
@@ -24,7 +27,7 @@ async function run() {
       page.setDefaultTimeout(10_000);
       await page.route('**/*', route => {
         const request = route.request();
-        return new URL(request.url()).origin === new URL(base).origin && request.resourceType() !== 'media'
+        return new URL(request.url()).origin === new URL(base).origin && (request.resourceType() !== 'media' || new URL(request.url()).pathname === '/assets/holiday/christmas-village.mp4')
           ? route.continue() : route.abort();
       });
       const errors = [];
@@ -44,44 +47,34 @@ async function run() {
         const village = page.locator('.holiday-village');
         const lights = path === '/' ? page.locator('.holiday-garland') : page.locator('.holiday-page-lights');
         assert.equal(await village.count(), 1, path);
-        assert.equal(await village.getAttribute('aria-hidden'), 'true', path);
-        assert.equal(await village.locator('.village-house:visible').count(), width <= 720 ? 3 : 5, path);
-        const flight = village.locator('.village-flight-track');
-        assert.equal(await flight.count(), 1, path);
-        assert.equal(await flight.getAttribute('aria-hidden'), 'true', path);
-        assert.equal(await flight.locator('.village-reindeer').count(), 2, path);
-        assert.equal(await flight.locator('.village-gift').count(), 3, path);
-        assert.equal(await flight.locator('.village-santa').isVisible(), true, path);
-        assert.equal(await flight.evaluate(el => getComputedStyle(el).animationName),
-          width <= 720 ? 'village-sleigh-mobile' : 'village-sleigh-flight', path);
-        assert.equal(await flight.evaluate(el => {
-          const art = el.querySelector('.village-flight-art').getBoundingClientRect();
-          const scene = el.closest('.holiday-village').getBoundingClientRect();
-          const roof = el.closest('.holiday-village').querySelector('.village-house-chapel .village-roof-snow').getBoundingClientRect();
-          return art.width <= scene.width && art.bottom < roof.top &&
-            getComputedStyle(el).pointerEvents === 'none';
-        }), true, 'Sleigh fits sky lane and does not block content: ' + path);
-        for (const house of await village.locator('.village-house:visible').all()) {
-          assert.equal(await house.locator('.village-window:visible').count(), 4, path);
-          assert.equal(await house.locator('.village-roof-snow').isVisible(), true, path);
-          assert.equal(await house.locator('.village-attic').isVisible(), true, path);
-          assert.equal(await house.locator('.village-door b').isVisible(), true, path);
-          assert.equal(await house.locator('.village-smoke i').count(), 3, path);
-          assert.equal(await house.locator('.village-smoke i:visible').count(), width <= 720 ? 2 : 3, path);
-          assert.equal(await house.locator('.village-smoke i').first().evaluate(el =>
-            getComputedStyle(el).animationName), width <= 720 ? 'village-smoke-drift-mobile' : 'village-smoke-drift', path);
-          assert.equal(await house.locator('.village-window').first().evaluate(el =>
-            getComputedStyle(el, '::before').animationName), 'village-window-glow', path);
-          assert.equal(await house.locator('.village-chimney').evaluate(el => {
-            const chimney = el.getBoundingClientRect(), scene = el.closest('.holiday-village').getBoundingClientRect();
-            return chimney.top - scene.top >= (innerWidth <= 720 ? 34 : 43);
-          }), true, 'Chimney has smoke headroom: ' + path);
-        }
+        const film = village.locator('.holiday-village-video');
+        const control = village.locator('.holiday-village-play');
+        assert.equal(await film.count(), 1, path);
+        assert.equal(await film.getAttribute('aria-hidden'), 'true', path);
+        assert.equal(await film.getAttribute('poster'), '/assets/holiday/christmas-village-poster.webp', path);
+        assert.equal(await film.getAttribute('data-src'), '/assets/holiday/christmas-village.mp4', path);
+        assert.equal(await film.evaluate(el => el.muted && el.loop && el.playsInline && el.preload === 'none'), true, path);
         assert.equal(await village.evaluate(el => {
+          const box = el.getBoundingClientRect(), frame = el.querySelector('video').getBoundingClientRect();
+          return box.left >= 0 && box.right <= innerWidth && Math.abs(frame.width / frame.height - 16 / 9) < .05 &&
+            getComputedStyle(el).pointerEvents === 'none' && getComputedStyle(el.querySelector('video')).objectFit === 'contain';
+        }), true, 'Whole movie fits viewport with no crop or click blocking: ' + path);
+        assert.equal(await control.evaluate(el => {
           const box = el.getBoundingClientRect();
-          return box.left >= 0 && box.right <= innerWidth && box.height > 100 &&
-            getComputedStyle(el).pointerEvents === 'none';
-        }), true, 'Village fits viewport without blocking content: ' + path);
+          return box.height >= 44 && box.width >= 44 && getComputedStyle(el).pointerEvents === 'auto';
+        }), true, 'Accessible movie control: ' + path);
+        if (path === '/') {
+          await village.scrollIntoViewIfNeeded();
+          await page.waitForFunction(() => {
+            const video = document.querySelector('.holiday-village-video');
+            return !video.paused && video.currentTime > .1 && video.videoWidth === 960 && video.videoHeight === 540;
+          }, null, { timeout: 20_000 });
+          await control.click();
+          assert.equal(await film.evaluate(el => el.paused), true);
+          assert.equal(await control.getAttribute('aria-label'), 'Play Christmas village animation');
+          await control.click();
+          await page.waitForFunction(() => !document.querySelector('.holiday-village-video').paused);
+        }
         assert.equal(await lights.isVisible(), true, path);
         assert.equal(await lights.getAttribute('aria-hidden'), 'true', path);
         assert.equal(await lights.evaluate(el => getComputedStyle(el).pointerEvents), 'none', path);
@@ -120,17 +113,8 @@ async function run() {
         assert.equal(await snow.isVisible(), false, path);
         assert.equal(await lights.locator('.holiday-strand i').first().evaluate(el => getComputedStyle(el).animationName), 'none', path);
         assert.equal(await village.isVisible(), true, path);
-        assert.equal(await flight.evaluate(el => getComputedStyle(el).animationName), 'none', path);
-        assert.equal(await flight.locator('.reindeer-leg').first().evaluate(el => getComputedStyle(el).animationName), 'none', path);
-        assert.equal(await flight.evaluate(el => {
-          const art = el.querySelector('.village-flight-art').getBoundingClientRect();
-          const scene = el.closest('.holiday-village').getBoundingClientRect();
-          return art.left >= scene.left && art.right <= scene.right;
-        }), true, 'Static sleigh fits reduced-motion viewport: ' + path);
-        assert.equal(await village.locator('.village-house:visible .village-smoke i').first().evaluate(el =>
-          getComputedStyle(el).animationName), 'none', path);
-        assert.equal(await village.locator('.village-house:visible .village-window').first().evaluate(el =>
-          getComputedStyle(el, '::before').animationName), 'none', path);
+        await page.waitForFunction(() => document.querySelector('.holiday-village-video').paused);
+        assert.equal(await film.evaluate(el => el.paused), true, path);
         assert.equal(await tree.locator('.holiday-tree-art').evaluate(el => getComputedStyle(el).animationName), 'none', path);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), withDecorations, 'No width change from snow: ' + path);
         await page.emulateMedia({ reducedMotion: 'no-preference' });

@@ -582,295 +582,33 @@ body:not(.premium-home):not(.premium-case) .holiday-flake {
   .holiday-page-lights { height: 27px; }
   .holiday-page-lights .holiday-strand { height: 16px; }
 }
-/* Original Scandinavian-inspired winter street: weathered timber, glowing
-   casement windows, deep snowy gables, layered winter forest and snow drifts. */
-.holiday-village {
+/* A cinematic, original user-provided seasonal illustration. Keep the
+   entire 16:9 composition in view, including on narrow screens. */
+.holiday-village.holiday-village-film {
   position: relative; isolation: isolate; overflow: hidden;
-  box-sizing: border-box; width: min(calc(100% - 32px), 1160px);
-  height: 252px; margin: 24px auto 28px;
-  border-radius: 18px; border: 1px solid #66829855;
-  background: radial-gradient(ellipse at 46% 94%, #98b3c5a0, transparent 62%),
-    radial-gradient(ellipse at 15% 15%, #4b658550, transparent 57%),
-    linear-gradient(180deg,#132b49 0%,#294867 48%,#839fb1 100%);
-  box-shadow: inset 0 1px 0 #ffffff16, 0 6px 22px #0a101d20;
-  pointer-events: none; user-select: none;
+  box-sizing: border-box; width: min(calc(100% - 32px), 960px);
+  height: auto; aspect-ratio: 16 / 9;
+  margin: 24px auto 28px; border-radius: 18px; border: 1px solid #66829855;
+  background: #172b49 url('/assets/holiday/christmas-village-poster.webp') center / contain no-repeat;
+  box-shadow: 0 6px 26px #0a101d30; pointer-events:none; user-select:none;
 }
-.premium-home .holiday-village { height: 268px; margin-top: 28px; margin-bottom: 8px; }
-.village-moon {
-  position: absolute; width: 40px; height: 40px; left: 12%; top: 19px;
-  border-radius: 50%; box-shadow: -9px 5px 0 0 #fff6d7;
-  transform: rotate(-24deg); filter: drop-shadow(0 0 8px #fff5cc80);
+.premium-home .holiday-village.holiday-village-film { margin-top:28px; margin-bottom:8px; }
+.holiday-village-video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; pointer-events:none; }
+.holiday-village-play:not([hidden]) {
+  position:absolute; z-index:2; bottom:12px; right:12px; display:flex; align-items:center; gap:7px;
+  min-height:44px; padding:0 13px; border:1px solid #facf8c80; border-radius:24px;
+  color:#fff3db; background:#152238e8; backdrop-filter:blur(8px);
+  font:600 12px/1 system-ui,sans-serif; pointer-events:auto; cursor:pointer;
+  box-shadow:0 2px 8px #101a2d70;
 }
-.village-stars {
-  position: absolute; inset: 0; opacity: .8;
-  background-image: radial-gradient(circle,#fff8de 0 1px,transparent 1.5px),
-    radial-gradient(circle,#d9edfc 0 1px,transparent 1.6px),
-    radial-gradient(circle,#f2f6f9a0 0 .6px,transparent 1.1px);
-  background-size: 107px 47px, 169px 73px, 61px 37px;
-  background-position: 12px 8px, 55px 18px, 26px 13px;
-  mask-image: linear-gradient(#000 0%,#000 42%,transparent 82%);
-}
-.village-hills {
-  position: absolute; inset: 34% -5% 0;
-  background: radial-gradient(ellipse at 10% 100%,#bdced9 0 39%,transparent 40%),
-    radial-gradient(ellipse at 84% 98%,#d2dde4 0 32%,transparent 33%),
-    radial-gradient(ellipse at 48% 106%,#8ea9be 0 65%,transparent 66%);
-}
-.village-forest { position:absolute; inset: 34% 0 21%; opacity:.48;
-  background: linear-gradient(#57758a,#263f56);
-  clip-path: polygon(0 75%,3% 12%,5% 65%,8% 24%,11% 81%,15% 35%,18% 78%,22% 18%,25% 84%,28% 46%,31% 77%,34% 25%,37% 80%,42% 45%,45% 90%,49% 36%,52% 79%,55% 19%,58% 83%,61% 38%,65% 87%,70% 25%,74% 76%,77% 28%,80% 85%,83% 15%,87% 78%,91% 31%,94% 79%,97% 9%,100% 74%,100% 100%,0 100%);
-}
-.village-street {
-  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-  width: max-content; display: flex; align-items: flex-end; gap: clamp(6px,1.1vw,15px); z-index: 2;
-}
-.village-house {
-  --wall: 110px; --w: 100px; --roof: 62px; --siding:#a75242; --dark:#713a38; --trim:#fff2da;
-  position:relative; display:block; width:var(--w); flex:0 0 var(--w); height:calc(var(--wall) + var(--roof)); filter:drop-shadow(2px 5px 3px #1325385c);
-}
-.village-house-rose { --wall:108px; --w:88px; --roof:53px; --siding:#bd5948; --dark:#813b35; }
-.village-house-sage { --wall:116px; --w:101px; --roof:55px; --siding:#b48a52; --dark:#795736; }
-.village-house-chapel { --wall:135px; --w:112px; --roof:69px; --siding:#a84139; --dark:#742b2b; }
-.village-house-blue { --wall:113px; --w:99px; --roof:59px; --siding:#577f9a; --dark:#36556d; }
-.village-house-gold { --wall:103px; --w:90px; --roof:51px; --siding:#57756b; --dark:#344f48; }
-.village-wall {
-  position:absolute; bottom:0; left:0; width:100%; height:var(--wall); border:1px solid var(--dark); border-radius:2px 2px 0 0;
-  background: repeating-linear-gradient(90deg,#fff0 0 5px,#fff2 5px 6px,#0002 6px 7px),
-    radial-gradient(ellipse at 15% 10%,#ffe1a53a,transparent 50%),
-    linear-gradient(100deg,#fff2,transparent 47%,#251a293b),var(--siding);
-  box-shadow: inset 3px 0 #fff3,inset -6px 0 #2e263338;
-}
-.village-wall::before { content:"";position:absolute;inset:0 0 auto;height:5px;background:#fff1d9;box-shadow:0 2px 0 #51343e50; }
-.village-wall::after { content:"";position:absolute;inset:auto 0 1px;height:7px;background:linear-gradient(#536578,#394858); opacity:.8; }
-.village-window {
-  position:absolute; z-index:1; top:16px; width:21px; height:27px; border:2px solid var(--trim); border-radius:1px;
-  background: linear-gradient(90deg,transparent 44%,#78543c 44% 53%,transparent 53%),
-    linear-gradient(0deg,transparent 44%,#845332 44% 53%,transparent 53%),
-    radial-gradient(ellipse at 30% 32%,#fff9c7 0,#ffe293 50%,#d48a3f 100%);
-  box-shadow: 0 0 0 1px #4a363b70,0 0 12px #ffcc7180,inset 0 0 2px #fff8c5;
-}
-.village-window::after { content:"";position:absolute;height:3px;left:-4px;right:-4px;bottom:-4px;border-radius:3px 3px 0 0;background:#edf3f4;box-shadow:0 2px 0 #62505a55; }
-.village-window-a,.village-window-c {left:13px;}
-.village-window-b,.village-window-d {right:13px;}
-.village-window-c,.village-window-d {top:auto;bottom:12px;height:26px;}
-.village-door { position:absolute;z-index:2;left:50%;bottom:5px;transform:translateX(-50%);
-  width:21px;height:36px;border:2px solid var(--trim);border-radius:3px 3px 0 0;
-  background:repeating-linear-gradient(90deg,#0000 0 5px,#0003 5px 6px),linear-gradient(#284d4c,#18393c);
-}
-.village-door b {position:absolute;top:6px;left:50%;transform:translateX(-50%);height:10px;width:10px;border:3px dotted #8ca56a;border-radius:50%;background:#274b45;}
-.village-door b::after {content:"";position:absolute;bottom:-4px;left:2px;width:4px;height:4px;border-radius:50%;background:#d94b3d;}
-.village-door::after {content:"";position:absolute;right:2px;top:21px;width:3px;height:3px;border-radius:50%;background:#f4d791;}
-.village-lantern {position:absolute;z-index:3;left:calc(50% + 15px);bottom:40px;width:5px;height:8px;border:1px solid #493b36;background:#ffd47d;box-shadow:0 0 10px 3px #f7c66d80;}
-.village-roof { position:absolute;z-index:2;left:-5px;width:calc(100% + 10px);bottom:calc(var(--wall) - 1px);height:var(--roof);
-  clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--dark); }
-.village-roof i {position:absolute;inset:8px 8px 0;clip-path:polygon(50% 0,100% 100%,0 100%);
-  background:repeating-linear-gradient(90deg,#fff0 0 5px,#fff2 5px 6px,#0002 6px 7px),linear-gradient(100deg,#fff1,#251a2920),var(--siding);}
-.village-roof-snow {position:absolute;z-index:4;left:-9px;width:calc(100% + 18px);bottom:calc(var(--wall) - 4px);height:calc(var(--roof) + 6px);
-  background:linear-gradient(140deg,#fff 0%,#e8f1f6 45%,#b3cbdc 100%);
-  clip-path:polygon(49% 0,53% 1%,62% 20%,74% 43%,85% 67%,100% 96%,97% 100%,90% 98%,82% 83%,68% 54%,51% 20%,46% 28%,30% 58%,13% 95%,4% 100%,0 95%,13% 71%,25% 45%,40% 16%);
-}
-.village-attic {position:absolute;z-index:3;left:50%;bottom:calc(var(--wall) + 8px);transform:translateX(-50%);width:14px;height:18px;border:2px solid var(--trim);border-radius:7px 7px 1px 1px;
-  background:linear-gradient(90deg,transparent 45%,#8f562f 45% 55%,transparent 55%),#ffcf7d;box-shadow:0 0 9px #ffc66a7a;}
-.village-eaves {position:absolute;z-index:4;top:calc(var(--roof) - 1px);left:-3px;right:-3px;height:4px;border-radius:30% 35% 45% 35%;background:#f1f7fa;box-shadow:0 2px 1px #4b5d7155;}
-.village-chimney {position:absolute;z-index:1;bottom:calc(var(--wall) + 29px);right:12px;width:12px;height:30px;border-top:6px solid #eaf2f7;
-  background:repeating-linear-gradient(0deg,#695051 0 6px,#9c776b 6px 7px);border-radius:2px 2px 0 0;}
-.village-house-chapel .village-window {width:23px;height:30px;}
-.village-house-chapel .village-door {height:43px;width:25px;}
-.village-house-chapel .village-lantern {bottom:48px;}
-.village-house-chapel .village-attic {width:18px;height:23px;bottom:calc(var(--wall) + 12px);}
-.village-fir {position:relative;display:block;flex:0 0 60px;width:60px;height:117px;filter:drop-shadow(2px 4px 2px #1a30495e);}
-.village-fir::before,.village-fir::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#305f63,#173c40);clip-path:polygon(50% 0,66% 25%,61% 24%,79% 48%,71% 45%,89% 69%,79% 66%,100% 92%,57% 91%,57% 100%,44% 100%,44% 91%,0 92%,21% 66%,11% 69%,29% 45%,21% 48%,39% 24%,34% 25%);}
-.village-fir::after {background:linear-gradient(118deg,#f6f9f8,#c4dae0 65%,#93b0bd);clip-path:polygon(50% 0,66% 25%,59% 23%,50% 10%,41% 23%,34% 25%,21% 48%,29% 45%,49% 38%,71% 45%,79% 48%,74% 52%,50% 47%,26% 52%,21% 48%,11% 69%,21% 66%,49% 62%,79% 66%,89% 69%,80% 72%,50% 69%,20% 72%,11% 69%,0 92%,9% 87%,50% 81%,91% 87%,100% 92%,92% 93%,50% 87%,8% 93%); }
-.village-fir i,.village-fir b {position:absolute;z-index:2;width:3px;height:3px;border-radius:50%;background:#fff1a3;box-shadow:0 0 5px 2px #ffcc6c8a, -8px 20px #ffd388, 9px 29px #ffefb3,-12px 44px #ffc86a, 12px 50px #fff1b0;left:50%;top:25%;}
-.village-fir b {top:60%;left:37%;box-shadow:12px 5px #ffd888,-6px 12px #ffe4a4;}
-.village-fir-small {flex-basis:37px;width:37px;height:84px;}
-.village-snowbank {position:absolute;z-index:3;bottom:-10px;left:-4%;width:108%;height:49px;border-radius:49% 51% 0 0;
-  background:radial-gradient(ellipse at 60% 0,#fff 0 8%,transparent 40%),linear-gradient(174deg,#f5f9fd 0%,#dceaf2 48%,#a6c2d6 100%);
-  box-shadow:0 -3px 8px #d7e5f240;}
-.village-footprints {position:absolute;z-index:4;bottom:8px;left:42%;height:3px;width:8px;border-radius:50%;background:#8ea8be5c;transform:rotate(-12deg);box-shadow:18px -4px #8ea8be59,34px 0 #8ea8be59,52px -5px #8ea8be55,69px -2px #8ea8be50,86px -6px #8ea8be50;}
+.holiday-village-play:focus-visible { outline:2px solid #ffe5aa; outline-offset:2px; }
+.holiday-village-play span:first-child {font-size:14px;}
 @media(max-width:720px) {
-  .holiday-village,.premium-home .holiday-village {width:calc(100% - 24px);height:200px;margin-top:18px;margin-bottom:18px;border-radius:14px;}
-  .village-street {gap:5px;bottom:20px;}
-  .village-house-outer,.village-fir-outer {display:none;}
-  .village-house {--w:68px;--wall:83px;--roof:43px;}
-  .village-house-chapel {--w:79px;--wall:100px;--roof:51px;}
-  .village-window,.village-house-chapel .village-window {width:14px;height:20px;top:10px;}
-  .village-window-c,.village-window-d,.village-house-chapel .village-window-c,.village-house-chapel .village-window-d {top:auto;bottom:9px;height:19px;}
-  .village-window-a,.village-window-c {left:6px;} .village-window-b,.village-window-d {right:6px;}
-  .village-door {width:15px;height:26px;} .village-house-chapel .village-door {width:17px;height:32px;}
-  .village-door b {width:7px;height:7px;border-width:2px;} .village-door::after {top:16px;}
-  .village-lantern,.village-house-chapel .village-lantern {left:calc(50% + 10px);bottom:32px;width:4px;height:6px;}
-  .village-attic,.village-house-chapel .village-attic {width:12px;height:15px;bottom:calc(var(--wall) + 4px);}
-  .village-chimney {bottom:calc(var(--wall) + 18px);height:21px;width:9px;right:9px;border-top-width:4px;}
-  .village-fir-small {flex-basis:24px;width:24px;height:61px;}
-  .village-fir i,.village-fir b {width:2px;height:2px;box-shadow:-3px 9px #ffd388,3px 17px #ffefb3,-4px 25px #ffc86a,4px 32px #fff1b0;}
-  .village-fir b {display:none;}
-  .village-moon {width:26px;height:26px;left:10%;top:13px;box-shadow:-6px 4px 0 #fff6d7;}
-  .village-snowbank {height:34px;}
-}
-/* The village comes alive without flashing or unsettling movement. All
-   animated pixels stay in the ornamental scene; the buildings remain still. */
-.holiday-village { height: 284px; }
-.premium-home .holiday-village { height: 294px; }
-.village-smoke {
-  position: absolute; top: -8px; left: 50%; width: 0; height: 0;
-  pointer-events: none;
-}
-.village-smoke i {
-  position: absolute; top: 0; left: -7px; width: 14px; height: 12px;
-  border-radius: 52% 48% 47% 53%;
-  background: radial-gradient(ellipse at 38% 54%, #dbe9f3be 0%, #dce8f28c 25%, #ccddeb44 53%, transparent 75%);
-  opacity: 0;
-  transform-origin: 50% 70%;
-  animation: village-smoke-drift 9.6s linear infinite;
-}
-.village-smoke i:nth-child(2) { animation-delay: -3.2s; }
-.village-smoke i:nth-child(3) { animation-delay: -6.4s; }
-.village-house-rose .village-smoke { --smoke-wind: 23px; }
-.village-house-sage .village-smoke { --smoke-wind: 32px; }
-.village-house-chapel .village-smoke { --smoke-wind: 26px; }
-.village-house-blue .village-smoke { --smoke-wind: 29px; }
-.village-house-gold .village-smoke { --smoke-wind: 20px; }
-@keyframes village-smoke-drift {
-  0% { opacity: 0; transform: translate(0, 2px) scale(.48); }
-  18% { opacity: .76; transform: translate(2px, -8px) scale(.86); }
-  42% { opacity: .61; transform: translate(9px, -19px) scale(1.28); }
-  70% { opacity: .34; transform: translate(16px, -31px) scale(1.8); }
-  100% { opacity: 0; transform: translate(var(--smoke-wind, 26px), -43px) scale(2.4); }
-}
-/* Keep the pane and mullions fully lit. Only an additional soft halo
-   brightens and fades, so no window ever blinks dark. */
-.village-window::before, .village-attic::before {
-  content: ""; position: absolute; inset: -9px; border-radius: 35%;
-  background: radial-gradient(ellipse, #fff0ad60 0%, #ffca6555 30%, #ffbe5730 49%, transparent 73%);
-  opacity: .42; pointer-events: none;
-  animation: village-window-glow 6.8s ease-in-out infinite alternate;
-}
-.village-window-b::before { animation-delay: -2.1s; }
-.village-window-c::before { animation-delay: -3.3s; }
-.village-window-d::before { animation-delay: -4.9s; }
-.village-attic::before { animation-delay: -1.4s; }
-.village-house-sage .village-window::before { animation-duration: 8.7s; }
-.village-house-blue .village-window::before { animation-duration: 7.9s; }
-.village-house-gold .village-window::before { animation-duration: 9.1s; }
-@keyframes village-window-glow {
-  from { opacity: .18; }
-  to { opacity: .86; }
-}
-@media (max-width: 720px) {
-  .holiday-village,.premium-home .holiday-village { height: 222px; }
-  .village-smoke i { width: 10px; height: 10px; left: -5px; animation-name: village-smoke-drift-mobile; animation-duration: 8.4s; }
-  .village-smoke i:nth-child(2) { animation-delay: -4.2s; }
-  .village-smoke i:nth-child(3) { display: none; }
-  .village-window::before,.village-attic::before { inset: -5px; }
-}
-@keyframes village-smoke-drift-mobile {
-  0% { opacity: 0; transform: translate(0, 2px) scale(.5); }
-  20% { opacity: .75; transform: translate(2px,-7px) scale(.85); }
-  45% { opacity: .56; transform: translate(6px,-16px) scale(1.3); }
-  72% { opacity: .28; transform: translate(10px,-25px) scale(1.7); }
-  100% { opacity: 0; transform: translate(16px,-33px) scale(2); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .village-smoke i { animation: none; opacity: 0; }
-  .village-window::before, .village-attic::before { animation: none; opacity: .45; }
+  .holiday-village.holiday-village-film,.premium-home .holiday-village.holiday-village-film {
+    width:calc(100% - 24px); margin-top:18px; margin-bottom:18px; border-radius:14px;
+  }
+  .holiday-village-play:not([hidden]) { right:5px; bottom:5px; width:44px; padding:0; justify-content:center; }
+  .village-play-text { display:none; }
 }
 @media (prefers-reduced-motion: reduce) { .holiday-strand i { animation: none; opacity: 1; } }
-/* A little original miniature sleigh team, drawn entirely in CSS. The
-   flight has its own sky lane, separate from the smoke and house roofs. */
-.holiday-village { height: 348px; }
-.premium-home .holiday-village { height: 358px; }
-.village-flight-track {
-  --sleigh-width: 310px; --sleigh-scale: 1;
-  position: absolute; z-index: 1; top: 12px; left: 0; width: 100%; height: 82px;
-  pointer-events: none; user-select: none;
-  animation: village-sleigh-flight 24s linear infinite;
-  animation-delay: -8s;
-}
-.village-flight-art {
-  position: absolute; width: 310px; height: 80px; left: 0; top: 0;
-  transform: scale(var(--sleigh-scale)); transform-origin: top left;
-}
-@keyframes village-sleigh-flight {
-  0% { transform: translateX(calc(-1 * var(--sleigh-width))) translateY(3px); opacity: 0; }
-  10% { opacity: 1; }
-  28% { transform: translateX(16%) translateY(-2px); }
-  58% { transform: translateX(48%) translateY(4px); }
-  86% { opacity: 1; }
-  100% { transform: translateX(100%) translateY(-2px); opacity: 0; }
-}
-.village-flight-trail { position:absolute; left:0; top:30px; width:42px; height:29px; }
-.village-flight-trail i { position:absolute; width:6px; height:6px; border-radius:50%;
-  background:#fff1b8; box-shadow:0 0 6px 2px #f9d3779c; opacity:.7;
-  animation:village-trail-twinkle 2.7s ease-in-out infinite alternate; }
-.village-flight-trail i:nth-child(1) { left:3px;top:14px;width:3px;height:3px;animation-delay:-1.4s; }
-.village-flight-trail i:nth-child(2) { left:15px;top:25px;width:3px;height:3px;animation-delay:-.7s; }
-.village-flight-trail i:nth-child(3) { left:23px;top:3px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);width:10px;height:10px;animation-delay:-1.9s; }
-.village-flight-trail i:nth-child(4) { left:35px;top:17px;width:4px;height:4px;animation-delay:-.3s; }
-.village-flight-trail i:nth-child(5) { left:10px;top:2px;width:2px;height:2px;animation-delay:-2.4s; }
-@keyframes village-trail-twinkle { from { opacity:.25; } to { opacity:.95; } }
-.village-sleigh { position:absolute; left:28px;top:7px;width:109px;height:70px;filter:drop-shadow(0 2px 2px #08182790); }
-.village-sleigh-basket { position:absolute; z-index:4; left:8px;top:38px;width:95px;height:22px;
-  border:2px solid #e6b86f;border-radius:3px 4px 19px 12px;
-  background:linear-gradient(172deg,#d96852 0%,#ae383a 43%,#7a2433 100%);
-  box-shadow:inset 0 2px 0 #ffe1a9a0,inset 0 -4px 0 #6126316b; }
-.village-sleigh-basket::after { content:"";position:absolute;inset:5px 10px auto;height:5px;border-bottom:1px solid #f9d596;border-radius:50%; }
-.village-sleigh-runner { position:absolute;z-index:2;left:5px;top:56px;width:104px;height:12px;
-  border-bottom:3px solid #f4cd8d;border-right:3px solid #f4cd8d;border-radius:0 0 16px 6px; }
-.village-sleigh-runner::before,.village-sleigh-runner::after {content:"";position:absolute;top:0;width:3px;height:9px;background:#dbae68;}
-.village-sleigh-runner::before {left:20px;}.village-sleigh-runner::after {right:24px;}
-.village-gift { position:absolute; z-index:3; width:21px;height:21px;border:1px solid #fff3;
-  background:linear-gradient(120deg,#fff2,transparent 52%,#0003),var(--gift);border-radius:2px; }
-.village-gift::before { content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,#f5daa0 40% 58%,transparent 58%),linear-gradient(0deg,transparent 44%,#f5daa0 44% 58%,transparent 58%); }
-.village-gift::after { content:"";position:absolute;width:12px;height:5px;left:50%;top:-5px;transform:translateX(-50%);border:1.5px solid #f5daa0;border-radius:50% 50% 0 0; }
-.village-gift-green { --gift:#386d65;left:7px;top:22px;transform:rotate(-9deg); }
-.village-gift-gold { --gift:#be8854;left:24px;top:12px;width:19px;height:26px;transform:rotate(5deg); }
-.village-gift-red { --gift:#a54e5e;left:39px;top:26px;width:19px;height:18px;transform:rotate(-4deg); }
-.village-santa { position:absolute;z-index:3;left:53px;top:1px;width:40px;height:49px; }
-.village-santa-body { position:absolute;left:5px;top:24px;width:24px;height:22px;border-radius:48% 48% 30% 30%;background:linear-gradient(120deg,#e97760,#b82d3e);border-bottom:4px solid #f6eee2; }
-.village-santa-arm { position:absolute;left:22px;top:30px;width:18px;height:8px;border-radius:6px;transform:rotate(-12deg);background:linear-gradient(90deg,#c54242 0 60%,#f7eee3 60% 80%,#4b373d 80%); }
-.village-santa-head {position:absolute;z-index:2;left:13px;top:11px;width:18px;height:18px;border-radius:48%;background:#efb99b;box-shadow:2px 1px 0 #da9985;}
-.village-santa-beard {position:absolute;z-index:3;left:10px;top:19px;width:23px;height:15px;border-radius:18% 23% 52% 48%;background:linear-gradient(130deg,#fff8eb,#d9dce3);clip-path:polygon(0 0,26% 22%,46% 10%,63% 24%,100% 3%,88% 66%,66% 100%,41% 94%,17% 70%);}
-.village-santa-hat {position:absolute;z-index:4;left:9px;top:2px;width:23px;height:14px;background:#c94649;border-bottom:4px solid #fff6e5;border-radius:90% 10% 0 0;transform:rotate(-9deg);}
-.village-santa-hat::after {content:"";position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;background:#fff6e5;}
-.village-santa-eye {position:absolute;z-index:5;left:25px;top:17px;width:2.5px;height:2.5px;border-radius:50%;background:#463532;}
-.village-reins {position:absolute;z-index:2;left:118px;top:39px;width:167px;height:12px;border-top:1px solid #eac182;border-radius:50%;transform:rotate(-3deg);opacity:.85;}
-.village-reindeer {position:absolute;left:141px;top:5px;width:77px;height:66px;filter:drop-shadow(1px 2px 2px #08182785);}
-.village-reindeer-lead {left:225px;top:0;}
-.reindeer-body {position:absolute;z-index:2;left:12px;top:29px;width:44px;height:20px;border-radius:50%;background:linear-gradient(160deg,#c9a071,#966443 70%,#79533f);}
-.reindeer-body::after {content:"";position:absolute;right:2px;bottom:3px;width:14px;height:7px;border-radius:50%;background:#e9c39a88;}
-.reindeer-tail {position:absolute;left:6px;top:28px;width:12px;height:8px;border-radius:80% 10% 60% 20%;background:#b7865e;transform:rotate(28deg);}
-.reindeer-neck {position:absolute;z-index:3;left:45px;top:19px;width:12px;height:22px;border-radius:45%;background:linear-gradient(90deg,#a87851,#d8af7d);transform:rotate(-21deg);}
-.reindeer-head {position:absolute;z-index:4;left:48px;top:14px;width:22px;height:15px;border-radius:56% 70% 45% 28%;background:linear-gradient(#cda477,#a77851);}
-.reindeer-ear {position:absolute;z-index:3;left:44px;top:11px;width:11px;height:6px;border-radius:75% 15% 70% 25%;background:#c59a70;transform:rotate(35deg);}
-.reindeer-antler {position:absolute;z-index:2;top:1px;left:51px;width:11px;height:17px;border-left:2px solid #ecd0a2;border-top:2px solid #ecd0a2;border-radius:40% 0 0 50%;transform:rotate(-16deg);}
-.reindeer-antler::before,.reindeer-antler::after {content:"";position:absolute;width:6px;height:7px;border-right:1.5px solid #ecd0a2;border-top:1.5px solid #ecd0a2;border-radius:0 50% 0 0;transform:rotate(18deg);}
-.reindeer-antler::before {left:-6px;top:3px;}.reindeer-antler::after {left:3px;top:-3px;}
-.reindeer-antler-b {left:59px;top:3px;transform:rotate(15deg) scale(.77);opacity:.8;}
-.reindeer-eye {position:absolute;z-index:5;left:61px;top:18px;width:3px;height:3px;border-radius:50%;background:#302e36;box-shadow:1px 0 #ffdfb1;}
-.reindeer-nose {position:absolute;z-index:5;left:68px;top:23px;width:6px;height:5px;border-radius:50%;background:#543e40;}
-.village-reindeer-lead .reindeer-nose {background:#ef655c;box-shadow:0 0 7px #ff8b69;}
-.reindeer-collar {position:absolute;z-index:4;left:46px;top:29px;width:14px;height:4px;transform:rotate(17deg);background:#ad3e43;border-bottom:1px solid #f1c27c;border-radius:1px;}
-.reindeer-leg {position:absolute;z-index:1;top:43px;width:27px;height:9px;border-left:4px solid #996b4b;border-bottom:4px solid #996b4b;border-radius:0 0 0 50%;transform-origin:4px 0;animation:village-deer-leg 1.5s ease-in-out infinite alternate;}
-.reindeer-leg::after {content:"";position:absolute;right:0;bottom:-4px;width:6px;height:4px;background:#554147;border-radius:1px;}
-.reindeer-leg-back {left:22px;transform:scaleX(-1) rotate(-12deg);animation-name:village-deer-leg-back;}
-.reindeer-leg-front {left:43px;transform:rotate(-15deg);}
-.village-reindeer-lead .reindeer-leg {animation-delay:-.75s;}
-@keyframes village-deer-leg {from {transform:rotate(-12deg);}to {transform:rotate(19deg);}}
-@keyframes village-deer-leg-back {from {transform:scaleX(-1) rotate(-12deg);}to {transform:scaleX(-1) rotate(24deg);}}
-@media(max-width:720px) {
-  .holiday-village,.premium-home .holiday-village {height:274px;}
-  .village-flight-track {--sleigh-width: 205px;--sleigh-scale:.66;top:12px;height:55px;animation-name:village-sleigh-mobile;animation-duration:17s;animation-delay:-5s;}
-}
-@keyframes village-sleigh-mobile {
-  0% {transform:translateX(6px) translateY(3px);opacity:0;}
-  8% {opacity:1;}
-  48% {transform:translateX(calc((100% - var(--sleigh-width)) * .48)) translateY(-2px);}
-  91% {opacity:1;}
-  100% {transform:translateX(calc(100% - var(--sleigh-width) - 6px)) translateY(3px);opacity:0;}
-}
-@media(prefers-reduced-motion:reduce) {
-  .village-flight-track {animation:none;transform:translateX(calc((100% - var(--sleigh-width)) / 2));opacity:1;}
-  .village-flight-trail i,.reindeer-leg {animation:none;}
-}
 @media print { .holiday-page-lights, .holiday-village { display: none; } }
