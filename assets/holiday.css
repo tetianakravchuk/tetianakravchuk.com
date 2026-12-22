@@ -582,112 +582,131 @@ body:not(.premium-home):not(.premium-case) .holiday-flake {
   .holiday-page-lights { height: 27px; }
   .holiday-page-lights .holiday-strand { height: 16px; }
 }
-/* Miniature snowy village: jewel-toned cottages, warm lit windows, snowy
-   evergreen trees, soft hills and starlight, in a dedicated decorative strip. */
+/* Original Scandinavian-inspired winter street: weathered timber, glowing
+   casement windows, deep snowy gables, layered winter forest and snow drifts. */
 .holiday-village {
   position: relative; isolation: isolate; overflow: hidden;
   box-sizing: border-box; width: min(calc(100% - 32px), 1160px);
-  height: 182px; margin: 24px auto 28px;
+  height: 252px; margin: 24px auto 28px;
   border-radius: 18px; border: 1px solid #66829855;
-  background: radial-gradient(ellipse at 50% 100%, #7292a15c, transparent 62%),
-    linear-gradient(180deg, #101c33 0%, #233c55 62%, #738b9a 100%);
+  background: radial-gradient(ellipse at 46% 94%, #98b3c5a0, transparent 62%),
+    radial-gradient(ellipse at 15% 15%, #4b658550, transparent 57%),
+    linear-gradient(180deg,#132b49 0%,#294867 48%,#839fb1 100%);
   box-shadow: inset 0 1px 0 #ffffff16, 0 6px 22px #0a101d20;
   pointer-events: none; user-select: none;
 }
-.premium-home .holiday-village { height: 195px; margin-top: 28px; margin-bottom: 8px; }
+.premium-home .holiday-village { height: 268px; margin-top: 28px; margin-bottom: 8px; }
 .village-moon {
-  position: absolute; width: 30px; height: 30px; left: 12%; top: 14px;
-  border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffaf1 0%, #e1e8ed 70%);
-  box-shadow: 0 0 28px #e9f2ff65;
+  position: absolute; width: 40px; height: 40px; left: 12%; top: 19px;
+  border-radius: 50%; box-shadow: -9px 5px 0 0 #fff6d7;
+  transform: rotate(-24deg); filter: drop-shadow(0 0 8px #fff5cc80);
 }
 .village-stars {
-  position: absolute; top: 18px; left: 50%; width: 2px; height: 2px;
-  background: #e9f1ff; border-radius: 50%; opacity: .82;
-  box-shadow: -156px 2px #fff, -116px 27px #dceeff, -79px -7px #fff, -46px 10px #fff,
-    29px 10px #fff, 65px 1px #fff, 105px 12px #deeaff, 175px 24px #fff,
-    -216px 30px #deeaff, 227px 5px #fff, 271px 39px #dceeff;
+  position: absolute; inset: 0; opacity: .8;
+  background-image: radial-gradient(circle,#fff8de 0 1px,transparent 1.5px),
+    radial-gradient(circle,#d9edfc 0 1px,transparent 1.6px),
+    radial-gradient(circle,#f2f6f9a0 0 .6px,transparent 1.1px);
+  background-size: 107px 47px, 169px 73px, 61px 37px;
+  background-position: 12px 8px, 55px 18px, 26px 13px;
+  mask-image: linear-gradient(#000 0%,#000 42%,transparent 82%);
 }
 .village-hills {
-  position: absolute; inset: 45% -5% 0; opacity: .72;
-  background: radial-gradient(ellipse at 18% 82%, #d2e1ea 0 38%, transparent 39%),
-    radial-gradient(ellipse at 79% 90%, #e6eff4 0 35%, transparent 36%),
-    radial-gradient(ellipse at 52% 108%, #a9c4d3 0 60%, transparent 61%);
+  position: absolute; inset: 34% -5% 0;
+  background: radial-gradient(ellipse at 10% 100%,#bdced9 0 39%,transparent 40%),
+    radial-gradient(ellipse at 84% 98%,#d2dde4 0 32%,transparent 33%),
+    radial-gradient(ellipse at 48% 106%,#8ea9be 0 65%,transparent 66%);
+}
+.village-forest { position:absolute; inset: 34% 0 21%; opacity:.48;
+  background: linear-gradient(#57758a,#263f56);
+  clip-path: polygon(0 75%,3% 12%,5% 65%,8% 24%,11% 81%,15% 35%,18% 78%,22% 18%,25% 84%,28% 46%,31% 77%,34% 25%,37% 80%,42% 45%,45% 90%,49% 36%,52% 79%,55% 19%,58% 83%,61% 38%,65% 87%,70% 25%,74% 76%,77% 28%,80% 85%,83% 15%,87% 78%,91% 31%,94% 79%,97% 9%,100% 74%,100% 100%,0 100%);
 }
 .village-street {
-  position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%);
-  width: max-content; display: flex; align-items: flex-end; gap: clamp(10px, 2vw, 25px);
-  z-index: 2;
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  width: max-content; display: flex; align-items: flex-end; gap: clamp(6px,1.1vw,15px); z-index: 2;
 }
-.village-house { --wall: 62px; --w: 82px; --roof: 48px; --siding: #a75f62; --trim: #f0dbbd;
-  position: relative; display: block; flex: 0 0 var(--w); width: var(--w); height: calc(var(--wall) + var(--roof)); filter: drop-shadow(2px 4px 4px #15213160); }
-.village-house-sage { --wall: 68px; --w: 77px; --siding: #577e78; --roof: 42px; }
-.village-house-chapel { --wall: 81px; --w: 66px; --siding: #c6ad90; --roof: 60px; --trim: #f6e9ce; }
-.village-house-blue { --wall: 60px; --w: 82px; --siding: #506e97; --roof: 47px; }
-.village-house-gold { --wall: 66px; --w: 74px; --siding: #bf9458; --roof: 43px; }
+.village-house {
+  --wall: 110px; --w: 100px; --roof: 62px; --siding:#a75242; --dark:#713a38; --trim:#fff2da;
+  position:relative; display:block; width:var(--w); flex:0 0 var(--w); height:calc(var(--wall) + var(--roof)); filter:drop-shadow(2px 5px 3px #1325385c);
+}
+.village-house-rose { --wall:108px; --w:88px; --roof:53px; --siding:#bd5948; --dark:#813b35; }
+.village-house-sage { --wall:116px; --w:101px; --roof:55px; --siding:#b48a52; --dark:#795736; }
+.village-house-chapel { --wall:135px; --w:112px; --roof:69px; --siding:#a84139; --dark:#742b2b; }
+.village-house-blue { --wall:113px; --w:99px; --roof:59px; --siding:#577f9a; --dark:#36556d; }
+.village-house-gold { --wall:103px; --w:90px; --roof:51px; --siding:#57756b; --dark:#344f48; }
 .village-wall {
-  position: absolute; inset: auto 0 0; height: var(--wall); border: 1px solid #263b4e80; border-radius: 2px;
-  background: repeating-linear-gradient(0deg, transparent 0 7px, #14273322 8px 9px),
-    linear-gradient(100deg, #ffffff2c, transparent 65%, #12253440), var(--siding);
-  box-shadow: inset 1px 0 #ffffff44, inset -5px 0 #0d1b3530;
+  position:absolute; bottom:0; left:0; width:100%; height:var(--wall); border:1px solid var(--dark); border-radius:2px 2px 0 0;
+  background: repeating-linear-gradient(90deg,#fff0 0 5px,#fff2 5px 6px,#0002 6px 7px),
+    radial-gradient(ellipse at 15% 10%,#ffe1a53a,transparent 50%),
+    linear-gradient(100deg,#fff2,transparent 47%,#251a293b),var(--siding);
+  box-shadow: inset 3px 0 #fff3,inset -6px 0 #2e263338;
 }
-.village-wall::before {
-  content: ""; position: absolute; inset: 0 4px auto; height: 5px;
-  background: radial-gradient(circle at 3px 2px, #ffedbd 0 1.5px, transparent 2px) 0 0/11px 5px repeat-x;
-  filter: drop-shadow(0 0 3px #ffd78a);
-}
+.village-wall::before { content:"";position:absolute;inset:0 0 auto;height:5px;background:#fff1d9;box-shadow:0 2px 0 #51343e50; }
+.village-wall::after { content:"";position:absolute;inset:auto 0 1px;height:7px;background:linear-gradient(#536578,#394858); opacity:.8; }
 .village-window {
-  position: absolute; top: 14px; width: 15px; height: 20px; border-radius: 2px;
-  border: 2px solid var(--trim);
-  background: linear-gradient(90deg, transparent 43%, #644330 44% 54%, transparent 55%),
-    linear-gradient(0deg, transparent 47%, #644330 48% 56%, transparent 57%), #ffd489;
-  box-shadow: 0 0 9px #ffbc6d8a, inset 0 0 4px #fef0bf;
+  position:absolute; z-index:1; top:16px; width:21px; height:27px; border:2px solid var(--trim); border-radius:1px;
+  background: linear-gradient(90deg,transparent 44%,#78543c 44% 53%,transparent 53%),
+    linear-gradient(0deg,transparent 44%,#845332 44% 53%,transparent 53%),
+    radial-gradient(ellipse at 30% 32%,#fff9c7 0,#ffe293 50%,#d48a3f 100%);
+  box-shadow: 0 0 0 1px #4a363b70,0 0 12px #ffcc7180,inset 0 0 2px #fff8c5;
 }
-.village-window-a { left: 9px; }
-.village-window-b { right: 9px; }
-.village-door { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-  width: 14px; height: 24px; border: 1px solid var(--trim); border-radius: 6px 6px 0 0;
-  background: linear-gradient(90deg,#3a4b50,#223540); }
-.village-door::after { content: ""; position: absolute; right: 2px; top: 12px; width: 3px; height: 3px; border-radius: 50%; background: #eacf85; }
-.village-roof {
-  position: absolute; z-index: 2; left: -6px; width: calc(100% + 12px);
-  bottom: calc(var(--wall) - 3px); height: var(--roof);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background: repeating-linear-gradient(0deg, transparent 0 7px, #071c2b4d 8px 9px),
-    linear-gradient(110deg, #753e4c 0%, #3d4555 52%, #252e42 100%);
+.village-window::after { content:"";position:absolute;height:3px;left:-4px;right:-4px;bottom:-4px;border-radius:3px 3px 0 0;background:#edf3f4;box-shadow:0 2px 0 #62505a55; }
+.village-window-a,.village-window-c {left:13px;}
+.village-window-b,.village-window-d {right:13px;}
+.village-window-c,.village-window-d {top:auto;bottom:12px;height:26px;}
+.village-door { position:absolute;z-index:2;left:50%;bottom:5px;transform:translateX(-50%);
+  width:21px;height:36px;border:2px solid var(--trim);border-radius:3px 3px 0 0;
+  background:repeating-linear-gradient(90deg,#0000 0 5px,#0003 5px 6px),linear-gradient(#284d4c,#18393c);
 }
-.village-roof i { position: absolute; inset: 0; background: linear-gradient(150deg,#ffffff,#e5edf4 65%,#b7ccd9); clip-path: polygon(50% 0, 100% 100%, 94% 100%, 54% 22%, 45% 30%, 7% 100%, 0 100%); }
-.village-chimney { position: absolute; bottom: calc(var(--wall) + 21px); right: 12px; width: 10px; height: 20px; background: #75545a; border-top: 4px solid #e7eef3; border-radius: 1px; }
-.village-house-chapel .village-roof { background: linear-gradient(115deg, #43556a, #253549); }
-.village-house-chapel .village-window { top: 18px; height: 26px; border-radius: 8px 8px 1px 1px; }
-.village-house-chapel .village-door { height: 29px; }
-.village-house-chapel .village-chimney { display: none; }
-.village-steeple-star { position: absolute; z-index: 3; top: -13px; left: 50%; transform: translateX(-50%); font-size: 21px; color: #ffe7aa; text-shadow: 0 0 10px #ffd784; }
-.village-fir {
-  position: relative; width: 57px; height: 98px; flex: 0 0 57px; display: block;
-  background: repeating-linear-gradient(150deg, #dbecec8f 0px 2px, transparent 3px 13px),
-    linear-gradient(100deg, #325e5f, #163e46 75%);
-  clip-path: polygon(50% 0, 69% 28%, 63% 28%, 83% 54%, 73% 52%, 100% 89%, 58% 88%, 58% 100%, 42% 100%, 42% 88%, 0 89%, 27% 52%, 17% 54%, 37% 28%, 31% 28%);
+.village-door b {position:absolute;top:6px;left:50%;transform:translateX(-50%);height:10px;width:10px;border:3px dotted #8ca56a;border-radius:50%;background:#274b45;}
+.village-door b::after {content:"";position:absolute;bottom:-4px;left:2px;width:4px;height:4px;border-radius:50%;background:#d94b3d;}
+.village-door::after {content:"";position:absolute;right:2px;top:21px;width:3px;height:3px;border-radius:50%;background:#f4d791;}
+.village-lantern {position:absolute;z-index:3;left:calc(50% + 15px);bottom:40px;width:5px;height:8px;border:1px solid #493b36;background:#ffd47d;box-shadow:0 0 10px 3px #f7c66d80;}
+.village-roof { position:absolute;z-index:2;left:-5px;width:calc(100% + 10px);bottom:calc(var(--wall) - 1px);height:var(--roof);
+  clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--dark); }
+.village-roof i {position:absolute;inset:8px 8px 0;clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:repeating-linear-gradient(90deg,#fff0 0 5px,#fff2 5px 6px,#0002 6px 7px),linear-gradient(100deg,#fff1,#251a2920),var(--siding);}
+.village-roof-snow {position:absolute;z-index:4;left:-9px;width:calc(100% + 18px);bottom:calc(var(--wall) - 4px);height:calc(var(--roof) + 6px);
+  background:linear-gradient(140deg,#fff 0%,#e8f1f6 45%,#b3cbdc 100%);
+  clip-path:polygon(49% 0,53% 1%,62% 20%,74% 43%,85% 67%,100% 96%,97% 100%,90% 98%,82% 83%,68% 54%,51% 20%,46% 28%,30% 58%,13% 95%,4% 100%,0 95%,13% 71%,25% 45%,40% 16%);
 }
-.village-fir-small { width: 37px; height: 67px; flex-basis: 37px; }
-.village-snowbank {
-  position: absolute; z-index: 3; bottom: -6px; left: -4%; width: 108%; height: 36px;
-  border-radius: 52% 45% 0 0;
-  background: radial-gradient(ellipse at 20% 0, #fff8 0%, transparent 52%), linear-gradient(#f8fcff, #c1d7e4);
-  box-shadow: 0 -2px 4px #ffffff42;
-}
-@media (max-width: 720px) {
-  .holiday-village, .premium-home .holiday-village { width: calc(100% - 24px); height: 153px; margin-top: 18px; margin-bottom: 18px; border-radius: 14px; }
-  .village-street { gap: 9px; bottom: 12px; }
-  .village-house-outer, .village-fir-outer { display: none; }
-  .village-house { --w: 66px; --wall: 53px; --roof: 36px; }
-  .village-house-chapel { --w: 54px; --wall: 65px; --roof: 43px; }
-  .village-house-chapel .village-window { width: 12px; top: 10px; height: 20px; }
-  .village-window { width: 13px; height: 16px; top: 10px; }
-  .village-window-a { left: 5px; } .village-window-b { right: 5px; }
-  .village-chimney { bottom: calc(var(--wall) + 15px); height: 14px; }
-  .village-fir-small { flex-basis: 27px; width: 27px; height: 48px; }
-  .village-moon { width: 23px; height: 23px; left: 8%; top: 10px; }
-  .village-snowbank { height: 27px; }
+.village-attic {position:absolute;z-index:3;left:50%;bottom:calc(var(--wall) + 8px);transform:translateX(-50%);width:14px;height:18px;border:2px solid var(--trim);border-radius:7px 7px 1px 1px;
+  background:linear-gradient(90deg,transparent 45%,#8f562f 45% 55%,transparent 55%),#ffcf7d;box-shadow:0 0 9px #ffc66a7a;}
+.village-eaves {position:absolute;z-index:4;top:calc(var(--roof) - 1px);left:-3px;right:-3px;height:4px;border-radius:30% 35% 45% 35%;background:#f1f7fa;box-shadow:0 2px 1px #4b5d7155;}
+.village-chimney {position:absolute;z-index:1;bottom:calc(var(--wall) + 29px);right:12px;width:12px;height:30px;border-top:6px solid #eaf2f7;
+  background:repeating-linear-gradient(0deg,#695051 0 6px,#9c776b 6px 7px);border-radius:2px 2px 0 0;}
+.village-house-chapel .village-window {width:23px;height:30px;}
+.village-house-chapel .village-door {height:43px;width:25px;}
+.village-house-chapel .village-lantern {bottom:48px;}
+.village-house-chapel .village-attic {width:18px;height:23px;bottom:calc(var(--wall) + 12px);}
+.village-fir {position:relative;display:block;flex:0 0 60px;width:60px;height:117px;filter:drop-shadow(2px 4px 2px #1a30495e);}
+.village-fir::before,.village-fir::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#305f63,#173c40);clip-path:polygon(50% 0,66% 25%,61% 24%,79% 48%,71% 45%,89% 69%,79% 66%,100% 92%,57% 91%,57% 100%,44% 100%,44% 91%,0 92%,21% 66%,11% 69%,29% 45%,21% 48%,39% 24%,34% 25%);}
+.village-fir::after {background:linear-gradient(118deg,#f6f9f8,#c4dae0 65%,#93b0bd);clip-path:polygon(50% 0,66% 25%,59% 23%,50% 10%,41% 23%,34% 25%,21% 48%,29% 45%,49% 38%,71% 45%,79% 48%,74% 52%,50% 47%,26% 52%,21% 48%,11% 69%,21% 66%,49% 62%,79% 66%,89% 69%,80% 72%,50% 69%,20% 72%,11% 69%,0 92%,9% 87%,50% 81%,91% 87%,100% 92%,92% 93%,50% 87%,8% 93%); }
+.village-fir i,.village-fir b {position:absolute;z-index:2;width:3px;height:3px;border-radius:50%;background:#fff1a3;box-shadow:0 0 5px 2px #ffcc6c8a, -8px 20px #ffd388, 9px 29px #ffefb3,-12px 44px #ffc86a, 12px 50px #fff1b0;left:50%;top:25%;}
+.village-fir b {top:60%;left:37%;box-shadow:12px 5px #ffd888,-6px 12px #ffe4a4;}
+.village-fir-small {flex-basis:37px;width:37px;height:84px;}
+.village-snowbank {position:absolute;z-index:3;bottom:-10px;left:-4%;width:108%;height:49px;border-radius:49% 51% 0 0;
+  background:radial-gradient(ellipse at 60% 0,#fff 0 8%,transparent 40%),linear-gradient(174deg,#f5f9fd 0%,#dceaf2 48%,#a6c2d6 100%);
+  box-shadow:0 -3px 8px #d7e5f240;}
+.village-footprints {position:absolute;z-index:4;bottom:8px;left:42%;height:3px;width:8px;border-radius:50%;background:#8ea8be5c;transform:rotate(-12deg);box-shadow:18px -4px #8ea8be59,34px 0 #8ea8be59,52px -5px #8ea8be55,69px -2px #8ea8be50,86px -6px #8ea8be50;}
+@media(max-width:720px) {
+  .holiday-village,.premium-home .holiday-village {width:calc(100% - 24px);height:200px;margin-top:18px;margin-bottom:18px;border-radius:14px;}
+  .village-street {gap:5px;bottom:20px;}
+  .village-house-outer,.village-fir-outer {display:none;}
+  .village-house {--w:68px;--wall:83px;--roof:43px;}
+  .village-house-chapel {--w:79px;--wall:100px;--roof:51px;}
+  .village-window,.village-house-chapel .village-window {width:14px;height:20px;top:10px;}
+  .village-window-c,.village-window-d,.village-house-chapel .village-window-c,.village-house-chapel .village-window-d {top:auto;bottom:9px;height:19px;}
+  .village-window-a,.village-window-c {left:6px;} .village-window-b,.village-window-d {right:6px;}
+  .village-door {width:15px;height:26px;} .village-house-chapel .village-door {width:17px;height:32px;}
+  .village-door b {width:7px;height:7px;border-width:2px;} .village-door::after {top:16px;}
+  .village-lantern,.village-house-chapel .village-lantern {left:calc(50% + 10px);bottom:32px;width:4px;height:6px;}
+  .village-attic,.village-house-chapel .village-attic {width:12px;height:15px;bottom:calc(var(--wall) + 4px);}
+  .village-chimney {bottom:calc(var(--wall) + 18px);height:21px;width:9px;right:9px;border-top-width:4px;}
+  .village-fir-small {flex-basis:24px;width:24px;height:61px;}
+  .village-fir i,.village-fir b {width:2px;height:2px;box-shadow:-3px 9px #ffd388,3px 17px #ffefb3,-4px 25px #ffc86a,4px 32px #fff1b0;}
+  .village-fir b {display:none;}
+  .village-moon {width:26px;height:26px;left:10%;top:13px;box-shadow:-6px 4px 0 #fff6d7;}
+  .village-snowbank {height:34px;}
 }
 @media (prefers-reduced-motion: reduce) { .holiday-strand i { animation: none; opacity: 1; } }
 @media print { .holiday-page-lights, .holiday-village { display: none; } }
