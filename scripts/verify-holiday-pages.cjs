@@ -51,6 +51,16 @@ async function run() {
           assert.equal(await house.locator('.village-roof-snow').isVisible(), true, path);
           assert.equal(await house.locator('.village-attic').isVisible(), true, path);
           assert.equal(await house.locator('.village-door b').isVisible(), true, path);
+          assert.equal(await house.locator('.village-smoke i').count(), 3, path);
+          assert.equal(await house.locator('.village-smoke i:visible').count(), width <= 720 ? 2 : 3, path);
+          assert.equal(await house.locator('.village-smoke i').first().evaluate(el =>
+            getComputedStyle(el).animationName), width <= 720 ? 'village-smoke-drift-mobile' : 'village-smoke-drift', path);
+          assert.equal(await house.locator('.village-window').first().evaluate(el =>
+            getComputedStyle(el, '::before').animationName), 'village-window-glow', path);
+          assert.equal(await house.locator('.village-chimney').evaluate(el => {
+            const chimney = el.getBoundingClientRect(), scene = el.closest('.holiday-village').getBoundingClientRect();
+            return chimney.top - scene.top >= (innerWidth <= 720 ? 34 : 43);
+          }), true, 'Chimney has smoke headroom: ' + path);
         }
         assert.equal(await village.evaluate(el => {
           const box = el.getBoundingClientRect();
@@ -95,6 +105,10 @@ async function run() {
         assert.equal(await snow.isVisible(), false, path);
         assert.equal(await lights.locator('.holiday-strand i').first().evaluate(el => getComputedStyle(el).animationName), 'none', path);
         assert.equal(await village.isVisible(), true, path);
+        assert.equal(await village.locator('.village-house:visible .village-smoke i').first().evaluate(el =>
+          getComputedStyle(el).animationName), 'none', path);
+        assert.equal(await village.locator('.village-house:visible .village-window').first().evaluate(el =>
+          getComputedStyle(el, '::before').animationName), 'none', path);
         assert.equal(await tree.locator('.holiday-tree-art').evaluate(el => getComputedStyle(el).animationName), 'none', path);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), withDecorations, 'No width change from snow: ' + path);
         await page.emulateMedia({ reducedMotion: 'no-preference' });

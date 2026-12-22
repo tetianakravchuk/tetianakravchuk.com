@@ -93,7 +93,7 @@
     const hero = document.querySelector('.premium-hero');
     const footer = document.querySelector('footer');
     const house = (style, outer = false) => `<span class="village-house village-house-${style}${outer ? ' village-house-outer' : ''}">
-      <span class="village-chimney"></span>
+      <span class="village-chimney"><span class="village-smoke"><i></i><i></i><i></i></span></span>
       <span class="village-wall">
         <i class="village-window village-window-a"></i><i class="village-window village-window-b"></i>
         <i class="village-window village-window-c"></i><i class="village-window village-window-d"></i>
