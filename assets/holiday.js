@@ -85,6 +85,48 @@
       else document.querySelector('main')?.focus({ preventScroll: true });
     });
   }
+  // The village is in normal document flow, not an overlay. Keep its larger
+  // homepage scene near the hero and place the smaller scene before the footer
+  // elsewhere. The light strand sits between navigation and page content.
+  if (inSeason && !document.querySelector('.holiday-village')) {
+    const main = document.querySelector('main');
+    const hero = document.querySelector('.premium-hero');
+    const footer = document.querySelector('footer');
+    const scene = `<div class="holiday-village" aria-hidden="true">
+  <span class="village-moon"></span><span class="village-stars"></span>
+  <span class="village-hills"></span>
+  <div class="village-street">
+    <span class="village-fir village-fir-outer"></span><span class="village-fir village-fir-small"></span>
+    <span class="village-house village-house-rose village-house-outer">
+      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
+      <span class="village-roof"><i></i></span>
+    </span>
+    <span class="village-house village-house-sage">
+      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
+      <span class="village-roof"><i></i></span>
+    </span>
+    <span class="village-house village-house-chapel">
+      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
+      <span class="village-roof"><i></i></span><span class="village-steeple-star">✦</span>
+    </span>
+    <span class="village-house village-house-blue">
+      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
+      <span class="village-roof"><i></i></span>
+    </span>
+    <span class="village-house village-house-gold village-house-outer">
+      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
+      <span class="village-roof"><i></i></span>
+    </span>
+    <span class="village-fir village-fir-small"></span><span class="village-fir village-fir-outer"></span>
+  </div>
+  <span class="village-snowbank"></span>
+</div>`;
+    if (isHome && hero) hero.insertAdjacentHTML('beforeend', scene);
+    else if (footer) footer.insertAdjacentHTML('beforebegin', scene);
+    else if (main) main.insertAdjacentHTML('afterend', scene);
+    else document.body.insertAdjacentHTML('beforeend', scene);
+    if (!isHome && main) main.insertAdjacentHTML('beforebegin', `<div class="holiday-page-lights" aria-hidden="true"><div class="holiday-page-strands"><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span><span class="holiday-strand"><i></i><i></i><i></i><i></i></span></div></div>`);
+  }
   const decorations = document.querySelectorAll('.holiday-garland, .holiday-santa, .holiday-tree-slot, .holiday-tree, .holiday-snowfall, .holiday-snow-toggle');
   decorations.forEach(decoration => { decoration.hidden = !inSeason; });
   const snow = document.querySelector('.holiday-snowfall');
