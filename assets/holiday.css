@@ -463,3 +463,98 @@
 }
 @media (prefers-reduced-motion: reduce) { .holiday-tree-light { animation: none; } }
 @media print { .holiday-tree-slot:not([hidden]), .holiday-tree-dismiss:not([hidden]) { display: none; } }
+
+/* Shared page-wide holiday dock. It's outside the page's main content, never
+   changes document layout, and moves away from the legacy corner mascot. */
+.holiday-site-dock {
+  position: fixed;
+  z-index: 9;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 148px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #17352b, #111d2a 74%);
+  border: 1px solid #ad946b80;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px #0007;
+}
+.holiday-site-dock .holiday-tree:not([hidden]).is-docked {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  border: 0;
+  border-top: 1px solid #ad946b40;
+  border-radius: 0 0 15px 15px;
+  background: transparent;
+  box-shadow: none;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  justify-content: center;
+  padding: 5px 4px;
+  gap: 4px;
+}
+.holiday-site-dock .holiday-tree:not([hidden]):hover { background: #2b483e; }
+.holiday-site-dock .holiday-tree:focus-visible { outline-offset: -3px; }
+.holiday-dock-controls { display: flex; justify-content: space-between; align-items: center; }
+.holiday-site-dock .holiday-snow-toggle:not([hidden]), .holiday-site-dismiss:not([hidden]) {
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 0 7px;
+  border: 0;
+  box-shadow: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #e0eee8;
+  font: 600 11px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.holiday-site-dock .holiday-snow-toggle:not([hidden]) { flex: 1; }
+.holiday-site-dismiss:not([hidden]) { font-size: 19px; }
+.holiday-site-dismiss[hidden] { display: none; }
+.holiday-site-dismiss:focus-visible, .holiday-site-dock .holiday-snow-toggle:focus-visible { outline: 2px solid #f8d68a; outline-offset: -3px; }
+.holiday-site-dock.tree-dismissed { width: auto; min-width: 76px; }
+.holiday-site-dock.tree-dismissed .holiday-dock-controls { justify-content: center; }
+.holiday-flake { background: radial-gradient(circle, #fff 24%, #d6eaff 53%, #8bb6d54d 83%, transparent 100%); }
+@media (min-width: 721px) {
+  body:has(.cat-corner-right) .holiday-site-dock { right: auto; left: max(12px, env(safe-area-inset-left)); }
+}
+@media (max-width: 480px) {
+  .holiday-site-dock { width: 94px; bottom: max(8px, env(safe-area-inset-bottom)); right: max(7px, env(safe-area-inset-right)); border-radius: 13px; }
+  .holiday-site-dock .holiday-tree:not([hidden]).is-docked { padding: 3px 4px 5px; gap: 1px; }
+  .holiday-site-dock .is-docked .holiday-tree-scene { height: 57px; width: 50px; --tree-zoom: .44; }
+  .holiday-site-dock .is-docked .holiday-tree-dock-label { font-size: 11px; }
+  .holiday-site-dock .holiday-snow-toggle:not([hidden]), .holiday-site-dismiss:not([hidden]) { padding: 0 2px; font-size: 10px; }
+  .holiday-site-dismiss:not([hidden]) { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-site-dock .holiday-snow-toggle:not([hidden]) { display: none; }
+  .holiday-site-dock .holiday-dock-controls { justify-content: flex-end; }
+  .holiday-site-dock.tree-dismissed { display: none; }
+}
+@media print { .holiday-site-dock { display: none; } }
+
+/* Give mobile forms and open navigation menus the full viewport when active. */
+@media (max-width: 720px) {
+  body:has(input:focus, textarea:focus, select:focus, [data-menu-toggle][aria-expanded="true"]) .holiday-site-dock { visibility: hidden; }
+}
+
+/* Snow needs a cool blue-gray rim on the light legacy theme. Keep it soft
+   on dark pages, and keep the left dock within the desktop content gutter. */
+body:not(.premium-home):not(.premium-case) .holiday-flake {
+  background: radial-gradient(circle, #f8fdff 12%, #91b4d0 47%, #648caa 67%, transparent 92%);
+  box-shadow: 0 0 1px #577c9c70;
+  opacity: min(.76, calc(var(--opacity) + .13));
+}
+@media (min-width: 721px) {
+  body:has(.cat-corner-right) .holiday-site-dock:not(.tree-dismissed) { width: 136px; }
+  body:has(.cat-corner-right) .holiday-site-dock .holiday-tree-scene { width: 60px; flex-basis: 60px; --tree-zoom: .54; }
+}

@@ -52,6 +52,10 @@ jobs:
         run: node scripts/verify-premium-preview.mjs http://127.0.0.1:8168
       - name: Current portfolio at mobile and desktop widths
         run: node scripts/verify-premium-browser.cjs http://127.0.0.1:8168
+      - name: Site-wide holiday decorations on mobile and desktop
+        run: node scripts/verify-holiday-pages.cjs http://127.0.0.1:8168
+      - name: Site-wide holiday decorations in WebKit mobile
+        run: BROWSER_ENGINE=webkit node scripts/verify-holiday-pages.cjs http://127.0.0.1:8168
       - name: Chromium source recovery playback and captions
         run: node scripts/verify-wph-source-recovery.cjs http://127.0.0.1:8168
       - name: WebKit source recovery playback and captions
