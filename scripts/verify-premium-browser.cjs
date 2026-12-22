@@ -43,6 +43,19 @@ async function run() {
         return getComputedStyle(el).pointerEvents === 'none' && box.left >= 0 && box.right <= innerWidth &&
           box.bottom <= document.querySelector('.premium-hero-copy').getBoundingClientRect().top;
       }), true, 'Santa and gifts do not cover links or hero text');
+      const tree = page.getByRole('link', { name: 'Download my résumé from the Christmas tree' });
+      const treeElement = page.locator('.holiday-tree');
+      assert.equal(await tree.isVisible(), true);
+      assert.equal(await tree.getAttribute('href'), '/assets/resume/Tetiana_Kravchuk_Resume.pdf');
+      assert.notEqual(await tree.getAttribute('download'), null);
+      assert.equal(await tree.locator('.holiday-ornament').count(), 7);
+      assert.equal(await tree.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        const actions = document.querySelector('.premium-hero-copy .actions').getBoundingClientRect();
+        return box.height >= 44 && box.left >= 0 && box.right <= innerWidth && box.top >= actions.bottom;
+      }), true, 'Tree is a separate, mobile-friendly download target');
+      assert.equal(await tree.locator('.holiday-tree-art').evaluate(el => getComputedStyle(el).animationName), 'none');
+      assert.equal(await tree.locator('.holiday-ornament').first().evaluate(el => getComputedStyle(el).animationName), 'none');
       assert.equal(await page.evaluate(() => innerWidth), width);
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
       assert.equal(await page.locator('.lang-switch').count(), 0);
@@ -78,6 +91,23 @@ async function run() {
         await page.keyboard.press('Escape');
         assert.equal(await menu.getAttribute('aria-expanded'),'false');
         assert.equal(await menu.evaluate(el => el===document.activeElement),true);
+      }
+      if (width === 390) {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        assert.equal(await tree.locator('.holiday-tree-art').evaluate(el => getComputedStyle(el).animationName), 'holiday-tree-sway');
+        assert.equal(await tree.locator('.holiday-ornament').first().evaluate(el => getComputedStyle(el).animationName), 'holiday-ornament-sway');
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        const verifyDownload = async action => {
+          const [download] = await Promise.all([page.waitForEvent('download'), action()]);
+          assert.equal(download.suggestedFilename(), 'Tetiana_Kravchuk_Resume.pdf');
+          const contents = require('node:fs').readFileSync(await download.path());
+          assert.equal(contents.subarray(0, 4).toString(), '%PDF');
+          assert.equal(require('node:crypto').createHash('sha256').update(contents).digest('hex'),
+            require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync('assets/resume/Tetiana_Kravchuk_Resume.pdf')).digest('hex'));
+        };
+        await verifyDownload(() => tree.locator('.holiday-ornament').first().click());
+        await tree.focus();
+        await verifyDownload(() => page.keyboard.press('Enter'));
       }
       assert.deepEqual(mediaRequests,[],'Homepage does not request MP4s before use');
       const recovery = page.getByLabel('WPH Source Recovery walkthrough',{exact:true});
@@ -177,14 +207,17 @@ async function run() {
         await open('/');
         assert.equal(await garland.isVisible(), true, 'Holiday garland remains through January 7');
         assert.equal(await santa.isVisible(), true, 'Santa remains through January 7');
+        assert.equal(await treeElement.isVisible(), true, 'Tree follows the holiday schedule');
         await page.clock.setFixedTime(new Date('2027-01-08T12:00:00Z'));
         await open('/');
         assert.equal(await garland.isVisible(), false, 'Holiday garland hides automatically after January 7');
         assert.equal(await santa.isVisible(), false, 'Santa hides after January 7');
+        assert.equal(await treeElement.isVisible(), false, 'Tree follows the holiday schedule');
         await page.clock.setFixedTime(new Date('2027-07-15T12:00:00Z'));
         await open('/');
         assert.equal(await garland.isVisible(), false, 'Holiday garland stays hidden outside winter');
         assert.equal(await santa.isVisible(), false, 'Santa stays hidden outside winter');
+        assert.equal(await treeElement.isVisible(), false, 'Tree follows the holiday schedule');
       }
       assert.deepEqual(errors,[],'No uncaught JavaScript errors');
       await page.close();

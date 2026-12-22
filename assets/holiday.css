@@ -162,3 +162,88 @@
   .holiday-garland:not([hidden]) { right: 109px; }
 }
 @media print { .holiday-santa:not([hidden]) { display: none; } }
+
+/* A festive download link, not an overlay: all ornaments and the tree share
+   the native PDF download target. No external images or animation scripts. */
+.holiday-tree[hidden] { display: none; }
+.holiday-tree:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 8px 16px 8px 8px;
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid #497568;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 25% 50%, #1b493e77, transparent 65%), #101e29;
+  color: #f9e9bd;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: border-color .2s, background-color .2s;
+}
+.holiday-tree:hover { border-color: #e5c278; background-color: #203334; }
+.holiday-tree:focus-visible { outline: 3px solid #f8d68a; outline-offset: 4px; }
+.holiday-tree-label { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.holiday-tree-label span { margin-left: 4px; }
+.holiday-tree-art {
+  display: block;
+  position: relative;
+  flex: 0 0 112px;
+  width: 112px;
+  height: 128px;
+  transform-origin: 50% 94%;
+  animation: holiday-tree-sway 5s ease-in-out infinite;
+  filter: drop-shadow(0 5px 5px #0005);
+}
+.holiday-tree-trunk {
+  position: absolute; left: 49px; top: 104px; width: 14px; height: 18px;
+  background: linear-gradient(90deg, #613723, #ab7c50 42%, #533321);
+  border-radius: 1px 1px 3px 3px;
+}
+.holiday-tree-branches {
+  position: absolute;
+  background: repeating-linear-gradient(145deg, transparent 0 8px, #a2d9a416 9px 10px, transparent 11px 16px),
+    linear-gradient(105deg, #206847 8%, #44aa74 44%, #18503c 72%, #11402f);
+  clip-path: polygon(50% 0, 75% 39%, 68% 37%, 88% 66%, 78% 63%, 100% 97%, 66% 92%, 51% 100%, 33% 93%, 0 97%, 21% 63%, 12% 66%, 32% 37%, 25% 39%);
+}
+.holiday-tree-bottom { top: 43px; left: 2px; width: 108px; height: 72px; }
+.holiday-tree-middle { top: 28px; left: 12px; width: 88px; height: 62px; }
+.holiday-tree-top { top: 18px; left: 25px; width: 62px; height: 49px; }
+.holiday-tree-star {
+  position: absolute; z-index: 2; top: 0; left: 44px; width: 24px; height: 24px;
+  background: linear-gradient(135deg, #fff9d4, #eab95d 60%, #a56e26);
+  clip-path: polygon(50% 0%, 63% 34%, 100% 38%, 72% 62%, 81% 100%, 50% 79%, 19% 100%, 28% 62%, 0 38%, 37% 34%);
+  animation: holiday-star-glow 3.8s ease-in-out infinite;
+}
+.holiday-ornament {
+  --glass: #d34858; --glass-dark: #701c34; --glow: #f895a0;
+  position: absolute; z-index: 3; width: 13px; height: 13px;
+  border-radius: 50%; transform-origin: 50% -4px;
+  background: radial-gradient(circle at 30% 25%, #fff 0 5%, #fffeefbc 6% 12%, transparent 25%),
+    radial-gradient(ellipse at 75% 77%, var(--glow) 0%, transparent 40%),
+    radial-gradient(circle at 35% 30%, var(--glass), var(--glass-dark) 80%);
+  box-shadow: inset 0 -1px 2px #0006, 1px 2px 3px #0007, 0 0 6px #fff1;
+  animation: holiday-ornament-sway 3.4s ease-in-out infinite alternate;
+}
+.holiday-ornament::before {
+  content: ""; position: absolute; left: 4px; top: -2px; width: 5px; height: 3px;
+  border-radius: 1px; background: linear-gradient(90deg, #a67b3e, #ffedb2, #9c7436);
+}
+.ornament-red { top: 40px; left: 43px; }
+.ornament-gold { top: 50px; left: 63px; --glass: #ecc46c; --glass-dark: #8d571c; --glow: #ffe9a5; animation-delay: -.6s; }
+.ornament-blue { top: 69px; left: 29px; --glass: #6ad2f3; --glass-dark: #21537d; --glow: #b6ebff; animation-delay: -1.3s; }
+.ornament-pink { top: 76px; left: 53px; --glass: #e991bb; --glass-dark: #853b69; --glow: #ffd2df; animation-delay: -2s; }
+.ornament-silver { top: 72px; left: 76px; --glass: #ebf4f7; --glass-dark: #677d94; --glow: #fff; animation-delay: -.3s; }
+.ornament-green { top: 94px; left: 39px; --glass: #9be6c4; --glass-dark: #21836e; --glow: #ccffe5; animation-delay: -1.7s; }
+.ornament-amber { top: 97px; left: 72px; --glass: #e9904b; --glass-dark: #9d4722; --glow: #ffda9a; animation-delay: -2.7s; }
+@keyframes holiday-tree-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes holiday-ornament-sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes holiday-star-glow { 0%, 100% { opacity: .85; } 50% { opacity: 1; filter: brightness(1.2); } }
+@media (max-width: 480px) {
+  .holiday-tree:not([hidden]) { gap: 10px; padding-right: 12px; margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-tree, .holiday-tree-art, .holiday-tree-star, .holiday-ornament { animation: none; transition: none; }
+}
+@media print { .holiday-tree:not([hidden]) { display: none; } }
