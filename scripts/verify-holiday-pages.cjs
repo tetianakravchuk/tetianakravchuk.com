@@ -35,8 +35,15 @@ async function run() {
       await page.clock.setFixedTime(holidayTime);
       const routes = width === 1280 ? ['/', '/pages/resume.html', '/pages/about.html', '/pages/contact.html', '/projects/wph-ai-platform/', '/projects/ai-agent-evaluation/'] : paths;
       for (const path of routes) {
-        const response = await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 25_000 });
+        const visit = new URL(path, base);
+        visit.search = '?keep=a%20b&utm_source=chatgpt.com&utm_source=partner&flag&other=%2B';
+        // Academy owns a hash router and normalizes unknown views to #home.
+        const anchor = path === '/academy/' ? '#home' : '#url-cleanup-check';
+        visit.hash = anchor;
+        const response = await page.goto(visit.href, { waitUntil: 'domcontentloaded', timeout: 25_000 });
         assert.ok(response?.ok(), path);
+        assert.equal(new URL(page.url()).search, '?keep=a%20b&utm_source=partner&flag&other=%2B', path);
+        assert.equal(new URL(page.url()).hash, anchor, path);
         const tree = page.getByRole('link', { name: 'Download my résumé from the Christmas tree' });
         const snow = page.locator('.holiday-snowfall');
         const dock = page.locator('.holiday-site-dock');
@@ -138,7 +145,8 @@ async function run() {
         assert.equal(await page.getByRole('button', { name: 'Pause snow', exact: true }).isVisible(), true);
         for (const [date,visible] of [['2027-01-07T12:00:00Z',true],['2027-01-08T12:00:00Z',false],['2027-07-15T12:00:00Z',false]]) {
           await page.clock.setFixedTime(new Date(date));
-          await page.goto(new URL('/pages/contact.html', base).href);
+          await page.goto(new URL('/pages/contact.html?utm_source=chatgpt.com', base).href);
+          assert.equal(new URL(page.url()).search, '', 'URL cleanup works year-round: ' + date);
           assert.equal(await page.locator('.holiday-site-dock').isVisible(), visible, date);
           assert.equal(await page.locator('.holiday-snowfall').isVisible(), visible, date);
           assert.equal(await page.locator('.holiday-village').isVisible(), visible, date);

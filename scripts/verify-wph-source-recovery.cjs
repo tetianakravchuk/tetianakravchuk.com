@@ -35,7 +35,9 @@ async function run() {
           const video = page.locator(player);
           async function verifyAnchor() {
             await page.waitForFunction(selector => {
-              const box = document.querySelector(selector).getBoundingClientRect();
+              const element = document.querySelector(selector);
+              if (!element) return false;
+              const box = element.getBoundingClientRect();
               return box.top >= 0 && box.bottom <= innerHeight;
             }, player);
           }
@@ -130,7 +132,10 @@ async function run() {
           await state(sel => document.querySelector(sel).ended);
 
           if (name === 'home') {
-            await page.getByRole('link', { name: 'See the engineering decisions' }).click();
+            await Promise.all([
+              page.waitForURL(new URL(caseStudy, base).href, { waitUntil: 'load' }),
+              page.getByRole('link', { name: 'See the engineering decisions' }).click(),
+            ]);
             assert.equal(new URL(page.url()).hash, '#source-recovery');
             await verifyAnchor();
           }
