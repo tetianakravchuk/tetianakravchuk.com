@@ -1,0 +1,68 @@
+/* Christmas lights: decorative, static, and isolated from the résumé and project pages. */
+.premium-home .premium-hero { position: relative; }
+.holiday-garland[hidden] { display: none; }
+.holiday-garland:not([hidden]) {
+  position: absolute;
+  inset: 0 clamp(14px, 3vw, 48px) auto;
+  height: 38px;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  max-width: 1240px;
+  margin-inline: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.holiday-strand {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 18px;
+  border-bottom: 2px solid #477b65;
+  border-radius: 0 0 50% 50%;
+}
+.holiday-strand i {
+  --bulb: #ffcf7a;
+  position: relative;
+  width: 7px;
+  height: 12px;
+  border-radius: 45% 45% 55% 55%;
+  background: var(--bulb);
+  box-shadow: 0 0 5px var(--bulb), 0 0 13px color-mix(in srgb, var(--bulb) 60%, transparent);
+  transform: translateY(8px);
+}
+.holiday-strand i::before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 4px;
+  left: 0;
+  top: -3px;
+  border-radius: 2px;
+  background: #48725d;
+}
+.holiday-strand i:nth-child(1),
+.holiday-strand i:nth-child(4) { transform: translateY(3px); }
+.holiday-strand i:nth-child(2) { --bulb: #da656d; }
+.holiday-strand i:nth-child(3) { --bulb: #79d6b3; }
+.holiday-strand:nth-of-type(even) i:nth-child(1) { --bulb: #fff1d0; }
+.holiday-snowflake {
+  flex: 0 0 19px;
+  line-height: 24px;
+  font-size: 17px;
+  text-align: center;
+  color: #d4edff;
+  opacity: .86;
+}
+@media (max-width: 480px) {
+  .holiday-garland:not([hidden]) { inset-inline: 12px; height: 31px; }
+  .holiday-strand:nth-of-type(2n) { display: none; }
+  .holiday-strand i { width: 6px; height: 10px; }
+  .holiday-strand i::before { width: 6px; }
+}
+@media print {
+  .holiday-garland:not([hidden]) { display: none; }
+}
