@@ -34,6 +34,15 @@ async function run() {
       assert.equal(await garland.getAttribute('aria-hidden'), 'true');
       assert.equal(await garland.evaluate(el => getComputedStyle(el).pointerEvents), 'none');
       assert.equal(await garland.evaluate(el => el.getBoundingClientRect().bottom <= document.querySelector('.premium-hero-copy').getBoundingClientRect().top), true, 'Garland does not cover hero text');
+      const santa = page.locator('.holiday-santa');
+      assert.equal(await santa.isVisible(), true, 'Santa peeks below the navigation during Christmas');
+      assert.equal(await santa.getAttribute('aria-hidden'), 'true');
+      assert.equal(await santa.locator('.holiday-gift').count(), 3);
+      assert.equal(await santa.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return getComputedStyle(el).pointerEvents === 'none' && box.left >= 0 && box.right <= innerWidth &&
+          box.bottom <= document.querySelector('.premium-hero-copy').getBoundingClientRect().top;
+      }), true, 'Santa and gifts do not cover links or hero text');
       assert.equal(await page.evaluate(() => innerWidth), width);
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
       assert.equal(await page.locator('.lang-switch').count(), 0);
@@ -167,12 +176,15 @@ async function run() {
         await page.clock.setFixedTime(new Date('2027-01-07T12:00:00Z'));
         await open('/');
         assert.equal(await garland.isVisible(), true, 'Holiday garland remains through January 7');
+        assert.equal(await santa.isVisible(), true, 'Santa remains through January 7');
         await page.clock.setFixedTime(new Date('2027-01-08T12:00:00Z'));
         await open('/');
         assert.equal(await garland.isVisible(), false, 'Holiday garland hides automatically after January 7');
+        assert.equal(await santa.isVisible(), false, 'Santa hides after January 7');
         await page.clock.setFixedTime(new Date('2027-07-15T12:00:00Z'));
         await open('/');
         assert.equal(await garland.isVisible(), false, 'Holiday garland stays hidden outside winter');
+        assert.equal(await santa.isVisible(), false, 'Santa stays hidden outside winter');
       }
       assert.deepEqual(errors,[],'No uncaught JavaScript errors');
       await page.close();
