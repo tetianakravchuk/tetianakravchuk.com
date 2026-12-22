@@ -41,6 +41,19 @@ async function run() {
         await snow.waitFor({ state: 'visible' });
         assert.equal(await tree.count(), 1, path);
         assert.equal(await snow.count(), 1, path);
+        const village = page.locator('.holiday-village');
+        const lights = path === '/' ? page.locator('.holiday-garland') : page.locator('.holiday-page-lights');
+        assert.equal(await village.count(), 1, path);
+        assert.equal(await village.getAttribute('aria-hidden'), 'true', path);
+        assert.equal(await village.locator('.village-house:visible').count(), width <= 720 ? 3 : 5, path);
+        assert.equal(await village.evaluate(el => {
+          const box = el.getBoundingClientRect();
+          return box.left >= 0 && box.right <= innerWidth && box.height > 100 &&
+            getComputedStyle(el).pointerEvents === 'none';
+        }), true, 'Village fits viewport without blocking content: ' + path);
+        assert.equal(await lights.isVisible(), true, path);
+        assert.equal(await lights.getAttribute('aria-hidden'), 'true', path);
+        assert.equal(await lights.evaluate(el => getComputedStyle(el).pointerEvents), 'none', path);
         assert.equal(await tree.getAttribute('href'), '/assets/resume/Tetiana_Kravchuk_Resume.pdf', path);
         assert.notEqual(await tree.getAttribute('download'), null, path);
         assert.equal(await tree.locator('.holiday-ornament').count(), 10, path);
@@ -74,6 +87,8 @@ async function run() {
         const withDecorations = await page.evaluate(() => document.documentElement.scrollWidth);
         await page.emulateMedia({ reducedMotion: 'reduce' });
         assert.equal(await snow.isVisible(), false, path);
+        assert.equal(await lights.locator('.holiday-strand i').first().evaluate(el => getComputedStyle(el).animationName), 'none', path);
+        assert.equal(await village.isVisible(), true, path);
         assert.equal(await tree.locator('.holiday-tree-art').evaluate(el => getComputedStyle(el).animationName), 'none', path);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), withDecorations, 'No width change from snow: ' + path);
         await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -100,6 +115,8 @@ async function run() {
           await page.goto(new URL('/pages/contact.html', base).href);
           assert.equal(await page.locator('.holiday-site-dock').isVisible(), visible, date);
           assert.equal(await page.locator('.holiday-snowfall').isVisible(), visible, date);
+          assert.equal(await page.locator('.holiday-village').isVisible(), visible, date);
+          assert.equal(await page.locator('.holiday-page-lights').isVisible(), visible, date);
         }
       }
       assert.deepEqual(errors, []);
