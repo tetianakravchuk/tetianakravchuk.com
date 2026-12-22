@@ -46,6 +46,12 @@ async function run() {
         assert.equal(await village.count(), 1, path);
         assert.equal(await village.getAttribute('aria-hidden'), 'true', path);
         assert.equal(await village.locator('.village-house:visible').count(), width <= 720 ? 3 : 5, path);
+        for (const house of await village.locator('.village-house:visible').all()) {
+          assert.equal(await house.locator('.village-window:visible').count(), 4, path);
+          assert.equal(await house.locator('.village-roof-snow').isVisible(), true, path);
+          assert.equal(await house.locator('.village-attic').isVisible(), true, path);
+          assert.equal(await house.locator('.village-door b').isVisible(), true, path);
+        }
         assert.equal(await village.evaluate(el => {
           const box = el.getBoundingClientRect();
           return box.left >= 0 && box.right <= innerWidth && box.height > 100 &&

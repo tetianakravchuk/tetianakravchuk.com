@@ -92,34 +92,27 @@
     const main = document.querySelector('main');
     const hero = document.querySelector('.premium-hero');
     const footer = document.querySelector('footer');
+    const house = (style, outer = false) => `<span class="village-house village-house-${style}${outer ? ' village-house-outer' : ''}">
+      <span class="village-chimney"></span>
+      <span class="village-wall">
+        <i class="village-window village-window-a"></i><i class="village-window village-window-b"></i>
+        <i class="village-window village-window-c"></i><i class="village-window village-window-d"></i>
+        <i class="village-door"><b></b></i><i class="village-lantern"></i>
+      </span>
+      <span class="village-roof"><i></i></span><span class="village-attic"></span>
+      <span class="village-roof-snow"></span><span class="village-eaves"></span>
+    </span>`;
+    const fir = (extra = '') => `<span class="village-fir ${extra}"><i></i><b></b></span>`;
     const scene = `<div class="holiday-village" aria-hidden="true">
   <span class="village-moon"></span><span class="village-stars"></span>
-  <span class="village-hills"></span>
+  <span class="village-hills"></span><span class="village-forest"></span>
   <div class="village-street">
-    <span class="village-fir village-fir-outer"></span><span class="village-fir village-fir-small"></span>
-    <span class="village-house village-house-rose village-house-outer">
-      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
-      <span class="village-roof"><i></i></span>
-    </span>
-    <span class="village-house village-house-sage">
-      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
-      <span class="village-roof"><i></i></span>
-    </span>
-    <span class="village-house village-house-chapel">
-      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
-      <span class="village-roof"><i></i></span><span class="village-steeple-star">✦</span>
-    </span>
-    <span class="village-house village-house-blue">
-      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
-      <span class="village-roof"><i></i></span>
-    </span>
-    <span class="village-house village-house-gold village-house-outer">
-      <span class="village-chimney"></span><span class="village-wall"><i class="village-window village-window-a"></i><i class="village-window village-window-b"></i><i class="village-door"></i></span>
-      <span class="village-roof"><i></i></span>
-    </span>
-    <span class="village-fir village-fir-small"></span><span class="village-fir village-fir-outer"></span>
+    ${fir('village-fir-outer')}${house('rose', true)}
+    ${house('sage')}${fir('village-fir-small')}
+    ${house('chapel')}${fir('village-fir-small')}
+    ${house('blue')}${house('gold', true)}${fir('village-fir-outer')}
   </div>
-  <span class="village-snowbank"></span>
+  <span class="village-snowbank"></span><span class="village-footprints"></span>
 </div>`;
     if (isHome && hero) hero.insertAdjacentHTML('beforeend', scene);
     else if (footer) footer.insertAdjacentHTML('beforebegin', scene);
