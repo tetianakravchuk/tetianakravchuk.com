@@ -19,7 +19,7 @@
   <div class="container">
     <div class="eyebrow">Résumé</div>
     <h1 id="resume-heading">TETIANA KRAVCHUK</h1>
-    <p class="lead">AI ENGINEER | AGENTIC AI, LLM EVALUATION &amp; AI RELIABILITY</p>
+    <p class="lead">AI ENGINEER | AGENTIC AI, LLM EVALUATION &amp; RELIABILITY</p>
     <p>Grafton, MA | <a href="tel:+19789685469">(978) 968-5469</a> | <a href="mailto:tetiana.kravchukqa@gmail.com">tetiana.kravchukqa@gmail.com</a> | U.S. Citizen</p>
     <p><a href="https://linkedin.com/in/tetianakravchuk">linkedin.com/in/tetianakravchuk</a> | <a href="https://github.com/tetianakravchuk">github.com/tetianakravchuk</a> | <a href="https://tetianakravchuk.com">tetianakravchuk.com</a></p>
     <div class="actions">
@@ -31,19 +31,7 @@
 <section class="section" aria-labelledby="resume-summary">
   <div class="container">
     <div class="section-header"><h2 id="resume-summary">Professional Summary</h2></div>
-    <p>AI Engineer with 10+ years of software engineering experience, including three years working with machine learning, NLP, and LLM applications. M.S. in Data Science from Boston University. Specializes in agentic AI, retrieval-augmented generation (RAG), LLM evaluation, and production reliability. Founder of World Publishing Houses, a live AI-assisted publishing intelligence platform, with enterprise experience developing and evaluating LLM workflows, model inference, and automated regression frameworks at Advisor360°.</p>
-  </div>
-</section>
-<section class="section" aria-labelledby="resume-skills">
-  <div class="container">
-    <div class="section-header"><h2 id="resume-skills">Core Skills</h2></div>
-    <div class="grid-2">
-      <article class="card"><h3>LLM engineering</h3><p>Multi-agent workflows, LangChain, LangGraph, RAG, Model Context Protocol (MCP), tool calling, prompt engineering, structured outputs, embeddings, human-in-the-loop review</p></article>
-      <article class="card"><h3>AI evaluation &amp; ML</h3><p>Golden datasets, evaluation harnesses, LLM-as-a-judge, groundedness, precision/recall, regression testing, failure analysis, PyTorch, Hugging Face Transformers, fine-tuning experiments, vLLM, TensorRT-LLM</p></article>
-      <article class="card"><h3>Data &amp; retrieval</h3><p>SQL, PostgreSQL, pgvector, Pinecone, Snowflake, dbt, data pipelines and vector indexing</p></article>
-      <article class="card"><h3>Cloud &amp; LLMOps</h3><p>AWS, Azure, Docker, Kubernetes, Render, Vercel, Langfuse, LangSmith, Arize Phoenix, OpenTelemetry, Jenkins, GitHub Actions, CI/CD</p></article>
-      <article class="card"><h3>Software engineering</h3><p>Python, Java, TypeScript, FastAPI, Pydantic, Next.js, REST APIs, pytest, Playwright, Selenium, Appium, Git; AI-assisted development (Claude Code, GitHub Copilot)</p></article>
-    </div>
+    <p>AI Engineer with 10+ years of software engineering and automation experience, including hands-on development and evaluation of LLM-powered agent workflows. Builds Python-based evaluation frameworks, golden datasets, retrieval-augmented generation (RAG) workflows, and production safeguards. Founder of World Publishing Houses, a live AI-assisted publishing intelligence platform. Enterprise experience with conversation intelligence at Advisor360°, spanning agent behavior, structured extraction, regression testing, and release readiness. M.S. in Data Science, Boston University.</p>
   </div>
 </section>
 <section class="section" aria-labelledby="resume-project">
@@ -53,14 +41,27 @@
       <h3>World Publishing Houses — Founder &amp; AI Platform Engineer | 2025 – Present</h3>
       <p><a href="https://worldpublishinghouses.com">worldpublishinghouses.com</a> | <a href="https://github.com/tetianakravchuk">github.com/tetianakravchuk</a></p>
       <ul class="metric-list">
-      <li>Architected and deployed a live AI-assisted publishing intelligence platform using Python, FastAPI, Pydantic, PostgreSQL, Next.js, and TypeScript. Designed multi-stage agent workflows for source discovery, retrieval, structured extraction, entity resolution, and translation verification.</li>
-      <li>Built Model Context Protocol (MCP) tools for publisher search and evidence verification, with structured JSON outputs, source provenance, and controlled tool permissions. Implemented versioned prompts and separate checks for source reachability, identity, and content verification.</li>
-      <li>Built evaluation harnesses combining deterministic validation and LLM-assisted scoring. Maintained golden regression datasets, including 48 Swedish source-discovery cases, to assess groundedness, schema correctness, and unsupported evidence; integrated automated checks into CI/CD with pytest, Playwright, and GitHub Actions.</li>
-      <li>Implemented reviewer authorization, two-reviewer approval, immutable evidence attestations, and controlled publication. Validated stale-preview protection and idempotent promotion in staging.</li>
-      <li>Engineered transactional ingestion, concurrent-worker safeguards, checkpoint recovery, and quarantine. Integrated Langfuse tracing in staging and profiled latency, caching, and operational cost; maintained separate staging and production environments.</li>
+      <li>Designed, built, and deployed an end-to-end AI publishing intelligence platform using Python, FastAPI, Pydantic, PostgreSQL, Next.js, and TypeScript. Built multi-stage agents for source discovery, retrieval, metadata extraction, entity resolution, and translation verification.</li>
+      <li>Implemented MCP tools and schema-validated JSON outputs with source provenance, evidence verification, and controlled tool permissions to make automated discoveries traceable and reviewable.</li>
+      <li>Built evaluation harnesses combining deterministic validation with LLM-as-a-judge scoring; maintained a golden regression dataset including 48 Swedish source-discovery cases and integrated automated checks into CI/CD.</li>
+      <li>Designed and ran a five-country Nordic staging pilot using 25 human-approved reference cases. Investigated evidence gaps, ambiguous editions, and publisher mismatches; added targeted regression tests and preserved human-review decisions.</li>
+      <li>Engineered transactional ingestion, bounded concurrency, checkpoint recovery, quarantine, and idempotent publication; enforced two-reviewer approval and immutable evidence attestations before publishing.</li>
+      <li>Integrated Langfuse tracing in staging to inspect agent execution, token usage, latency, and failures. Maintained isolated staging and production environments with automated release safeguards.</li>
       </ul>
       <div class="actions"><a class="button primary" href="/projects/wph-ai-platform/">View flagship case study</a></div>
     </article>
+  </div>
+</section>
+<section class="section" aria-labelledby="resume-skills">
+  <div class="container">
+    <div class="section-header"><h2 id="resume-skills">Technical Skills</h2></div>
+    <div class="grid-2">
+      <article class="card"><h3>LLM engineering</h3><p>Multi-agent workflows, LangChain, LangGraph, RAG, MCP, tool calling, prompt engineering, structured outputs, embeddings, human-in-the-loop review</p></article>
+      <article class="card"><h3>Evaluation &amp; observability</h3><p>Golden datasets, LLM-as-a-judge, precision/recall, groundedness, regression testing, Langfuse, LangSmith, Arize Phoenix, OpenTelemetry</p></article>
+      <article class="card"><h3>ML &amp; inference evaluation</h3><p>PyTorch, Hugging Face Transformers, fine-tuning experiments, vLLM, TensorRT-LLM</p></article>
+      <article class="card"><h3>Data &amp; infrastructure</h3><p>SQL, PostgreSQL, pgvector, Pinecone, Snowflake, dbt, AWS, Azure, Docker, Kubernetes, CI/CD, GitHub Actions, Jenkins</p></article>
+      <article class="card"><h3>Software engineering</h3><p>Python, Java, TypeScript, FastAPI, Pydantic, Next.js, REST APIs, pytest, Playwright, Selenium, Appium, Git, Claude Code, GitHub Copilot</p></article>
+    </div>
   </div>
 </section>
 <section class="section" aria-labelledby="resume-experience">
@@ -69,32 +70,33 @@
     <article class="card">
       <h3>Advisor360° — Software Engineer II — AI</h3>
       <p>Apr 2022 – Oct 2026 | Needham, MA</p>
-      <p><em>Parrot AI — Meeting transcription, conversation intelligence &amp; workflow automation</em></p>
+      <p><em>Parrot AI — Voice transcription, conversation intelligence &amp; advisor workflow automation</em></p>
       <ul class="metric-list">
-      <li>Developed and evaluated components of enterprise multi-agent LLM workflows transforming advisor-client conversations into structured summaries, tasks, appointments, reminders, and CRM updates. Validated orchestration, context retention, tool execution, permissions, and downstream integrations.</li>
-      <li>Developed Python evaluation frameworks and golden JSON datasets across 10–20 feature-flag configurations, measuring precision, recall, entity extraction, and schema adherence. Investigated incorrect addresses and ambiguous appointment intent, refined prompts, and expanded regression coverage.</li>
-      <li>Worked with LangChain, LangGraph, pgvector, and Pinecone in agent orchestration and retrieval workflows, evaluating search relevance, retrieval quality, and evidence grounding.</li>
-      <li>Used LangSmith, Arize Phoenix, and OpenTelemetry to inspect agent execution traces, tool-call failures, and integration issues. Troubleshot Kubernetes deployments, API timeouts, and data inconsistencies in AWS and Azure environments using logs, REST APIs, and SQL.</li>
-      <li>Benchmarked vLLM and TensorRT-LLM inference performance for latency, throughput, and concurrency. Evaluated pretrained PyTorch and Hugging Face models, curated training datasets, and supported fine-tuning experiments, comparing results against evaluation datasets.</li>
-      <li>Worked with Snowflake and dbt in evaluation data workflows, using statistical analysis to investigate data quality and model behavior.</li>
+      <li>Developed and evaluated agent components that convert advisor-client meeting transcripts into structured summaries, tasks, appointments, and CRM workflow updates. Validated context retention, tool calls, entity extraction, and access boundaries.</li>
+      <li>Built Python evaluation frameworks and golden JSON datasets across 10–20 feature-flag configurations; combined deterministic assertions with LLM-as-a-judge evaluation to assess extraction accuracy, precision/recall, schema adherence, and groundedness.</li>
+      <li>Traced incorrect street addresses, ambiguous appointment intent, and misidentified participants back to conversation evidence and agent behavior. Refined prompts and instructions, expanded regression coverage, and verified fixes before release.</li>
+      <li>Evaluated multi-step orchestration and retrieval workflows using LangChain, LangGraph, pgvector, and Pinecone; inspected retrieval relevance, context grounding, and downstream structured outputs.</li>
+      <li>Used agent traces and telemetry through LangSmith, Arize Phoenix, and OpenTelemetry to investigate failure paths; diagnosed Kubernetes pod failures, API errors, and environment issues in AWS/Azure-backed testing workflows.</li>
+      <li>Supported PyTorch and Hugging Face fine-tuning experiments with curated evaluation data and before/after model comparisons; benchmarked inference behavior with vLLM and TensorRT-LLM and analyzed evaluation data in Snowflake/dbt workflows.</li>
+      <li>Collaborated with a 10-developer AI team to investigate customer feedback, reproduce defects, and assess release readiness using nightly regression, targeted test scenarios, and Jira-based follow-up.</li>
       </ul>
-      <p><em>Automation architecture &amp; engineering leadership</em></p>
+      <p><em>Mobile automation architecture</em></p>
       <ul class="metric-list">
-      <li>Architected and built Android and iOS automation frameworks from scratch as the sole mobile automation engineer, integrating Sauce Labs, UI/API validation, environment configuration, and nightly CI regression. Added 220 test cases, reported 512 defects, closed 474, and completed 427 tickets with a 99.3% story completion rate.</li>
+      <li>Built Android and iOS automation infrastructure from scratch as the sole mobile automation engineer, integrating Sauce Labs, API/UI checks, configuration management, and nightly CI regression. Across Advisor360° work, added 220 test cases, reported 512 defects (474 closed), and completed 427 tickets with 99.3% story completion.</li>
       </ul>
     </article>
     <article class="card">
       <h3>Peapod Digital Labs — Software Engineer</h3>
       <p>Oct 2017 – Apr 2022 | Quincy, MA</p>
       <ul class="metric-list">
-      <li>Built and maintained web and native mobile automation frameworks using Java, Selenium, and Appium; validated REST API, UI, and database integrations and supported continuous regression in CI.</li>
+      <li>Built and maintained Java, Selenium, and Appium automation for e-commerce web and native mobile applications; validated REST APIs, UI flows, and database integrations in CI.</li>
       </ul>
     </article>
     <article class="card">
-      <h3>Infomatrix Global — Software QA Engineer</h3>
+      <h3>Infomatrix Global — Software Engineer</h3>
       <p>Mar 2015 – Oct 2017 | Boulder, CO</p>
       <ul class="metric-list">
-      <li>Developed functional, integration, REST API, and performance tests; supported repeatable Jenkins-based execution and defect investigation.</li>
+      <li>Developed functional, integration, REST API, and performance tests; supported repeatable Jenkins execution and defect investigation.</li>
       </ul>
     </article>
   </div>
@@ -103,7 +105,7 @@
   <div class="container">
     <div class="section-header"><h2 id="resume-education">Education</h2></div>
     <p><strong>Boston University</strong> — M.S., Data Science | 2026</p>
-    <p><strong>Agricultural University, Mykolaiv, Ukraine</strong> — Degree in Agricultural Business | 2011</p>
+    <p><strong>Agricultural University, Mykolaiv, Ukraine</strong> — Bachelor’s Degree in Agricultural Business | 2011</p>
     <p><strong>Quincy College</strong> — Computer Science and Programming studies | 2020</p>
   </div>
 </section>

@@ -25,7 +25,11 @@ for (const key of ['nav.menu', 'nav.resume', 'nav.projects', 'nav.contact', 'a11
 assert.match(resume, /AI ENGINEER \| AGENTIC AI, LLM EVALUATION/);
 assert.match(resume, /Advisor360° — Software Engineer II — AI/);
 assert.match(resume, /Peapod Digital Labs — Software Engineer/);
-assert.match(resume, /Infomatrix Global — Software QA Engineer/);
+assert.match(resume, /Infomatrix Global — Software Engineer/);
+assert.match(resume, /25 human-approved reference cases/);
+assert.match(resume, /48 Swedish source-discovery cases/);
+assert.match(resume, /Bachelor’s Degree in Agricultural Business/);
+assert.ok(resume.indexOf('id="resume-project"') < resume.indexOf('id="resume-skills"'), 'WPH must precede skills in the approved master résumé');
 assert.match(resume, /World Publishing Houses — Founder &amp; AI Platform Engineer \| 2025 – Present/);
 assert.match(resume, /Boston University<\/strong> — M\.S\., Data Science \| 2026/);
 assert.doesNotMatch(resume, /Apr 2022 – Present/);
