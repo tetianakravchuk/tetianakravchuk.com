@@ -211,3 +211,31 @@
   background: #111b2e; color: #f3f6ff;
 }
 .premium-case :is(.wph-summary-grid,.wph-failures-grid,.nordic-evidence-grid,.wph-eval-grid,.wph-roadmap-grid,.premium-pipeline,.premium-branch) :is(p,strong,summary,code) { color: #f3f6ff; }
+
+/* Native lazy loading of below-fold gallery posters; preserve their existing
+   dimensions, controls, captions and click-to-play behavior in all browsers. */
+.premium-home #wph-videos video[data-gallery-video] { height: auto; }
+
+/* Keep the hero, navigation, footer and all holiday elements untouched.
+   On narrow screens the six long content sections start below the hero.
+   Contain only those ordinary portfolio sections so the browser can skip
+   offscreen style/layout work. Approximate reserved content heights are
+   replaced by the actual measured height once a section comes into view.
+   Direct fragments and keyboard focus always opt out of deferral. */
+@supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 1px) {
+  @media screen and (max-width: 600px) {
+    .premium-home main > .container > .premium-section {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto var(--section-reserve, 800px);
+    }
+    .premium-home #featured-project { --section-reserve: 800px; }
+    .premium-home .recruiter-proof { --section-reserve: 875px; }
+    .premium-home #wph-videos { --section-reserve: 2320px; }
+    .premium-home #evaluation-preview { --section-reserve: 1045px; }
+    .premium-home #professional-experience { --section-reserve: 660px; }
+    .premium-home #contact { --section-reserve: 286px; }
+    .premium-home main > .container > .premium-section:is(:target, :focus-within, :has(:target)) {
+      content-visibility: visible;
+    }
+  }
+}
