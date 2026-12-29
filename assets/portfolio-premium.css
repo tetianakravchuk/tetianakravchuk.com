@@ -204,3 +204,10 @@
 .premium-case .wph-table { background: var(--card); color: #f3f6ff; }
 .premium-case .wph-table th, .premium-case .wph-table td { background: var(--card); color: #f3f6ff; }
 .premium-case .wph-table .wph-total-row > * { background: var(--card-alt); }
+
+/* Use opaque, explicitly paired colors on case-study cards and summaries.
+   This keeps contrast stable across rendering engines. */
+.premium-case :is(.wph-summary-grid .card,.wph-failures-grid .card,.nordic-evidence-grid .card,.wph-eval-grid .card:not(.wph-safety-card),.wph-roadmap-grid .card,.premium-pipeline details,.premium-branch p) {
+  background: #111b2e; color: #f3f6ff;
+}
+.premium-case :is(.wph-summary-grid,.wph-failures-grid,.nordic-evidence-grid,.wph-eval-grid,.wph-roadmap-grid,.premium-pipeline,.premium-branch) :is(p,strong,summary,code) { color: #f3f6ff; }
