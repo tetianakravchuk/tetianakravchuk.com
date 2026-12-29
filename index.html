@@ -25,9 +25,9 @@
   <meta name="twitter:image" content="https://raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com/main/assets/images/portfolio-premium-og.png" />
   <meta name="twitter:image:alt" content="Tetiana Kravchuk — AI Engineer" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500..700&amp;display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/home-fonts.css?v=20261229-performance" />
   <link rel="stylesheet" href="assets/styles.css?v=20261118-home-video-gallery" />
 
   <script type="application/ld+json">
@@ -57,7 +57,7 @@
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Boston University"}
   }
   </script>
-<link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261229-career-audit" />
+<link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261229-performance" />
   <link rel="stylesheet" href="/assets/holiday.css?v=20261222-storybook-film" />
   <script src="/assets/holiday.js?v=20261222-storybook-film" defer></script>
 </head>
@@ -176,7 +176,7 @@
       <aside class="premium-hero-visual" aria-label="WPH featured project">
         <div class="premium-visual-label"><span>01 / FLAGSHIP PROJECT</span><span>WPH</span></div>
         <a href="/projects/wph-ai-platform/" class="premium-hero-image">
-          <img src="/assets/images/wph-cinematic-poster.jpg" alt="" width="1280" height="720" fetchpriority="high" />
+          <img src="/assets/images/wph-cinematic-poster-optimized.webp" alt="" width="1000" height="563" fetchpriority="high" />
           <span class="premium-image-title">World Publishing<br />Houses <span aria-hidden="true">→</span></span>
         </a>
         <div class="premium-visual-label"><span>INTERNATIONAL BOOK DISCOVERY</span><span>CASE STUDY</span></div>
@@ -231,15 +231,15 @@
       </article>
       <div class="wph-video-grid">
         <article class="card wph-video-card">
-          <video controls playsinline preload="none" data-gallery-video poster="/assets/images/rag-explorer-poster.jpg" aria-label="WPH RAG Explorer walkthrough"><source src="/assets/video/wph-rag-explorer.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-rag-explorer.vtt" srclang="en" label="English" /></video>
+          <video controls playsinline preload="none" data-gallery-video poster="/assets/images/rag-explorer-poster-optimized.webp" aria-label="WPH RAG Explorer walkthrough"><source src="/assets/video/wph-rag-explorer.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-rag-explorer.vtt" srclang="en" label="English" /></video>
           <div class="wph-video-copy"><p class="kicker">01 / Retrieval</p><h3>RAG Explorer</h3><p>Follow a query from retrieved source to grounded answer.</p><a href="/projects/wph-rag-explorer/">Try the interactive demo <span aria-hidden="true">→</span></a></div>
         </article>
         <article class="card wph-video-card">
-          <video controls playsinline preload="none" data-gallery-video poster="/assets/images/agent-eval-poster.jpg" aria-label="WPH Agent Evaluation Lab walkthrough"><source src="/assets/video/wph-agent-evaluation.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-agent-evaluation.vtt" srclang="en" label="English" /></video>
+          <video controls playsinline preload="none" data-gallery-video poster="/assets/images/agent-eval-poster-optimized.webp" aria-label="WPH Agent Evaluation Lab walkthrough"><source src="/assets/video/wph-agent-evaluation.mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-agent-evaluation.vtt" srclang="en" label="English" /></video>
           <div class="wph-video-copy"><p class="kicker">02 / Evaluation</p><h3>Agent Evaluation Lab</h3><p>See why valid JSON is not the same as a correct answer.</p><a href="/projects/ai-agent-evaluation/">Try the evaluation lab <span aria-hidden="true">→</span></a></div>
         </article>
         <article class="card wph-video-card">
-          <video controls playsinline preload="none" data-gallery-video poster="/assets/images/wph-cinematic-poster.jpg" aria-label="World Publishing Houses concept film"><source src="/assets/video/wph-cinematic-promo..mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-concept-film.vtt" srclang="en" label="English" /></video>
+          <video controls playsinline preload="none" data-gallery-video poster="/assets/images/wph-cinematic-poster-optimized.webp" aria-label="World Publishing Houses concept film"><source src="/assets/video/wph-cinematic-promo..mp4" type="video/mp4" /><track kind="captions" src="/assets/video/captions/wph-concept-film.vtt" srclang="en" label="English" /></video>
           <div class="wph-video-copy"><p class="kicker">03 / Project vision</p><h3>A world of books</h3><p>An atmospheric, music-only film set in an imagined library. No product behavior is shown.</p><a href="https://youtu.be/XlATAL1rO5w" target="_blank" rel="noopener noreferrer">Watch the full product overview (new tab) <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>

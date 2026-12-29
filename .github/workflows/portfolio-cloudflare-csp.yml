@@ -1,0 +1,48 @@
+name: Portfolio Cloudflare CSP acceptance
+on:
+  pull_request:
+    paths:
+      - 'functions/**'
+      - '_headers'
+      - '_routes.json'
+      - '_redirects'
+      - 'scripts/verify-cloudflare-csp.mjs'
+      - 'tests/portfolio-csp-performance.test.mjs'
+      - '.github/workflows/portfolio-cloudflare-csp.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'functions/**'
+      - '_headers'
+      - '_routes.json'
+      - '_redirects'
+      - 'scripts/verify-cloudflare-csp.mjs'
+      - 'tests/portfolio-csp-performance.test.mjs'
+      - '.github/workflows/portfolio-cloudflare-csp.yml'
+permissions:
+  contents: read
+jobs:
+  pages-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/portfolio-csp-performance.test.mjs
+      - run: npm install --no-save --no-package-lock wrangler@4.177.0
+      - name: Test real local Pages runtime (no cloud deployment)
+        run: |
+          npx --no-install wrangler pages dev . --ip 127.0.0.1 --port 8171 --compatibility-date=2026-12-29 > /tmp/pages-runtime.log 2>&1 &
+          trap 'cat /tmp/pages-runtime.log' EXIT
+          for i in {1..60}; do
+            if curl -fsS http://127.0.0.1:8171/ >/dev/null; then
+              node scripts/verify-cloudflare-csp.mjs http://127.0.0.1:8171/ || exit 1
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
