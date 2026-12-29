@@ -112,7 +112,10 @@
     </ol>
     <div class="premium-branch" aria-label="Review outcomes"><p><strong>Evidence incomplete</strong><span>Stay pending · no promotion</span></p><p><strong>Evidence supports the claim</strong><span>Continue through review and release checks</span></p></div>
     <figure class="wph-architecture premium-static-map">
-      <img src="/assets/images/wph-architecture.svg" alt="Publishing sources flow through FastAPI ingestion and normalization into PostgreSQL evidence records. Verification gates and human review control what reaches Next.js discovery." width="1200" height="620" loading="lazy" />
+      <picture>
+        <source media="(max-width: 600px)" srcset="/assets/images/wph-architecture-mobile.svg" width="400" height="1195" />
+        <img src="/assets/images/wph-architecture.svg" alt="Publishing sources flow through FastAPI ingestion and normalization into PostgreSQL evidence records. Verification gates and human review control what reaches Next.js discovery." width="1200" height="620" loading="lazy" />
+      </picture>
       <figcaption>System overview. The public simulations do not connect to production.</figcaption>
     </figure>
     <p class="premium-section-tail"><a class="text-link" href="/projects/wph-architecture/">Open the full interactive architecture <span aria-hidden="true">↗</span></a></p>

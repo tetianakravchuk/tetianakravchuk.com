@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1195" role="img" aria-labelledby="title desc">
+<title id="title">World Publishing Houses system architecture</title>
+<desc id="desc">Publishing sources flow through FastAPI ingestion and normalization to PostgreSQL evidence records, which feed the Next.js discovery and reviewer interface. Bounded research workflows use evidence records; evaluation and safety gates precede human review, which controls promotion back into the evidence system of record. Unverified evidence stays pending.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f7f1"/><stop offset="1" stop-color="#e8f0eb"/></linearGradient>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#3b766a"/></marker>
+  <style>
+    .box{fill:#fff;stroke:#c8d5ce;stroke-width:2}.core{fill:#143d36;stroke:#143d36}.soft{fill:#eef5f1;stroke:#b8cec5}.gate{fill:#f8f1df;stroke:#dccb9d}.label{font:700 19px Arial,sans-serif;fill:#202722}.sub{font:15px Arial,sans-serif;fill:#45534d}.light{fill:#fff}.lightSub{fill:#e0ebe6}.line{fill:none;stroke:#3b766a;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#758d83;stroke-width:2.5;stroke-dasharray:7 7;marker-end:url(#arrow)}.tag{font:600 12px Arial,sans-serif;letter-spacing:.6px;fill:#425f55}
+  </style>
+</defs>
+<rect width="400" height="1195" rx="24" fill="url(#bg)"/>
+<text x="30" y="38" class="tag">SOURCE-GROUNDED</text><text x="30" y="56" class="tag">PUBLISHING INTELLIGENCE</text>
+<g class="node"><rect class="box" x="55" y="86" width="290" height="118" rx="16"/><text x="73" y="115" class="label">Publishing sources</text><text x="73" y="142" class="sub">Catalogs · publishers</text><text x="73" y="162" class="sub">Rights &amp; language records</text></g>
+<g class="node"><rect class="soft" x="55" y="235" width="290" height="118" rx="16"/><text x="73" y="264" class="label">Ingestion &amp; provenance</text><text x="73" y="291" class="sub">FastAPI · parse · normalize</text><text x="73" y="311" class="sub">Source URLs · hashes · traces</text></g>
+<g class="node"><rect class="core" x="55" y="384" width="290" height="134" rx="16"/><text x="73" y="413" class="label light">Evidence system of record</text><text x="73" y="440" class="sub lightSub">PostgreSQL · source snapshots</text><text x="73" y="460" class="sub lightSub">Discovered · pending · verified</text></g>
+<g class="node"><rect class="box" x="55" y="549" width="290" height="118" rx="16"/><text x="73" y="578" class="label">Next.js</text><text x="73" y="605" class="sub">Discovery UI</text><text x="73" y="625" class="sub">Reviewer console</text></g>
+<g class="node"><rect class="soft" x="55" y="698" width="290" height="118" rx="16"/><text x="73" y="727" class="label">Research workflows</text><text x="73" y="754" class="sub">Bounded tools over WPH data</text><text x="73" y="774" class="sub">Safe abstention on gaps</text></g>
+<g class="node"><rect class="gate" x="55" y="847" width="290" height="130" rx="16"/><text x="73" y="876" class="label">Evaluation &amp; safety gates</text><text x="73" y="903" class="sub">Golden set · provenance checks</text><text x="73" y="923" class="sub">Rights claims block promotion</text></g>
+<g class="node"><rect class="box" x="55" y="1008" width="290" height="118" rx="16"/><text x="73" y="1037" class="label">Human review</text><text x="73" y="1064" class="sub">Verify evidence &amp; conflicts</text><text x="73" y="1084" class="sub">Approve controlled promotion</text></g>
+<path class="line" d="M200 204v24"/><path class="line" d="M200 353v24"/><path class="line" d="M200 518v24"/>
+<path class="dash" d="M345 451h32v306h-25"/>
+<path class="line" d="M200 816v24"/><path class="line" d="M200 977v24"/>
+<path class="line" d="M55 1067H23V451h25"/>
+<text x="30" y="1156" class="tag">DATA STATE CHANGES ARE EXPLICIT</text><text x="30" y="1175" class="tag">MODEL OUTPUT IS NOT THE SYSTEM OF RECORD</text>
+</svg>
