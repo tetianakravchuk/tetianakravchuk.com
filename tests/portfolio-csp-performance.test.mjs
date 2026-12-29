@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { onRequest, SECURITY_HEADERS } from '../functions/_middleware.js';
+
+const original = readFileSync('_headers','utf8');
+const policy = SECURITY_HEADERS['Content-Security-Policy'];
+const html = '<!doctype html><script>window.untrusted = true</script>';
+async function run(path = '/', { method = 'GET', response = null } = {}) {
+  let forwarded;
+  const result = await onRequest({
+    request: new Request('https://tetianakravchuk.com'+path, {method, headers: {'If-None-Match':'"old"', 'If-Modified-Since':'Tue, 01 Dec 2026 00:00:00 GMT'}}),
+    next: async request => {
+      forwarded = request;
+      return response || new Response(method === 'HEAD' ? null : html, {
+        headers: {'Content-Type':'text/html; charset=UTF-8', 'ETag':'"old"', 'Last-Modified':'Tue, 01 Dec 2026 00:00:00 GMT'}
+      });
+    }
+  });
+  return {result, forwarded};
+}
+test('CSP preserves every original security header and adds only a fresh script nonce', async () => {
+  for (const [name,value] of Object.entries(SECURITY_HEADERS)) assert.ok(original.includes(name+': '+value));
+  const {result,forwarded} = await run();
+  const actual = result.headers.get('Content-Security-Policy');
+  const nonce = actual.match(/'nonce-([A-Za-z0-9+/]{32})'/)?.[1];
+  assert.ok(nonce);
+  assert.equal(actual.replace(" 'nonce-"+nonce+"'",""),policy);
+  assert.doesNotMatch(actual.match(/script-src [^;]+/)[0],/unsafe-inline|unsafe-eval|\*/);
+  for (const [name,value] of Object.entries(SECURITY_HEADERS)) if (name!=='Content-Security-Policy') assert.equal(result.headers.get(name),value);
+  assert.match(result.headers.get('Cache-Control'),/no-store/);
+  assert.equal(result.headers.get('ETag'),null);
+  assert.equal(result.headers.get('Last-Modified'),null);
+  assert.equal(forwarded.headers.get('If-None-Match'),null);
+  assert.equal(forwarded.headers.get('If-Modified-Since'),null);
+  assert.equal(await result.text(),html); // Never bless arbitrary inline scripts.
+  const second = (await run()).result.headers.get('Content-Security-Policy');
+  assert.notEqual(second,actual);
+  const head = (await run('/',{method:'HEAD'})).result;
+  assert.match(head.headers.get('Content-Security-Policy'),/'nonce-/);
+  assert.equal(await head.text(),'');
+});
+test('private academy, static downloads, non-HTML and redirects bypass nonce changes', async () => {
+  for (const path of ['/academy','/academy/','/academy/index.html','/assets/resume/Tetiana_Kravchuk_Resume.pdf','/cdn-cgi/challenge-platform/test']) {
+    const response = new Response('unchanged',{headers:{'Cache-Control':'private, no-store'}});
+    assert.equal((await run(path,{response})).result,response);
+  }
+  for (const response of [new Response('x',{headers:{'Content-Type':'application/javascript'}}), Response.redirect('https://tetianakravchuk.com/pages/resume',301)]) {
+    assert.equal((await run('/pages/resume.html',{response})).result,response);
+  }
+  const routes = JSON.parse(readFileSync('_routes.json','utf8'));
+  assert.ok(routes.include.length + routes.exclude.length <= 100);
+  assert.ok(routes.include.includes('/'));
+  assert.ok(routes.include.includes('/pages/resume'));
+  assert.ok(routes.include.includes('/projects/wph-ai-platform/'));
+  assert.ok(routes.exclude.includes('/academy/*'));
+  assert.ok(routes.exclude.includes('/assets/*'));
+  assert.ok(routes.include.every(x=>!x.includes('*')&&!x.startsWith('/academy')&&!x.startsWith('/assets')));
+});
+test('homepage serves compact media and licensed local fonts without blocking remote font CSS', () => {
+  const home=readFileSync('index.html','utf8');
+  assert.doesNotMatch(home,/fonts\.googleapis\.com/);
+  for (const name of ['instrument-sans','space-grotesk','jetbrains-mono']) assert.equal(readFileSync('assets/fonts/'+name+'.woff2').subarray(0,4).toString(),'wOF2');
+  for (const name of ['instrumentsans','spacegrotesk','jetbrainsmono']) assert.match(readFileSync('assets/fonts/'+name+'-OFL.txt','utf8'),/SIL OPEN FONT LICENSE/i);
+  for (const name of ['wph-cinematic-poster','rag-explorer-poster','agent-eval-poster']) {
+    assert.ok(home.includes(name+'-optimized.webp'));
+    assert.ok(readFileSync('assets/images/'+name+'-optimized.webp').length < readFileSync('assets/images/'+name+'.jpg').length);
+  }
+  assert.match(readFileSync('assets/portfolio-premium.css','utf8'),/\.premium-hero-grid \{[^}]*align-items: start/);
+});

@@ -30,7 +30,7 @@
 .premium-page .text-link { text-decoration: underline; text-underline-offset: .2em; }
 .premium-page .footer-inner { max-width: 1240px; }
 .premium-hero { padding: clamp(55px,8vw,116px) 0 0; background: radial-gradient(ellipse at 79% 26%,#182a48 0%,transparent 48%); }
-.premium-hero-grid { display: grid; grid-template-columns: minmax(0,1.07fr) minmax(0,.93fr); gap: clamp(26px,5vw,78px); align-items: center; }
+.premium-hero-grid { display: grid; grid-template-columns: minmax(0,1.07fr) minmax(0,.93fr); gap: clamp(26px,5vw,78px); align-items: start; }
 .premium-hero h1 { margin-bottom: 24px; font-size: clamp(3.15rem,6.5vw,6.35rem); line-height: .99; letter-spacing: -.07em; }
 .premium-hero h1 em { display: block; font-style: normal; color: #acc7ff; }
 .premium-hero .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 21px; }
@@ -39,8 +39,8 @@
 .premium-hero-visual { margin: 0; padding: 10px; border: 1px solid #3b5075; border-radius: 17px; background: #0d182b; box-shadow: 0 24px 70px #0005; }
 .premium-visual-label { padding: 5px 4px 11px; display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: space-between; color: #b7c7e6; font: .66rem var(--mono); letter-spacing: .045em; }
 .premium-visual-label:last-child { padding: 11px 4px 4px; }
-.premium-hero-image { display: block; position: relative; isolation: isolate; overflow: hidden; border-radius: 9px; background: #182033; }
-.premium-hero-image img { display: block; width: 100%; height: auto; aspect-ratio: 1.36; object-fit: cover; object-position: center; }
+.premium-hero-image { display: block; position: relative; isolation: isolate; overflow: hidden; border-radius: 9px; background: #182033; aspect-ratio: 1.36; }
+.premium-hero-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .premium-hero-image::after { content: ""; position: absolute; inset: 25% 0 0; background: linear-gradient(transparent,#090e1aea); }
 .premium-image-title { position: absolute; z-index: 1; inset: auto 6% 7%; color: #f5f6ff; font: 600 clamp(1.4rem,3.2vw,3.2rem)/.98 var(--display); letter-spacing: -.05em; }
 .premium-image-title span { font-size: .62em; color: #c3d5ff; }
@@ -65,7 +65,7 @@
 @media (max-width: 760px) {
   .premium-hero-grid, .premium-feature { grid-template-columns: minmax(0,1fr); }
   .premium-hero h1 { max-width: 11ch; }
-  .premium-hero-image img { aspect-ratio: 1.75; }
+  .premium-hero-image { aspect-ratio: 1.75; }
   .premium-link-grid { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 490px) {
