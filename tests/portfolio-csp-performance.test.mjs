@@ -74,8 +74,11 @@ test('homepage defers only ordinary below-fold content and preserves explicit me
   const gallery=home.match(/<section[^>]*id="wph-videos"[\s\S]+?<\/section>/)[0];
   const videos=[...gallery.matchAll(/<video[^>]+>/g)].map(x=>x[0]);
   assert.equal(videos.length,4);
+  const primary=videos.find(video=>video.includes('aria-label="WPH Source Recovery walkthrough"'));
+  assert.ok(primary);
+  assert.doesNotMatch(primary,/loading="lazy"/);
+  assert.equal(videos.filter(video=>video.includes('loading="lazy"')).length,3);
   for(const video of videos) {
-    assert.match(video,/loading="lazy"/);
     assert.match(video,/width="1280" height="720"/);
     assert.match(video,/preload="none"/);
   }
