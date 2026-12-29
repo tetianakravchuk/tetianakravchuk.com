@@ -17,9 +17,70 @@ assert.ok(fs.statSync('assets/holiday/christmas-village.mp4').size < 1_000_000, 
 assert.ok(fs.statSync('assets/holiday/christmas-village-poster.webp').size < 100_000, 'Lightweight static poster');
 
 
+// Keep the seasonal layout independent of the deferred controls. Delay the
+// controller in a real browser and verify that hydration does not move content.
+async function verifyFirstPaint(browser) {
+  const page = await browser.newPage({viewport: {width: 390, height: 844}, reducedMotion: 'no-preference'});
+  page.setDefaultTimeout(10_000);
+  let release;
+  const ready = new Promise(resolve => { release = resolve; });
+  try {
+    await page.clock.setFixedTime(holidayTime);
+    await page.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== new URL(base).origin || route.request().resourceType() === 'media') return route.abort();
+      if (url.pathname === '/assets/holiday.js') await ready;
+      return route.continue();
+    });
+    const response = await page.goto(new URL('/?utm_source=chatgpt.com', base).href, {waitUntil: 'commit'});
+    assert.ok(response.ok());
+    const decoration = page.locator('[data-home-village]');
+    await decoration.waitFor({state: 'visible'});
+    await page.locator('#featured-project').waitFor({state: 'attached'});
+    // Some WebKit versions resolve fonts.ready only after deferred scripts.
+    // Do not deadlock the deliberately withheld holiday controller.
+    await page.evaluate(() => Promise.race([
+      document.fonts.ready,
+      new Promise(resolve => setTimeout(resolve, 750)),
+    ]));
+    assert.equal(await page.locator('html').getAttribute('data-home-holiday-season'), '');
+    assert.equal(await page.locator('.holiday-village-video').count(), 0);
+    assert.equal(await page.locator('.holiday-garland').isVisible(), true);
+    assert.equal(await page.locator('.holiday-tree').isVisible(), true);
+    assert.equal(await page.locator('.holiday-snowfall').isVisible(), true);
+    const measure = () => page.evaluate(() => [...document.querySelectorAll('.holiday-tree-slot, [data-home-village], #featured-project')].map(el => {
+      const {top,height} = el.getBoundingClientRect();
+      return [top,height];
+    }));
+    const before = await measure();
+    release();
+    await page.waitForLoadState('domcontentloaded');
+    await page.locator('.holiday-village-video').waitFor({state: 'attached'});
+    const after = await measure();
+    assert.equal(before.length, 3);
+    assert.equal(after.length, 3);
+    for (let i=0;i<3;i++) for (let j=0;j<2;j++) assert.ok(Math.abs(before[i][j]-after[i][j])<1, 'Holiday hydration changes reserved geometry');
+    assert.equal(await page.locator('.holiday-village').count(), 1);
+    assert.equal(await page.locator('.holiday-village-video').getAttribute('src'), null, 'Offscreen village must not load movie');
+    assert.equal(new URL(page.url()).search, '');
+    for (const [date,season] of [['2027-01-07T12:00:00Z',true],['2027-01-08T12:00:00Z',false],['2027-07-15T12:00:00Z',false]]) {
+      await page.clock.setFixedTime(new Date(date));
+      await page.goto(new URL('/',base).href);
+      assert.equal(await page.locator('.holiday-tree').isVisible(),season,date);
+      assert.equal(await decoration.isVisible(),season,date);
+      assert.equal(await page.locator('.holiday-village-video').count(),season?1:0,date);
+    }
+    console.log('Seasonal homepage initial layout, deferred controls and date boundaries: PASS ' + engine.name());
+  } finally {
+    release();
+    await page.close();
+  }
+}
+
 async function run() {
   const browser = await engine.launch();
   try {
+    await verifyFirstPaint(browser);
     // All public portfolio HTML and auxiliary routes at real phone widths;
     // representative desktop paths also cover the legacy corner mascot.
     for (const width of engine === webkit ? [390] : [360, 390, 1280]) {

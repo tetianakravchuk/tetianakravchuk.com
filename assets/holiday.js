@@ -3,6 +3,7 @@
   const today = new Date();
   const inSeason = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 7);
   const isHome = Boolean(document.querySelector('.holiday-tree-slot'));
+  if (isHome) document.documentElement.toggleAttribute('data-home-holiday-season', inSeason);
   // All static pages load this shared asset; create the same decoration outside
   // main content so existing forms, menus, downloads and demos stay untouched.
   if (inSeason && !isHome && !document.querySelector('.holiday-site-dock')) {
@@ -88,17 +89,18 @@
   // The village is in normal document flow, not an overlay. Keep its larger
   // homepage scene near the hero and place the smaller scene before the footer
   // elsewhere. The light strand sits between navigation and page content.
-  if (inSeason && !document.querySelector('.holiday-village')) {
+  if (inSeason && !document.querySelector('.holiday-village-video')) {
     const main = document.querySelector('main');
     const hero = document.querySelector('.premium-hero');
     const footer = document.querySelector('footer');
-    const scene = `<div class="holiday-village holiday-village-film">
-  <video class="holiday-village-video" aria-hidden="true" muted loop playsinline preload="none"
+    const contents = `<video class="holiday-village-video" aria-hidden="true" muted loop playsinline preload="none"
     poster="/assets/holiday/christmas-village-poster.webp" data-src="/assets/holiday/christmas-village.mp4"
     disablepictureinpicture disableremoteplayback></video>
-  <button class="holiday-village-play" type="button" aria-label="Play Christmas village animation" title="Play Christmas village animation"><span aria-hidden="true">▶</span><span class="village-play-text">Play</span></button>
-</div>`;
-    if (isHome && hero) hero.insertAdjacentHTML('beforeend', scene);
+  <button class="holiday-village-play" type="button" aria-label="Play Christmas village animation" title="Play Christmas village animation"><span aria-hidden="true">▶</span><span class="village-play-text">Play</span></button>`;
+    const scene = `<div class="holiday-village holiday-village-film">${contents}</div>`;
+    const placeholder = document.querySelector('[data-home-village]');
+    if (placeholder) placeholder.insertAdjacentHTML('beforeend', contents);
+    else if (isHome && hero) hero.insertAdjacentHTML('beforeend', scene);
     else if (footer) footer.insertAdjacentHTML('beforebegin', scene);
     else if (main) main.insertAdjacentHTML('afterend', scene);
     else document.body.insertAdjacentHTML('beforeend', scene);
@@ -210,6 +212,7 @@
     };
     // Keep the visitor's snow choice across links, without tracking them.
     try { setPaused(sessionStorage.getItem('holiday-snow-paused') === '1'); } catch { setPaused(false); }
+    if (isHome) document.documentElement.removeAttribute('data-home-snow-paused');
     toggle.addEventListener('click', () => {
       const paused = !snow.hasAttribute('data-paused');
       setPaused(paused);
