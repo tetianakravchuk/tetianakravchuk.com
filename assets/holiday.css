@@ -618,3 +618,14 @@ body:not(.premium-home):not(.premium-case) .holiday-flake {
 .holiday-tree-slot .holiday-tree:not(.is-docked):not([data-tree-visible]) :is(.holiday-tree-art, .holiday-tree-star, .holiday-tree-light, .holiday-ornament) {
   animation-play-state: paused;
 }
+
+/* The homepage's date gate is set before its body is parsed. CSS hides
+   these static seasonal elements out of season, including without JS.
+   The shared controller still owns playback, dismissal and pause state. */
+html:not([data-home-holiday-season]) .premium-home :is(.holiday-garland, .holiday-santa, .holiday-tree-slot, .holiday-snowfall, .holiday-snow-toggle, [data-home-village]) {
+  display: none !important;
+}
+html[data-home-snow-paused] .premium-home .holiday-snowfall .holiday-flake {
+  animation-play-state: paused;
+  visibility: hidden;
+}
