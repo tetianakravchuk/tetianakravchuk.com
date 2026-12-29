@@ -36,6 +36,16 @@ async function run() {
           if (route === '/projects/wph-ai-platform/') {
             const map = page.locator('.premium-static-map img');
             await map.scrollIntoViewIfNeeded();
+            const mobile = width <= 600;
+            const expectedSource = '/assets/images/wph-architecture' + (mobile ? '-mobile' : '') + '.svg';
+            // The selected lazy picture source is assigned asynchronously after
+            // the first intersection. Wait for the actual decoded image, not
+            // merely the placeholder element, before measuring.
+            await page.waitForFunction(expected => {
+              const el = document.querySelector('.premium-static-map img');
+              return el?.complete && el.naturalWidth > 0 &&
+                new URL(el.currentSrc).pathname === expected;
+            }, expectedSource, {timeout: 10_000});
             await map.evaluate(el => el.decode());
             const dimensions = await map.evaluate(el => ({
               src: new URL(el.currentSrc).pathname,
@@ -44,8 +54,7 @@ async function run() {
               naturalWidth: el.naturalWidth,
               naturalHeight: el.naturalHeight,
             }));
-            const mobile = width <= 600;
-            assert.equal(dimensions.src, '/assets/images/wph-architecture' + (mobile ? '-mobile' : '') + '.svg');
+            assert.equal(dimensions.src, expectedSource);
             assert.ok(dimensions.width <= width && dimensions.width > 0);
             assert.ok(Math.abs(dimensions.height / dimensions.width - (mobile ? 1195 / 400 : 620 / 1200)) < .02,
               'Architecture diagram retains its native aspect ratio');
