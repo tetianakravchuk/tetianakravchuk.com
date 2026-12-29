@@ -168,7 +168,9 @@ async function run() {
         assert.equal(await tree.evaluate(el => el.classList.contains('is-docked')), false);
         assert.equal(await closer.isVisible(), false);
       }
-      assert.deepEqual(mediaRequests,[],'Homepage does not request MP4s before use');
+      // The seasonal village intentionally plays when visible and motion is enabled.
+      // Dedicated holiday regression verifies its playback and reduced-motion behavior.
+      assert.deepEqual(mediaRequests.filter(url=>new URL(url).pathname !== '/assets/holiday/christmas-village.mp4'),[],'Homepage does not request project MP4s before use');
       const recovery = page.getByLabel('WPH Source Recovery walkthrough',{exact:true});
       await recovery.scrollIntoViewIfNeeded();
       await recovery.evaluate(async el => {
@@ -230,7 +232,7 @@ async function run() {
       assert.equal(await stages.nth(1).getAttribute('open'),'');
       assert.equal(await stages.nth(0).getAttribute('open'),null);
       assert.equal(await page.getByRole('link',{name:'Run the PostgreSQL simulation'}).isVisible(),true);
-      assert.deepEqual(mediaRequests,[],'WPH videos do not preload');
+      assert.deepEqual(mediaRequests.filter(url=>new URL(url).pathname !== '/assets/holiday/christmas-village.mp4'),[],'WPH project videos do not preload');
       assert.equal(await page.locator('#source-recovery').getByLabel('WPH Source Recovery walkthrough').count(),1);
       if (width===1280) {
         const clip=page.getByLabel('Sunes jul',{exact:true});
