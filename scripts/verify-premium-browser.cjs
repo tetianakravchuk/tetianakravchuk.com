@@ -28,7 +28,16 @@ async function run() {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true,`Layout at ${width}: ${relative}`);
       }
       await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
+      // Test the actual analytics URL without allowing external requests in CI.
+      const analyticsRequest = page.waitForRequest(request => {
+        const url = new URL(request.url());
+        return url.hostname === 'gc.zgo.at' && url.pathname === '/count.js';
+      });
       await open('/');
+      assert.equal((await analyticsRequest).url(), 'https://gc.zgo.at/count.js',
+        'Analytics script must use HTTPS even on the HTTP preview');
+      assert.equal(await page.locator('script[data-goatcounter]').getAttribute('data-goatcounter'),
+        'https://tetianakravchuk.goatcounter.com/count', 'Existing analytics endpoint is preserved');
       const garland = page.locator('.holiday-garland');
       assert.equal(await garland.isVisible(), true, 'Christmas garland is visible in season');
       assert.equal(await garland.getAttribute('aria-hidden'), 'true');
