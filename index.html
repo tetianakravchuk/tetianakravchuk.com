@@ -57,7 +57,7 @@
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Boston University"}
   }
   </script>
-<link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261221-source-recovery-mobile" />
+<link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261229-career-audit" />
   <link rel="stylesheet" href="/assets/holiday.css?v=20261222-storybook-film" />
   <script src="/assets/holiday.js?v=20261222-storybook-film" defer></script>
 </head>
@@ -123,12 +123,15 @@
       <div class="premium-hero-copy">
         <p class="eyebrow"><span class="premium-dot" aria-hidden="true"></span> AI Engineer <span aria-hidden="true">/</span> Massachusetts, US</p>
         <h1 id="home-hero-heading">I build AI systems <em>you can verify.</em></h1>
-        <p class="lead">I’m Tetiana Kravchuk, an AI engineer building agentic AI workflows, source-grounded retrieval, and evaluation systems that make unreliable output visible before it ships.</p>
+        <p class="lead">I’m Tetiana Kravchuk. I develop and evaluate enterprise AI workflows, and independently built World Publishing Houses, a source-grounded AI publishing platform.</p>
+        <p class="hero-specialties">Agentic AI · RAG · LLM evaluation · AI reliability</p>
         <div class="actions">
           <a class="button primary" href="#featured-project">Explore my work <span aria-hidden="true">↓</span></a>
-          <a class="button" href="/pages/resume.html">Résumé</a>
+          <a class="button" href="/assets/resume/Tetiana_Kravchuk_Resume.pdf" download>Download résumé</a>
           <a class="button" href="https://www.linkedin.com/in/tetianakravchuk">LinkedIn</a>
         </div>
+        <p class="career-availability">Full-time · U.S. remote · U.S. citizen, no sponsorship required</p>
+        <dl class="premium-credentials hero-credentials"><div><dt>10+ years</dt><dd>Software engineering &amp; automation</dd></div><div><dt>M.S. Data Science</dt><dd>Boston University</dd></div><div><dt>Python · SQL</dt><dd>FastAPI · PostgreSQL · Next.js</dd></div></dl>
         <div class="holiday-tree-slot" hidden>
           <a class="holiday-tree" href="/assets/resume/Tetiana_Kravchuk_Resume.pdf" download aria-label="Download my résumé from the Christmas tree" hidden>
             <span class="holiday-tree-scene" aria-hidden="true">
@@ -179,11 +182,6 @@
         <div class="premium-visual-label"><span>INTERNATIONAL BOOK DISCOVERY</span><span>CASE STUDY</span></div>
       </aside>
     </div>
-    <dl class="container premium-credentials">
-      <div><dt>10+ years</dt><dd>Software engineering · 3 years in AI/ML</dd></div>
-      <div><dt>M.S. Data Science</dt><dd>Boston University</dd></div>
-      <div><dt>Python · SQL</dt><dd>FastAPI · PostgreSQL · Next.js</dd></div>
-    </dl>
   </section>
 
   <div class="container">
@@ -194,14 +192,24 @@
           <p class="eyebrow">Independent project · Founder &amp; AI Platform Engineer</p>
           <h2 id="featured-project-heading">World Publishing Houses</h2>
           <p class="lead">A live platform for discovering books across languages and tracing publishing claims back to their sources. If the evidence is incomplete, the record stays in review.</p>
-          <div class="actions"><a class="button primary" href="/projects/wph-ai-platform/">Read the case study <span aria-hidden="true">→</span></a><a class="button" href="https://www.worldpublishinghouses.com/" target="_blank" rel="noopener noreferrer">Open live platform (new tab) <span aria-hidden="true">↗</span></a></div>
+          <div class="actions"><a class="button primary" href="/projects/wph-ai-platform/">Read the case study <span aria-hidden="true">→</span></a><a class="button" href="/projects/wph-ai-platform/#nordic-pilot">Nordic pilot evidence</a><a class="button" href="https://www.worldpublishinghouses.com/" target="_blank" rel="noopener noreferrer">Open live platform (new tab) <span aria-hidden="true">↗</span></a></div>
         </div>
         <dl class="premium-proof">
           <div><dt>22 verified sources · 3 pending sources per run</dt><dd>Same counts across five consecutive Sweden runs that reached human review.</dd></div>
           <div><dt>100 evaluation cases</dt><dd>Hand-reviewed synthetic cases across five risk categories.</dd></div>
-          <div><dt>Human review</dt><dd>Uncertain records stay pending. Rights safety is a hard gate.</dd></div>
+          <div><dt>25 reference cases · 5 countries</dt><dd>Nordic staging pilot; separate from synthetic evaluation and production publication.</dd></div>
         </dl>
       </div>
+    </section>
+
+    <section class="section premium-section recruiter-proof" aria-labelledby="recruiter-proof-title">
+      <h2 id="recruiter-proof-title">Inspect my engineering work</h2>
+      <div class="premium-link-grid">
+        <a class="card premium-link-card" href="/projects/wph-ai-platform/#architecture"><span class="kicker">Platform engineering</span><h3>Architecture &amp; recovery</h3><p>Source provenance, bounded workers, PostgreSQL transactions and review gates.</p><span class="premium-card-arrow" aria-hidden="true">→</span></a>
+        <a class="card premium-link-card" href="/projects/ai-agent-evaluation/"><span class="kicker">LLM evaluation</span><h3>Agent Evaluation Lab</h3><p>Inspect golden cases, structured JSON, precision, recall and unauthorized tool calls.</p><span class="premium-card-arrow" aria-hidden="true">→</span></a>
+        <a class="card premium-link-card" href="/projects/ai-incident-investigation/"><span class="kicker">AI reliability</span><h3>Incident investigation</h3><p>Trace failures, inspect evidence, diagnose root causes and verify regression protections.</p><span class="premium-card-arrow" aria-hidden="true">→</span></a>
+      </div>
+      <p class="small-note">The public labs use fictional or deterministic examples; the WPH case study describes independent platform engineering.</p>
     </section>
 
     <section class="section premium-section" id="wph-videos" aria-labelledby="wph-videos-heading">
@@ -252,7 +260,7 @@
     <section class="section premium-section premium-experience" id="professional-experience" aria-labelledby="professional-experience-heading">
       <div class="premium-section-index">04 <span>Experience</span></div>
       <div class="premium-feature">
-        <div><p class="eyebrow">Software Engineer II — AI · 2022–2026</p><h2 id="professional-experience-heading">Building and evaluating AI workflows at Advisor360°</h2><p class="lead">On the Parrot AI team, I developed and evaluated components of multi-agent workflows that turn meeting transcripts into summaries, tasks, appointments, reminders, and CRM updates. I built Python evaluation frameworks, investigated extraction failures, refined prompts, and expanded golden regression datasets.</p></div>
+        <div><p class="eyebrow">Advisor360° · Software Engineer II — AI · 2022–2026</p><h2 id="professional-experience-heading">Building and evaluating AI workflows at Advisor360°</h2><p class="lead">On the Parrot AI team, I developed and evaluated components of multi-agent workflows that turn meeting transcripts into summaries, tasks, appointments, reminders, and CRM updates. I built Python evaluation frameworks, investigated extraction failures, refined prompts, and expanded golden regression datasets.</p></div>
         <div class="premium-experience-links"><a class="button" href="/pages/resume.html">Experience &amp; Résumé <span aria-hidden="true">→</span></a><a class="button" href="/pages/about.html">About me <span aria-hidden="true">→</span></a></div>
       </div>
     </section>

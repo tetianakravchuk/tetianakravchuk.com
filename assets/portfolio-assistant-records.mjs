@@ -57,9 +57,9 @@ export const records = [
   ],
   [
     "recruiter",
-    "How much professional Python experience does she have?",
+    "What is Tetiana’s Python and AI experience?",
     "python|llm evaluation|quality engineering|test automation|data science degree",
-    "I have five years of professional Python experience, three years of professional AI and LLM evaluation experience, and more than ten years in quality engineering and test automation. I hold an M.S. in Data Science.",
+    "I have hands-on Python development and evaluation experience with LLM-powered agent workflows, backed by more than ten years in software engineering and automation and an M.S. in Data Science. See my résumé for the scope of my work.",
     "View résumé",
     "/pages/resume.html"
   ]

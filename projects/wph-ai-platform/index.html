@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500..700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/styles.css?v=20261118-recruiter-flow" />
 <meta property="og:type" content="website"><meta property="og:title" content="World Publishing Houses AI Platform | Tetiana Kravchuk"><meta property="og:description" content="How Tetiana Kravchuk built World Publishing Houses, a live publishing discovery platform with source evidence, human review, and reproducible evaluation."><meta property="og:url" content="https://tetianakravchuk.com/projects/wph-ai-platform/"><meta property="og:image" content="https://raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com/main/assets/images/wph-premium-og.png"><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="World Publishing Houses, a case study by Tetiana Kravchuk" />
-<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="World Publishing Houses | Tetiana Kravchuk" /><meta name="twitter:description" content="A live publishing discovery platform with source evidence, human review, and reproducible evaluation." /><meta name="twitter:image" content="https://raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com/main/assets/images/wph-premium-og.png" /><link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261221-source-recovery-mobile" />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="World Publishing Houses | Tetiana Kravchuk" /><meta name="twitter:description" content="A live publishing discovery platform with source evidence, human review, and reproducible evaluation." /><meta name="twitter:image" content="https://raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com/main/assets/images/wph-premium-og.png" /><link rel="stylesheet" href="/assets/portfolio-premium.css?v=20261229-career-audit" />
 <link rel="stylesheet" href="/assets/holiday.css?v=20261222-storybook-film" />
 <script src="/assets/holiday.js?v=20261222-storybook-film" defer></script>
 </head>
@@ -55,7 +55,7 @@
 </section>
 
 <nav class="premium-case-contents" aria-label="On this page"><div class="container">
-  <span>In this case study</span><a href="#in-60-seconds">Overview</a><a href="#failures">Engineering results</a><a href="#architecture">Architecture</a><a href="#technical-deep-dives">Engineering videos</a><a href="#nordic-videos">Nordic videos</a><a href="#live-vs-demo">What’s live</a>
+  <span>In this case study</span><a href="#in-60-seconds">Overview</a><a href="#failures">Engineering results</a><a href="#nordic-pilot">Nordic pilot</a><a href="#architecture">Architecture</a><a href="#technical-deep-dives">Engineering videos</a><a href="#nordic-videos">Nordic videos</a><a href="#live-vs-demo">What’s live</a>
 </div></nav>
 <section class="section wph-summary" id="in-60-seconds">
   <div class="container">
@@ -78,6 +78,23 @@
       <article class="card"><div class="kicker">Unicode integrity</div><h3>Look-alike characters could distort a name</h3><p><strong>Symptom:</strong> Cyrillic Ё and Latin Ë could split the same name—or make distinct names look alike.</p><p><strong>Fix:</strong> Normalize comparison forms while preserving the original string for inspection.</p><p><strong>Proof:</strong> Acceptance cases cover mixed-script names and preserve the source text.</p></article>
       <article class="card"><div class="kicker">Pipeline reliability</div><h3>Remote connection drops stopped discovery</h3><p><strong>Symptom:</strong> Sweden discovery runs died when remote connections closed.</p><p><strong>Fix:</strong> Handle targeted network errors; leave timed-out sources <code>verification_pending</code> instead of guessing.</p><p><strong>Proof:</strong> Five consecutive Sweden runs reached human review with matching counts and individual trace IDs.</p></article>
     </div>
+  </div>
+</section>
+
+<section class="section" id="nordic-pilot" aria-labelledby="nordic-pilot-heading">
+  <div class="container">
+    <div class="section-header"><p class="eyebrow">December 2026 · Staging evidence</p><h2 id="nordic-pilot-heading">Nordic discovery: validating evidence before publication</h2><p>My goal was to exercise the same discovery and verification boundaries across Denmark, Sweden, Norway, Finland and Iceland without treating incomplete evidence as approval.</p></div>
+    <div class="nordic-evidence-grid">
+      <article class="card"><h3>25 human-approved reference cases</h3><p>Five per country. This is the reference set for guided review and staging checks, not a claim that 25 books were published or automatically verified.</p></article>
+      <article class="card"><h3>48 Swedish regression cases</h3><p>A separate source-discovery dataset used to investigate source and extraction behavior. Regression fixtures are not a production accuracy measurement.</p></article>
+      <article class="card"><h3>100 synthetic evaluation cases</h3><p>A separate hand-reviewed golden set across five risk categories. Used to exercise evaluation and release decisions, not to measure live user outcomes.</p></article>
+      <article class="card"><h3>22 verified · 3 pending per Sweden run</h3><p>Historical source-recovery evidence from five consecutive runs that reached human review. No records were approved or published by that workflow.</p></article>
+    </div>
+    <article class="card featured" style="margin-top:16px"><h3>Engineering decisions and acceptance boundaries</h3>
+      <ul class="metric-list"><li>Investigated edition ambiguity, publisher aliases and incomplete source evidence; added targeted checks for these failure classes.</li><li>Preserved reference labels and reviewer decisions; kept pending evidence distinct from verified evidence.</li><li>Used staging isolation, checkpoint recovery, bounded concurrency, and review gates to prevent unsupported promotion.</li></ul>
+      <p class="small-note">Public demonstrations below use fictional or sanitized fixtures. This case study describes independent engineering work, not a live report of current WPH production status.</p>
+      <div class="actions"><a class="button primary" href="/projects/wph-architecture/">Inspect architecture</a><a class="button" href="/projects/wph-review-console/">Inspect review simulation</a><a class="button" href="/projects/agent-execution-trace/">Inspect synthetic execution trace</a><a class="button" href="/projects/postgresql-recovery-simulator/">Try recovery simulator</a></div>
+    </article>
   </div>
 </section>
 
@@ -221,7 +238,7 @@
     <source src="/assets/video/nordic/nordic-noir-translations.mp4" type="video/mp4" />
     <a href="/assets/video/nordic/nordic-noir-translations.mp4">Open the MP4</a>
   </video>
-  <div class="wph-video-copy"><p class="kicker">Research visualization · 0:40</p><h3>Nordic noir in English, 2000–2020</h3><p>Counts distinct author or byline entries with at least one qualifying English translation in a year. Covers Danish, Norwegian, and Swedish adult crime fiction in the dataset, not all books or translations.</p><a href="/assets/data/nordic-noir-english-bylines.csv">Download the chart data <span aria-hidden="true">↗</span></a><br /><a href="https://data.post45.org/posts/the-nordic-noir-in-translation-database-2000-2020/">Source: Post45 Data Collective <span aria-hidden="true">↗</span></a></div>
+  <div class="wph-video-copy"><p class="kicker">Research visualization · 0:40</p><h3>Nordic noir in English, 2000–2020</h3><p>Counts distinct author or byline entries with at least one qualifying English translation in a year. Covers Danish, Norwegian, and Swedish adult crime fiction in the dataset, not all books or translations.</p><p class="small-note">Text equivalent: the visualization compares yearly counts of qualifying distinct author/byline entries by country. The underlying CSV provides the exact values; no rights or market-share conclusions are implied.</p><a href="/assets/data/nordic-noir-english-bylines.csv">Download the chart data <span aria-hidden="true">↗</span></a><br /><a href="https://data.post45.org/posts/the-nordic-noir-in-translation-database-2000-2020/">Source: Post45 Data Collective <span aria-hidden="true">↗</span></a></div>
 </article>
     </div>
   </div>

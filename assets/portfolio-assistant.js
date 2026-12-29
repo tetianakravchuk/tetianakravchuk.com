@@ -1,28 +1,11 @@
 import { records, requiresHandoff } from "./portfolio-assistant-records.mjs";
+import { findApprovedAnswer } from "./portfolio-assistant-match.mjs";
 
 const endpoint = document.querySelector('meta[name="assistant-api"]').content;
 document.getElementById("model-notice").hidden = !endpoint;
 let pending;
 
-function findAnswer(question) {
-  const query = " " + question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
-  const matches = (phrase) => query.includes(" " + phrase + " ");
-  if (requiresHandoff(query)) return null;
-
-  const exact = records.find((record) =>
-    query.trim() === record.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
-  );
-  if (exact) return exact;
-
-  const ranked = records.map((record) => ({
-    record,
-    score: record.keywords.reduce((score, phrase) =>
-      score + (matches(phrase) ? phrase.split(" ").length : 0), 0)
-  })).sort((a, b) => b.score - a.score);
-  return ranked[0].score > 0 && ranked[0].score > ranked[1].score
-    ? ranked[0].record
-    : null;
-}
+const findAnswer = findApprovedAnswer;
 
 const title = document.getElementById("assistant-title");
 const starters = document.getElementById("starters");
