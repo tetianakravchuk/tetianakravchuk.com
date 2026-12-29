@@ -11,7 +11,7 @@ const poster = '/assets/images/rag-explorer-poster-optimized.webp';
   try {
     for (const width of [375, 412, 1440]) {
       const context = await browser.newContext({
-        viewport: { width, height: 844 }, hasTouch: width < 600, reducedMotion: 'reduce'
+        viewport: { width, height: 844 }, hasTouch: width < 600, reducedMotion: 'reduce', deviceScaleFactor: width < 600 ? 1.75 : 1
       });
       const page = await context.newPage();
       const requests = new Set();
@@ -24,13 +24,28 @@ const poster = '/assets/images/rag-explorer-poster-optimized.webp';
       await page.goto(base+'/', {waitUntil:'load'});
       const sections = page.locator('main > .container > .premium-section');
       assert.equal(await sections.count(), 6);
-      assert.equal(await page.locator('#wph-videos video[loading=lazy][width="1280"][height="720"][preload=none]').count(), 4);
+      assert.equal(await page.locator('#wph-videos video[width="1280"][height="720"][preload=none]').count(), 4);
+      assert.equal(await page.locator('#wph-videos video[loading=lazy]').count(), 3);
+      assert.equal(await page.locator('#wph-videos .wph-featured-video > video').getAttribute('loading'), null);
       const supported=await page.evaluate(()=>CSS.supports('content-visibility','auto') && CSS.supports('contain-intrinsic-block-size','auto 1px'));
       const nativeLazy=await page.evaluate(()=>('loading' in HTMLVideoElement.prototype));
       if(width<600 && supported) assert.equal(await page.locator('#contact').evaluate(e=>getComputedStyle(e).contentVisibility),'auto');
       if(width===1440 && supported) assert.equal(await page.locator('#contact').evaluate(e=>getComputedStyle(e).contentVisibility),'visible');
       // On narrow Chromium viewports the gallery is well below the lazy-load threshold.
       if(width<600 && engine===chromium && nativeLazy) assert.ok(!requests.has(poster),'defer offscreen RAG poster');
+      const hero = page.locator('.premium-hero-image');
+      const heroImage = hero.locator('img');
+      const initialHero = await hero.boundingBox();
+      await hero.scrollIntoViewIfNeeded();
+      await heroImage.evaluate(e => e.decode());
+      const loadedHero = await hero.boundingBox();
+      assert.ok(Math.abs(loadedHero.height - initialHero.height) < 1, 'responsive image preserves hero geometry');
+      assert.ok(await heroImage.evaluate(e => e.complete && e.naturalWidth > 0), 'hero photo decodes');
+      if (width < 600 && engine === chromium) {
+        assert.match(await heroImage.evaluate(e => e.currentSrc), /wph-cinematic-poster-mobile\.webp$/);
+      }
+      await hero.focus();
+      assert.equal(await hero.evaluate(e=>document.activeElement===e),true);
       const anchor = page.locator('a[href="#wph-videos"]').first();
       if(await anchor.count()) await anchor.click();
       else await page.goto(base+'/#wph-videos');

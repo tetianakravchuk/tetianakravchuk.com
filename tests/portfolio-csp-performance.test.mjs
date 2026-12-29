@@ -74,8 +74,11 @@ test('homepage defers only ordinary below-fold content and preserves explicit me
   const gallery=home.match(/<section[^>]*id="wph-videos"[\s\S]+?<\/section>/)[0];
   const videos=[...gallery.matchAll(/<video[^>]+>/g)].map(x=>x[0]);
   assert.equal(videos.length,4);
+  const primary=videos.find(video=>video.includes('aria-label="WPH Source Recovery walkthrough"'));
+  assert.ok(primary);
+  assert.doesNotMatch(primary,/loading="lazy"/);
+  assert.equal(videos.filter(video=>video.includes('loading="lazy"')).length,3);
   for(const video of videos) {
-    assert.match(video,/loading="lazy"/);
     assert.match(video,/width="1280" height="720"/);
     assert.match(video,/preload="none"/);
   }
@@ -83,4 +86,19 @@ test('homepage defers only ordinary below-fold content and preserves explicit me
   assert.match(css,/\.premium-home main > \.container > \.premium-section \{\s*content-visibility: auto/);
   assert.match(css,/contain-intrinsic-block-size: auto var\(--section-reserve/);
   assert.match(css,/:is\(:target, :focus-within, :has\(:target\)\) \{\s*content-visibility: visible/);
+});
+
+test('homepage critical font declarations match the licensed source and hero image loading is responsive', () => {
+  const home=readFileSync('index.html','utf8');
+  const fontRules=readFileSync('assets/fonts/home-fonts.css','utf8').trim();
+  assert.ok(home.includes('<style>\n'+fontRules+'\n  </style>'));
+  assert.doesNotMatch(home,/rel="stylesheet" href="\/assets\/fonts\/home-fonts\.css/);
+  const preload=home.match(/<link rel="preload" as="image"[^>]+>/)[0];
+  const image=home.match(/<img src="\/assets\/images\/wph-cinematic-poster-optimized\.webp"[^>]+>/)[0];
+  assert.match(preload,/media="\(min-width: 761px\)"/);
+  assert.match(image,/loading="lazy" decoding="async"/);
+  assert.equal(preload.match(/imagesrcset="([^"]+)"/)[1],image.match(/srcset="([^"]+)"/)[1]);
+  assert.equal(preload.match(/imagesizes="([^"]+)"/)[1],image.match(/sizes="([^"]+)"/)[1]);
+  assert.ok(readFileSync('assets/images/wph-cinematic-poster-mobile.webp').length <
+            readFileSync('assets/images/wph-cinematic-poster-optimized.webp').length);
 });

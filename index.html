@@ -27,7 +27,37 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/fonts/home-fonts.css?v=20261229-performance" />
+  <!-- Keep the exact licensed local font declarations in the critical document. -->
+  <style>
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: optional;
+  src: url(/assets/fonts/instrument-sans.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: optional;
+  src: url(/assets/fonts/jetbrains-mono.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: optional;
+  src: url(/assets/fonts/space-grotesk.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+  </style>
+  <link rel="preload" as="image" href="/assets/images/wph-cinematic-poster-optimized.webp" imagesrcset="/assets/images/wph-cinematic-poster-mobile.webp 640w, /assets/images/wph-cinematic-poster-optimized.webp 1000w" imagesizes="(max-width: 760px) calc(100vw - 62px), (max-width: 1240px) 43vw, 535px" media="(min-width: 761px)" fetchpriority="high" />
   <link rel="stylesheet" href="assets/styles.css?v=20261118-home-video-gallery" />
 
   <script type="application/ld+json">
@@ -176,7 +206,7 @@
       <aside class="premium-hero-visual" aria-label="WPH featured project">
         <div class="premium-visual-label"><span>01 / FLAGSHIP PROJECT</span><span>WPH</span></div>
         <a href="/projects/wph-ai-platform/" class="premium-hero-image">
-          <img src="/assets/images/wph-cinematic-poster-optimized.webp" alt="" width="1000" height="563" fetchpriority="high" />
+          <img src="/assets/images/wph-cinematic-poster-optimized.webp" alt="" srcset="/assets/images/wph-cinematic-poster-mobile.webp 640w, /assets/images/wph-cinematic-poster-optimized.webp 1000w" sizes="(max-width: 760px) calc(100vw - 62px), (max-width: 1240px) 43vw, 535px" width="1000" height="563" loading="lazy" decoding="async" fetchpriority="low" />
           <span class="premium-image-title">World Publishing<br />Houses <span aria-hidden="true">→</span></span>
         </a>
         <div class="premium-visual-label"><span>INTERNATIONAL BOOK DISCOVERY</span><span>CASE STUDY</span></div>
@@ -216,7 +246,8 @@
       <div class="premium-section-index">02 <span>Watch</span></div>
       <div class="section-header"><h2 id="wph-videos-heading">See WPH in action</h2><p>Start with source recovery, then explore retrieval, agent evaluation, and the story behind the project.</p></div>
       <article class="card wph-video-card wph-featured-video">
-        <video controls playsinline preload="none" loading="lazy" width="1280" height="720" data-gallery-video poster="/assets/images/wph-source-recovery.webp" aria-label="WPH Source Recovery walkthrough">
+        <!-- Keep the primary deep-linked player ready for WebKit; preload=none still defers the movie. -->
+        <video controls playsinline preload="none" width="1280" height="720" data-gallery-video poster="/assets/images/wph-source-recovery.webp" aria-label="WPH Source Recovery walkthrough">
         <source src="/assets/video/wph-source-recovery.mp4" type="video/mp4" />
         <track kind="captions" src="/assets/video/captions/wph-source-recovery.vtt?v=20261211-source-recovery-captions" srclang="en" label="English" />
         <a href="/assets/video/wph-source-recovery.mp4">Open the MP4</a>
