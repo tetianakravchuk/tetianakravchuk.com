@@ -33,6 +33,7 @@ async function run() {
         page.on('request', request => requested.push(new URL(request.url()).pathname));
         page.on('response', response => responses.push([new URL(response.url()).pathname, response.status()]));
         try {
+          await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
           const video = page.locator(player);
           async function verifyAnchor() {
             await page.waitForFunction(selector => {
@@ -95,9 +96,25 @@ async function run() {
               throw error;
             }
           };
+          if (name === 'home' && width === 768) {
+            // Real user journey: watch the festive film, then start the
+            // walkthrough on the same page. The foreground player must win.
+            const village = page.locator('.holiday-village');
+            await village.scrollIntoViewIfNeeded();
+            await page.waitForFunction(() => {
+              const el = document.querySelector('.holiday-village-video');
+              return !el.paused && el.currentTime > .15;
+            }, null, {timeout: 20_000});
+            await video.scrollIntoViewIfNeeded();
+            await video.focus();
+          }
           console.log(`PLAY ${engine} ${name} ${width}px`);
           await togglePlayback();
           await waitForPlayback();
+          await page.waitForFunction(() => {
+            const el = document.querySelector('.holiday-village-video');
+            return el.paused && !el.hasAttribute('src');
+          });
           assert.equal(Math.round(await video.evaluate(el => el.duration)), 66);
           await togglePlayback();
           await state(sel => document.querySelector(sel).paused);

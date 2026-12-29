@@ -71,6 +71,15 @@ async function run() {
           return box.height >= 44 && box.width >= 44 && getComputedStyle(el).pointerEvents === 'auto';
         }), true, 'Accessible movie control: ' + path);
         if (path === '/') {
+          const art = tree.locator('.holiday-tree-art');
+          if (width <= 390) {
+            await page.waitForFunction(() => {
+              const element = document.querySelector('.holiday-tree-art');
+              return getComputedStyle(element).animationPlayState === 'paused';
+            });
+          }
+          await tree.scrollIntoViewIfNeeded();
+          await page.waitForFunction(() => getComputedStyle(document.querySelector('.holiday-tree-art')).animationPlayState === 'running');
           await village.scrollIntoViewIfNeeded();
           await page.waitForFunction(() => {
             const video = document.querySelector('.holiday-village-video');
@@ -81,6 +90,11 @@ async function run() {
           assert.equal(await control.getAttribute('aria-label'), 'Play Christmas village animation');
           await control.click();
           await page.waitForFunction(() => !document.querySelector('.holiday-village-video').paused);
+          if (width <= 390) {
+            await page.evaluate(() => window.scrollTo({top: document.body.scrollHeight, behavior: 'instant'}));
+            await page.waitForFunction(() => document.querySelector('.holiday-tree').classList.contains('is-docked'));
+            assert.equal(await art.evaluate(el => getComputedStyle(el).animationPlayState), 'running');
+          }
         }
         assert.equal(await lights.isVisible(), true, path);
         assert.equal(await lights.getAttribute('aria-hidden'), 'true', path);

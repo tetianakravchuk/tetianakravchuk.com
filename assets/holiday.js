@@ -109,6 +109,9 @@
     const play = village.querySelector('.holiday-village-play');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false, userPaused = false, explicitPlay = false, failed = false;
+    let visibilityTimer;
+    const galleryActive = () => [...document.querySelectorAll('video[data-gallery-video]')]
+      .some(player => !player.paused && !player.ended);
     video.muted = true;
     video.defaultMuted = true;
     const updateControl = () => {
@@ -120,7 +123,7 @@
       play.querySelector('.village-play-text').textContent = playing ? 'Pause' : 'Play';
     };
     const syncVillage = () => {
-      if (failed || !visible || document.hidden || userPaused || (motion.matches && !explicitPlay)) {
+      if (failed || !visible || document.hidden || userPaused || galleryActive() || (motion.matches && !explicitPlay)) {
         video.pause();
         updateControl();
         return;
@@ -132,6 +135,14 @@
     play.addEventListener('click', () => {
       userPaused = !video.paused;
       explicitPlay = !userPaused;
+      if (explicitPlay) {
+        clearTimeout(visibilityTimer);
+        visible = true;
+        // An explicit choice to watch the village wins over the walkthrough.
+        for (const gallery of document.querySelectorAll('video[data-gallery-video]')) {
+          if (!gallery.paused) gallery.pause();
+        }
+      }
       try { sessionStorage.setItem('holiday-village-paused', userPaused ? '1' : '0'); } catch { /* optional storage */ }
       syncVillage();
     });
@@ -147,10 +158,37 @@
     if (motion.addEventListener) motion.addEventListener('change', motionChanged);
     else motion.addListener(motionChanged);
     document.addEventListener('visibilitychange', syncVillage);
+    // The foreground walkthrough gets exclusive playback. Release the
+    // decorative decoder so WebKit can start a user-requested movie reliably.
+    document.addEventListener('play', event => {
+      if (!event.target.matches?.('video[data-gallery-video]')) return;
+      video.pause();
+      if (video.hasAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
+      }
+      updateControl();
+    }, true);
+    for (const type of ['pause', 'ended']) {
+      document.addEventListener(type, event => {
+        if (event.target.matches?.('video[data-gallery-video]')) syncVillage();
+      }, true);
+    }
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting && entries[0].intersectionRatio >= .1;
-        syncVillage();
+        clearTimeout(visibilityTimer);
+        const intersecting = entries[0].isIntersecting && entries[0].intersectionRatio >= .1;
+        if (!intersecting) {
+          visible = false;
+          syncVillage();
+          return;
+        }
+        // Disregard transient visibility during initial fragment restoration
+        // and rapid scrolling. The full poster remains visible immediately.
+        visibilityTimer = setTimeout(() => {
+          visible = true;
+          syncVillage();
+        }, 240);
       }, {threshold: .1});
       observer.observe(village);
     } else { visible = true; syncVillage(); }
@@ -205,6 +243,14 @@
     });
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
-    update();
+    // Measure after browser layout rather than forcing synchronous reflow
+    // immediately after inserting/unhiding the seasonal elements.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        tree.toggleAttribute('data-tree-visible', entry.isIntersecting);
+      });
+      observer.observe(tree);
+    } else tree.setAttribute('data-tree-visible', '');
+    schedule();
   }
 })();
