@@ -26,13 +26,13 @@ permissions:
 jobs:
   browser-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright http-server
+      - run: npm install --no-save --no-package-lock playwright http-server axe-core lighthouse
       - run: npx playwright install --with-deps chromium webkit
       - name: Start byte-range capable static server
         run: |
@@ -51,14 +51,43 @@ jobs:
       - name: HTTP regression
         run: node scripts/verify-premium-preview.mjs http://127.0.0.1:8168
       - name: Current portfolio at mobile and desktop widths
+        if: ${{ !cancelled() }}
         run: node scripts/verify-premium-browser.cjs http://127.0.0.1:8168
       - name: Site-wide holiday decorations on mobile and desktop
+        if: ${{ !cancelled() }}
         run: node scripts/verify-holiday-pages.cjs http://127.0.0.1:8168
       - name: Site-wide holiday decorations in WebKit mobile
+        if: ${{ !cancelled() }}
         run: BROWSER_ENGINE=webkit node scripts/verify-holiday-pages.cjs http://127.0.0.1:8168
       - name: Chromium source recovery playback and captions
+        if: ${{ !cancelled() }}
         run: node scripts/verify-wph-source-recovery.cjs http://127.0.0.1:8168
       - name: WebKit source recovery playback and captions
+        if: ${{ !cancelled() }}
         run: BROWSER_ENGINE=webkit node scripts/verify-wph-source-recovery.cjs http://127.0.0.1:8168
+      - name: Full Chromium layout and accessibility acceptance
+        if: ${{ !cancelled() }}
+        run: node scripts/verify-career-acceptance.cjs http://127.0.0.1:8168
+      - name: Full WebKit mobile layout and accessibility acceptance
+        if: ${{ !cancelled() }}
+        run: BROWSER_ENGINE=webkit node scripts/verify-career-acceptance.cjs http://127.0.0.1:8168
+      - name: Lighthouse performance and accessibility metrics (isolated preview)
+        if: ${{ !cancelled() }}
+        run: |
+          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          npx --no-install lighthouse http://127.0.0.1:8168/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse-mobile.json --quiet
+          npx --no-install lighthouse http://127.0.0.1:8168/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse-desktop.json --quiet
+          node -e "for (const name of ['mobile','desktop']) {const r=require('./lighthouse-'+name+'.json'); console.log(name, Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])), Object.fromEntries(['largest-contentful-paint','cumulative-layout-shift','total-blocking-time'].map(k=>[k,r.audits[k].displayValue]))); if(r.runtimeError || r.categories.performance.score<0.70 || r.categories.accessibility.score<0.90 || r.categories.seo.score<0.90) process.exitCode=1;}"
       - name: Legacy localized video controller fixture
+        if: ${{ !cancelled() }}
         run: BASE=http://127.0.0.1:8168 node tests/demo-video.test.cjs
+
+      - name: Retain browser acceptance and Lighthouse reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-acceptance
+          path: |
+            career-acceptance-*.json
+            lighthouse-*.json
+          if-no-files-found: warn

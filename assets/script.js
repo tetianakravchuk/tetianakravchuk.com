@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         ${plannedMessage}
         <p class="small-note">Prototype preview table: showing ${rows.length} filtered preview records from the embedded 6-row sample, out of 70 total works.</p>
-        <div class="responsive-table"><table><thead><tr><th>Country</th><th>Work</th><th>Author</th><th>Publisher</th><th>Reader Bucket</th><th>Verification</th><th>Rights Signal</th></tr></thead><tbody>
+        <div class="responsive-table" tabindex="0" role="region" aria-label="Scrollable Nordic dataset results"><table><thead><tr><th>Country</th><th>Work</th><th>Author</th><th>Publisher</th><th>Reader Bucket</th><th>Verification</th><th>Rights Signal</th></tr></thead><tbody>
           ${rows.map((row) => `<tr><td>${escapeHtml(row.country)}</td><td>${escapeHtml(row.workTitle)}</td><td>${escapeHtml(row.author)}</td><td>${escapeHtml(row.publisher)}</td><td>${escapeHtml(row.readerBucket)}</td><td><span class="status-pill ${row.verificationStatus === 'verified_public_source' ? 'verified' : 'needs-check'}">${escapeHtml(row.verificationStatus)}</span></td><td>${escapeHtml(row.rightsSignal)}</td></tr>`).join('') || `<tr><td colspan="7">${selectedCountryIsPlanned() ? `${escapeHtml(filters.country)} has limited embedded preview rows on this page.` : 'No preview rows match the selected filters.'}</td></tr>`}
         </tbody></table></div>
       `;

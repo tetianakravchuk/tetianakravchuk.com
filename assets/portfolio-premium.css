@@ -175,3 +175,39 @@
     max-inline-size: 100%;
   }
 }
+
+/* Recruiter-first hero: keep the permanent download above seasonal controls. */
+.hero-specialties { color: #acc7ff; font-weight: 650; margin: 0 0 16px; line-height: 1.5; }
+.career-availability { color: var(--muted); font-size: .88rem; margin: 12px 0; }
+.hero-credentials { margin: 18px 0 14px; gap: 0; }
+.hero-credentials > div { padding: 10px 8px 10px 0; }
+.hero-credentials dt { font-size: clamp(.94rem, 1.3vw, 1.15rem); }
+.hero-credentials dd { font-size: .79rem; line-height: 1.4; }
+.recruiter-proof { padding-top: 20px; }
+.recruiter-proof h2 { margin-bottom: 20px; }
+.recruiter-proof .small-note { margin-top: 14px; }
+.premium-home .holiday-tree-slot:not([hidden]) { min-height: 124px; align-items: center; }
+.premium-home .holiday-tree:not(.is-docked):not([hidden]) { padding: 5px 13px 5px 5px; gap: 10px; border-radius: 12px; }
+.premium-home .holiday-tree:not(.is-docked) .holiday-tree-scene { width: 97px; flex-basis: 97px; height: 111px; --tree-zoom: .83; }
+.premium-home .holiday-tree:not(.is-docked) .holiday-tree-label { font-size: .79rem; }
+.nordic-evidence-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.nordic-evidence-grid > article { min-width: 0; }
+.nordic-evidence-grid strong { color: var(--ink); }
+@media (max-width: 490px) {
+  .hero-credentials { grid-template-columns: minmax(0,1fr); }
+  .hero-credentials > div { padding-block: 6px; }
+  .premium-home .holiday-tree-slot:not([hidden]) { min-height: 116px; }
+  .nordic-evidence-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Explicit foreground/background pairs for the dark case-study tables. */
+.premium-case .wph-table { background: var(--card); color: #f3f6ff; }
+.premium-case .wph-table th, .premium-case .wph-table td { background: var(--card); color: #f3f6ff; }
+.premium-case .wph-table .wph-total-row > * { background: var(--card-alt); }
+
+/* Use opaque, explicitly paired colors on case-study cards and summaries.
+   This keeps contrast stable across rendering engines. */
+.premium-case :is(.wph-summary-grid .card,.wph-failures-grid .card,.nordic-evidence-grid .card,.wph-eval-grid .card:not(.wph-safety-card),.wph-roadmap-grid .card,.premium-pipeline details,.premium-branch p) {
+  background: #111b2e; color: #f3f6ff;
+}
+.premium-case :is(.wph-summary-grid,.wph-failures-grid,.nordic-evidence-grid,.wph-eval-grid,.wph-roadmap-grid,.premium-pipeline,.premium-branch) :is(p,strong,summary,code) { color: #f3f6ff; }
