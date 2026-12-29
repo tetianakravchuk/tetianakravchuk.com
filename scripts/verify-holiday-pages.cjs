@@ -36,8 +36,13 @@ async function verifyFirstPaint(browser) {
     assert.ok(response.ok());
     const decoration = page.locator('[data-home-village]');
     await decoration.waitFor({state: 'visible'});
-    await page.waitForFunction(() => document.readyState !== 'loading');
-    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#featured-project').waitFor({state: 'attached'});
+    // Some WebKit versions resolve fonts.ready only after deferred scripts.
+    // Do not deadlock the deliberately withheld holiday controller.
+    await page.evaluate(() => Promise.race([
+      document.fonts.ready,
+      new Promise(resolve => setTimeout(resolve, 750)),
+    ]));
     assert.equal(await page.locator('html').getAttribute('data-home-holiday-season'), '');
     assert.equal(await page.locator('.holiday-village-video').count(), 0);
     assert.equal(await page.locator('.holiday-garland').isVisible(), true);
