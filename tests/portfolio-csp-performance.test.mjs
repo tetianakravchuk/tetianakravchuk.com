@@ -68,3 +68,19 @@ test('homepage serves compact media and licensed local fonts without blocking re
   }
   assert.match(readFileSync('assets/portfolio-premium.css','utf8'),/\.premium-hero-grid \{[^}]*align-items: start/);
 });
+
+test('homepage defers only ordinary below-fold content and preserves explicit media geometry', () => {
+  const home=readFileSync('index.html','utf8');
+  const gallery=home.match(/<section[^>]*id="wph-videos"[\s\S]+?<\/section>/)[0];
+  const videos=[...gallery.matchAll(/<video[^>]+>/g)].map(x=>x[0]);
+  assert.equal(videos.length,4);
+  for(const video of videos) {
+    assert.match(video,/loading="lazy"/);
+    assert.match(video,/width="1280" height="720"/);
+    assert.match(video,/preload="none"/);
+  }
+  const css=readFileSync('assets/portfolio-premium.css','utf8');
+  assert.match(css,/\.premium-home main > \.container > \.premium-section \{\s*content-visibility: auto/);
+  assert.match(css,/contain-intrinsic-block-size: auto var\(--section-reserve/);
+  assert.match(css,/:is\(:target, :focus-within, :has\(:target\)\) \{\s*content-visibility: visible/);
+});

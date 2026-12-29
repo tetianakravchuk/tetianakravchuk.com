@@ -53,6 +53,12 @@ jobs:
       - name: Current portfolio at mobile and desktop widths
         if: ${{ !cancelled() }}
         run: node scripts/verify-premium-browser.cjs http://127.0.0.1:8168
+      - name: Mobile deferred rendering, gallery and keyboard access
+        if: ${{ !cancelled() }}
+        run: node scripts/verify-mobile-rendering.cjs http://127.0.0.1:8168
+      - name: WebKit deferred rendering and gallery fallback
+        if: ${{ !cancelled() }}
+        run: BROWSER_ENGINE=webkit node scripts/verify-mobile-rendering.cjs http://127.0.0.1:8168
       - name: Site-wide holiday decorations on mobile and desktop
         if: ${{ !cancelled() }}
         run: node scripts/verify-holiday-pages.cjs http://127.0.0.1:8168
