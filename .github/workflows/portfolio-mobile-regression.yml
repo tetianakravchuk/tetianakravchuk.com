@@ -70,6 +70,7 @@ jobs:
         run: node scripts/verify-wph-source-recovery.cjs http://127.0.0.1:8168
       - name: WebKit source recovery playback and captions
         if: ${{ !cancelled() }}
+        timeout-minutes: 3
         run: BROWSER_ENGINE=webkit node scripts/verify-wph-source-recovery.cjs http://127.0.0.1:8168
       - name: Full Chromium layout and accessibility acceptance
         if: ${{ !cancelled() }}

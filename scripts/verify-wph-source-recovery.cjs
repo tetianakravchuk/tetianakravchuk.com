@@ -24,6 +24,7 @@ async function run() {
     if (screenshots) mkdirSync(screenshots, { recursive: true });
     for (const width of [390, 768, 1280]) {
       for (const [name, route] of [['home', '/#wph-videos'], ['case-study', caseStudy]]) {
+        console.log(`START ${engine} ${name} ${width}px`);
         const page = await browser.newPage({ viewport: { width, height: 844 } });
         page.setDefaultTimeout(10_000);
         await page.route('**/*', route => new URL(route.request().url()).origin === origin
@@ -47,6 +48,7 @@ async function run() {
           await verifyAnchor();
           await page.reload({ waitUntil: 'load' });
           await verifyAnchor();
+          console.log(`ANCHOR ${engine} ${name} ${width}px`);
           assert.equal(await video.getAttribute('preload'), 'none');
           assert.equal(await video.getAttribute('aria-label'), 'WPH Source Recovery walkthrough');
           assert.equal(await video.locator('track[kind=captions][srclang=en][label=English]').count(), 1);
@@ -66,16 +68,42 @@ async function run() {
           await video.focus();
           assert.equal(await video.evaluate(el => el.matches(':focus-visible') &&
             getComputedStyle(el).outlineWidth === '3px' && getComputedStyle(el).outlineOffset === '-4px'), true);
+          // Do not return a media play() promise across the Playwright protocol.
+          // A pending WebKit media promise can otherwise hang evaluation forever.
+          // Record rejection explicitly and require real playback progress below.
           const togglePlayback = () => engine === 'chromium' ? page.keyboard.press('Space')
-            : video.evaluate(el => el.paused ? el.play() : el.pause());
-          await togglePlayback();
+            : video.evaluate(el => {
+              delete el.dataset.playbackError;
+              if (!el.paused) { el.pause(); return; }
+              el.play().catch(error => { el.dataset.playbackError = String(error); });
+            });
           const state = expression => page.waitForFunction(expression, player);
-          await state(sel => document.querySelector(sel).currentTime > 0.15);
+          const waitForPlayback = async () => {
+            try {
+              await state(sel => {
+                const el = document.querySelector(sel);
+                if (el.dataset.playbackError) throw new Error(el.dataset.playbackError);
+                return !el.paused && el.currentTime > 0.15;
+              });
+            } catch (error) {
+              const detail = await video.evaluate(el => ({
+                paused: el.paused, time: el.currentTime, readyState: el.readyState,
+                networkState: el.networkState, currentSrc: el.currentSrc,
+                mediaError: el.error?.message, playbackError: el.dataset.playbackError,
+              }));
+              console.error('Playback state', detail);
+              throw error;
+            }
+          };
+          console.log(`PLAY ${engine} ${name} ${width}px`);
+          await togglePlayback();
+          await waitForPlayback();
           assert.equal(Math.round(await video.evaluate(el => el.duration)), 66);
           await togglePlayback();
           await state(sel => document.querySelector(sel).paused);
           await togglePlayback();
-          await state(sel => !document.querySelector(sel).paused);
+          await waitForPlayback();
+          console.log(`CAPTIONS ${engine} ${name} ${width}px`);
           await video.evaluate(el => { el.querySelector('track').track.mode = 'showing'; el.currentTime = 35; });
           await state(sel => {
             const el = document.querySelector(sel);
@@ -128,6 +156,7 @@ async function run() {
             }
             await video.evaluate(el => el.play());
           }
+          console.log(`END ${engine} ${name} ${width}px`);
           await video.evaluate(el => { el.currentTime = el.duration - 0.65; });
           await state(sel => document.querySelector(sel).ended);
 
