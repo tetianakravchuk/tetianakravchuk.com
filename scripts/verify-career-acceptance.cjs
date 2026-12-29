@@ -33,6 +33,47 @@ async function run() {
           assert.equal(dimensions.width,width,'viewport mismatch');
           assert.ok(dimensions.scroll<=width+1,'horizontal overflow: '+JSON.stringify(dimensions));
           assert.equal(await page.locator('main h1').count(),1);
+          if (route === '/projects/wph-ai-platform/') {
+            const map = page.locator('.premium-static-map img');
+            await map.scrollIntoViewIfNeeded();
+            await map.evaluate(el => el.decode());
+            const dimensions = await map.evaluate(el => ({
+              src: new URL(el.currentSrc).pathname,
+              width: el.getBoundingClientRect().width,
+              height: el.getBoundingClientRect().height,
+              naturalWidth: el.naturalWidth,
+              naturalHeight: el.naturalHeight,
+            }));
+            const mobile = width <= 600;
+            assert.equal(dimensions.src, '/assets/images/wph-architecture' + (mobile ? '-mobile' : '') + '.svg');
+            assert.ok(dimensions.width <= width && dimensions.width > 0);
+            assert.ok(Math.abs(dimensions.height / dimensions.width - (mobile ? 1195 / 400 : 620 / 1200)) < .02,
+              'Architecture diagram retains its native aspect ratio');
+            // Measure the actual SVG glyph bounds in both rendering engines.
+            // Each title and body line must stay inside its own card.
+            if (width === 390 || width === 1440) {
+              const diagram = await context.newPage();
+              try {
+                for (const filename of ['wph-architecture.svg','wph-architecture-mobile.svg']) {
+                  const result = await diagram.goto(new URL('/assets/images/' + filename, base).href);
+                  assert.ok(result.ok(), filename);
+                  const boxes = await diagram.evaluate(() => [...document.querySelectorAll('.node')].map(node => {
+                    const rect = node.querySelector('rect').getBBox();
+                    return [...node.querySelectorAll('text')].map(text => {
+                      const bounds = text.getBBox();
+                      return { label: text.textContent,
+                        inside: bounds.x >= rect.x + 8 && bounds.y >= rect.y + 7 &&
+                          bounds.x + bounds.width <= rect.x + rect.width - 8 &&
+                          bounds.y + bounds.height <= rect.y + rect.height - 7 };
+                    });
+                  }));
+                  assert.equal(boxes.length, 7, filename);
+                  assert.deepEqual(boxes.flat().filter(x => !x.inside), [], filename + ' has overflowing labels');
+                }
+              } finally { await diagram.close(); }
+            }
+            await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+          }
           if (await page.locator('[data-menu-toggle]').count()===1 && width<768) {
             const toggle=page.locator('[data-menu-toggle]');
             if(await toggle.isVisible()) {
