@@ -612,3 +612,9 @@ body:not(.premium-home):not(.premium-case) .holiday-flake {
 }
 @media (prefers-reduced-motion: reduce) { .holiday-strand i { animation: none; opacity: 1; } }
 @media print { .holiday-page-lights, .holiday-village { display: none; } }
+
+/* Offscreen ornaments do not need animation work. Docked and visible trees
+   retain their full original animation, including reduced-motion behavior. */
+.holiday-tree-slot .holiday-tree:not(.is-docked):not([data-tree-visible]) :is(.holiday-tree-art, .holiday-tree-star, .holiday-tree-light, .holiday-ornament) {
+  animation-play-state: paused;
+}
