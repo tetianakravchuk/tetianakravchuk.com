@@ -13,10 +13,10 @@ test('approved résumé, holiday links and recruitment identity remain intact', 
   assert.match(home, /holiday-tree-slot/);
   assert.match(home, /class="premium-credentials hero-credentials"/);
   assert.ok(home.indexOf('hero-credentials') < home.indexOf('holiday-tree-slot'));
-  assert.match(resume, /Advisor360° — Software Engineer II — AI/);
+  assert.match(resume, /Advisor360° — Software Engineer III — AI/);
   assert.match(resume, /Bachelor’s Degree in Agricultural Business/);
-  assert.ok(resume.indexOf('id="resume-project"') < resume.indexOf('id="resume-experience"'));
-  assert.equal(createHash('sha1').update(Buffer.concat([Buffer.from('blob '+readFileSync('assets/resume/Tetiana_Kravchuk_Resume.pdf').length+'\0'),readFileSync('assets/resume/Tetiana_Kravchuk_Resume.pdf')])).digest('hex'), '425c38a2c6f36b0944756e1ccae4ff421a8be2d4');
+  assert.ok(resume.indexOf('id="resume-experience"') < resume.indexOf('id="resume-project"'));
+  assert.equal(createHash('sha1').update(Buffer.concat([Buffer.from('blob '+readFileSync('assets/resume/Tetiana_Kravchuk_Resume.pdf').length+'\0'),readFileSync('assets/resume/Tetiana_Kravchuk_Resume.pdf')])).digest('hex'), '601e64644eb927a1f07903325f043d1e71e21d95');
 });
 
 test('Nordic pilot separates reference labels, synthetic evaluation and historical runs', () => {
