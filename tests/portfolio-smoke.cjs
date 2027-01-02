@@ -23,21 +23,21 @@ for (const key of ['nav.menu', 'nav.resume', 'nav.projects', 'nav.contact', 'a11
   assert.ok(i18n.includes("'" + key + "'"), 'Missing navigation translation key: ' + key);
 }
 assert.match(resume, /AI ENGINEER \| AGENTIC AI, LLM EVALUATION/);
-assert.match(resume, /Advisor360° — Software Engineer II — AI/);
+assert.match(resume, /Advisor360° — Software Engineer III — AI/);
 assert.match(resume, /Peapod Digital Labs — Software Engineer/);
 assert.match(resume, /Infomatrix Global — Software Engineer/);
 assert.match(resume, /25 human-approved reference cases/);
-assert.match(resume, /48 Swedish source-discovery cases/);
+assert.match(resume, /48 Swedish source-discovery regression cases/);
 assert.match(resume, /Bachelor’s Degree in Agricultural Business/);
-assert.ok(resume.indexOf('id="resume-project"') < resume.indexOf('id="resume-skills"'), 'WPH must precede skills in the approved master résumé');
+assert.ok(resume.indexOf('id="resume-skills"') < resume.indexOf('id="resume-experience"'), 'Skills must precede professional experience');
 assert.match(resume, /World Publishing Houses — Founder &amp; AI Platform Engineer \| 2025 – Present/);
 assert.match(resume, /Boston University<\/strong> — M\.S\., Data Science \| 2026/);
 assert.doesNotMatch(resume, /Apr 2022 – Present/);
-assert.ok(resume.indexOf('id="resume-project"') < resume.indexOf('id="resume-experience"'), 'WPH must precede employment');
+assert.ok(resume.indexOf('id="resume-experience"') < resume.indexOf('id="resume-project"'), 'Professional experience must precede WPH');
 assert.match(resume, /Agricultural University, Mykolaiv, Ukraine/);
 assert.match(resume, /Parrot AI/);
-assert.match(home, /Software Engineer II — AI/);
-assert.match(about, /Software Engineer II — AI/);
+assert.match(home, /Software Engineer III — AI/);
+assert.match(about, /Software Engineer III — AI/);
 for (const page of ['pages/about.html','pages/projects.html','pages/resume.html']) {
   assert.ok(read(page).includes("raw.githubusercontent.com/tetianakravchuk/tetianakravchuk.com"), "Missing social image URL: " + page);
 }
